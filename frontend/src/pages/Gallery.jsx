@@ -1,0 +1,154 @@
+import React, { useState, useEffect } from 'react';
+import { contentService } from '../api/client';
+import { Image, Video, Calendar, Eye, X, ChevronRight } from 'lucide-react';
+import { Badge } from '../components/common/Badge';
+import { LoadingSpinner } from '../components/common/LoadingSpinner';
+import { Modal } from '../components/common/Modal';
+
+export const Gallery = () => {
+  const [albums, setAlbums] = useState([]);
+  const [selectedAlbum, setSelectedAlbum] = useState(null);
+  const [activePhoto, setActivePhoto] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    contentService.getAlbums()
+      .then((data) => setAlbums(data?.results || data || []))
+      .catch((err) => console.error(err))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) return <LoadingSpinner fullPage text="Loading GDFA Photo Gallery..." />;
+
+  return (
+    <div className="space-y-12 pb-16">
+      {/* Header Banner */}
+      <section className="bg-gdfa-navy text-white py-16 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-gold">
+        <div className="max-w-7xl mx-auto">
+          <span className="text-xs font-bold text-gdfa-gold uppercase tracking-widest block mb-2">
+            Visual Highlights & Archives
+          </span>
+          <h1 className="font-heading font-black text-3xl sm:text-5xl tracking-tight">
+            Media Gallery
+          </h1>
+          <p className="text-slate-300 text-sm sm:text-base max-w-3xl mt-3">
+            Capturing the passion, match moments, grassroots festivals, and trophy celebrations of Gwalior football.
+          </p>
+        </div>
+      </section>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {albums.map((album) => (
+            <div
+              key={album.id}
+              className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs card-hover flex flex-col justify-between"
+            >
+              <div>
+                <div className="relative h-56 bg-slate-900 overflow-hidden group">
+                  <img
+                    src={album.cover_image_url || 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80'}
+                    alt={album.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                  <div className="absolute top-3 left-3">
+                    <Badge variant="primary" size="sm">
+                      {album.category}
+                    </Badge>
+                  </div>
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-xs">
+                    <span className="flex items-center gap-1 font-semibold">
+                      <Image size={13} />
+                      <span>{album.assets_count || album.assets?.length || 0} Assets</span>
+                    </span>
+                    <span className="text-slate-300 text-[11px]">
+                      {new Date(album.event_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-6 space-y-2">
+                  <h3 className="font-heading font-black text-slate-900 text-base leading-snug">
+                    {album.title}
+                  </h3>
+                  <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                    {album.description || 'Collection of match photographs and tournament events.'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-6 pt-0">
+                <button
+                  onClick={() => setSelectedAlbum(album)}
+                  className="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-gdfa-navy hover:text-white text-slate-800 text-xs font-bold uppercase tracking-wider py-2.5 rounded-lg transition"
+                >
+                  <Eye size={14} />
+                  <span>View Photos</span>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Album Photos Lightbox Modal */}
+      {selectedAlbum && (
+        <Modal
+          isOpen={!!selectedAlbum}
+          onClose={() => {
+            setSelectedAlbum(null);
+            setActivePhoto(null);
+          }}
+          title={selectedAlbum.title}
+          maxWidth="max-w-4xl"
+        >
+          <div className="space-y-6">
+            <p className="text-xs text-slate-600">{selectedAlbum.description}</p>
+
+            {/* If a photo is enlarged */}
+            {activePhoto && (
+              <div className="bg-slate-950 rounded-2xl overflow-hidden p-2 space-y-3">
+                <div className="relative max-h-[460px] flex items-center justify-center">
+                  <img
+                    src={activePhoto.file_url || activePhoto.file}
+                    alt={activePhoto.title}
+                    className="max-h-[450px] w-auto object-contain rounded-lg"
+                  />
+                  <button
+                    onClick={() => setActivePhoto(null)}
+                    className="absolute top-2 right-2 bg-slate-900/80 text-white p-1 rounded-full hover:bg-slate-800"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+                <div className="p-3 text-center text-white">
+                  <h4 className="font-bold text-sm">{activePhoto.title}</h4>
+                  {activePhoto.caption && <p className="text-xs text-slate-400 mt-0.5">{activePhoto.caption}</p>}
+                </div>
+              </div>
+            )}
+
+            {/* Thumbnail Grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {selectedAlbum.assets?.map((asset) => (
+                <div
+                  key={asset.id}
+                  onClick={() => setActivePhoto(asset)}
+                  className="relative h-28 bg-slate-900 rounded-xl overflow-hidden cursor-pointer group border border-slate-200"
+                >
+                  <img
+                    src={asset.file_url || asset.file}
+                    alt={asset.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition"
+                  />
+                  <div className="absolute inset-0 bg-slate-900/30 group-hover:bg-transparent transition" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </Modal>
+      )}
+    </div>
+  );
+};

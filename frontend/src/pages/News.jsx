@@ -1,0 +1,194 @@
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { contentService } from '../api/client';
+import { Calendar, Search, ArrowRight, Eye, Tag, Newspaper } from 'lucide-react';
+import { Badge } from '../components/common/Badge';
+import { LoadingSpinner } from '../components/common/LoadingSpinner';
+
+export const News = () => {
+  const [articles, setArticles] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [selectedCat, setSelectedCat] = useState('ALL');
+  const [search, setSearch] = useState('');
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    Promise.all([
+      contentService.getNews(),
+      contentService.getCategories(),
+    ])
+      .then(([newsRes, catsRes]) => {
+        setArticles(newsRes?.results || newsRes || []);
+        setCategories(catsRes?.results || catsRes || []);
+      })
+      .catch((err) => console.error(err))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) return <LoadingSpinner fullPage text="Loading GDFA News..." />;
+
+  const filteredArticles = articles.filter((a) => {
+    const matchesCat = selectedCat === 'ALL' || String(a.category) === String(selectedCat);
+    const matchesSearch = !search || a.title.toLowerCase().includes(search.toLowerCase()) || a.summary.toLowerCase().includes(search.toLowerCase());
+    return matchesCat && matchesSearch;
+  });
+
+  const featured = articles.find((a) => a.is_featured) || articles[0];
+
+  return (
+    <div className="space-y-12 pb-16">
+      {/* Header Banner */}
+      <section className="bg-gdfa-navy text-white py-16 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-gold">
+        <div className="max-w-7xl mx-auto">
+          <span className="text-xs font-bold text-gdfa-gold uppercase tracking-widest block mb-2">
+            Press & Media Bureau
+          </span>
+          <h1 className="font-heading font-black text-3xl sm:text-5xl tracking-tight">
+            News & Announcements
+          </h1>
+          <p className="text-slate-300 text-sm sm:text-base max-w-3xl mt-3">
+            Official announcements, tournament match reports, trial notices, and administrative circulars.
+          </p>
+        </div>
+      </section>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        {/* Featured Story Hero */}
+        {featured && (
+          <div className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-0 card-hover">
+            <div className="lg:col-span-7 relative h-72 sm:h-96 bg-slate-900 overflow-hidden">
+              <img
+                src={featured.effective_cover || featured.cover_image_url}
+                alt={featured.title}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute top-4 left-4">
+                <span className="bg-gdfa-red text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded shadow-xs">
+                  Spotlight Story
+                </span>
+              </div>
+            </div>
+            <div className="lg:col-span-5 p-8 flex flex-col justify-between">
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 text-xs text-slate-400 font-semibold">
+                  <span>{new Date(featured.published_at || featured.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                  <span>•</span>
+                  <span className="text-gdfa-blue font-bold">{featured.category_name}</span>
+                </div>
+                <h2 className="font-heading font-black text-slate-900 text-2xl sm:text-3xl leading-snug hover:text-gdfa-red transition">
+                  <Link to={`/news/${featured.slug}`}>{featured.title}</Link>
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
+                  {featured.summary}
+                </p>
+              </div>
+
+              <div className="pt-6 border-t border-slate-100 flex items-center justify-between">
+                <span className="text-xs font-semibold text-slate-500">By {featured.author_name}</span>
+                <Link
+                  to={`/news/${featured.slug}`}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-gdfa-red hover:text-gdfa-crimson"
+                >
+                  <span>Read Full Article</span>
+                  <ArrowRight size={14} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Filter & Search Bar */}
+        <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col sm:flex-row justify-between items-center gap-4">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <button
+              onClick={() => setSelectedCat('ALL')}
+              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition ${
+                selectedCat === 'ALL'
+                  ? 'bg-gdfa-navy text-white shadow-xs'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              }`}
+            >
+              All News
+            </button>
+            {categories.map((c) => (
+              <button
+                key={c.id}
+                onClick={() => setSelectedCat(c.id)}
+                className={`px-3.5 py-2 rounded-lg text-xs font-bold transition ${
+                  selectedCat === c.id
+                    ? 'bg-gdfa-navy text-white shadow-xs'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
+
+          <div className="relative w-full sm:w-72">
+            <Search size={15} className="absolute left-3 top-3 text-slate-400" />
+            <input
+              type="text"
+              placeholder="Search news & circulars..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full bg-slate-50 border border-slate-200 text-xs rounded-lg pl-9 pr-3.5 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+            />
+          </div>
+        </div>
+
+        {/* Articles Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredArticles.map((item) => (
+            <article
+              key={item.id}
+              className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs card-hover flex flex-col justify-between"
+            >
+              <div>
+                <div className="relative h-48 bg-slate-900 overflow-hidden">
+                  <img
+                    src={item.effective_cover || item.cover_image_url}
+                    alt={item.title}
+                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                  />
+                  <div className="absolute top-3 left-3">
+                    <Badge variant="primary" size="sm">
+                      {item.category_name}
+                    </Badge>
+                  </div>
+                </div>
+
+                <div className="p-6 space-y-3">
+                  <span className="text-[11px] font-semibold text-slate-400 block">
+                    {new Date(item.published_at || item.created_at).toLocaleDateString('en-IN', {
+                      day: 'numeric',
+                      month: 'short',
+                      year: 'numeric',
+                    })}
+                  </span>
+                  <h3 className="font-heading font-black text-slate-900 text-base leading-snug line-clamp-2 hover:text-gdfa-red transition">
+                    <Link to={`/news/${item.slug}`}>{item.title}</Link>
+                  </h3>
+                  <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
+                    {item.summary}
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-6 pt-0 border-t border-slate-50 flex items-center justify-between text-xs font-semibold text-slate-500">
+                <span>{item.author_name}</span>
+                <Link
+                  to={`/news/${item.slug}`}
+                  className="text-xs font-bold text-gdfa-navy hover:text-gdfa-red flex items-center gap-1"
+                >
+                  <span>Read Article</span>
+                  <ArrowRight size={13} />
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};

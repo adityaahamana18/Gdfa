@@ -1,0 +1,325 @@
+import React, { useState, useEffect } from 'react';
+import { footballService } from '../api/client';
+import { Trophy, Calendar, Users, ArrowRight, Shield, Award, CheckCircle, MapPin } from 'lucide-react';
+import { Badge } from '../components/common/Badge';
+import { LoadingSpinner } from '../components/common/LoadingSpinner';
+import { Modal } from '../components/common/Modal';
+
+export const Competitions = () => {
+  const [competitions, setCompetitions] = useState([]);
+  const [selectedComp, setSelectedComp] = useState(null);
+  const [compOverview, setCompOverview] = useState(null);
+  const [overviewLoading, setOverviewLoading] = useState(false);
+  const [activeTab, setActiveTab] = useState('standings'); // standings | fixtures | clubs
+  const [statusFilter, setStatusFilter] = useState('ALL');
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    footballService.getCompetitions()
+      .then((data) => setCompetitions(data?.results || data || []))
+      .catch((err) => console.error(err))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const openCompetitionModal = async (comp) => {
+    setSelectedComp(comp);
+    setOverviewLoading(true);
+    try {
+      const overview = await footballService.getCompetitionOverview(comp.slug);
+      setCompOverview(overview);
+    } catch (err) {
+      console.error('Failed to load overview:', err);
+    } finally {
+      setOverviewLoading(false);
+    }
+  };
+
+  const closeModal = () => {
+    setSelectedComp(null);
+    setCompOverview(null);
+  };
+
+  if (loading) return <LoadingSpinner fullPage text="Loading GDFA Competitions..." />;
+
+  const filteredComps = statusFilter === 'ALL'
+    ? competitions
+    : competitions.filter((c) => c.status === statusFilter);
+
+  return (
+    <div className="space-y-12 pb-16">
+      {/* Header Banner */}
+      <section className="bg-gdfa-navy text-white py-16 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-gold">
+        <div className="max-w-7xl mx-auto">
+          <span className="text-xs font-bold text-gdfa-gold uppercase tracking-widest block mb-2">
+            District Football Leagues & Cups
+          </span>
+          <h1 className="font-heading font-black text-3xl sm:text-5xl tracking-tight">
+            Official Competitions
+          </h1>
+          <p className="text-slate-300 text-sm sm:text-base max-w-3xl mt-3">
+            Official sanctioned leagues, knockout cups, and youth development tournaments across Gwalior District.
+          </p>
+        </div>
+      </section>
+
+      {/* Filter Tabs */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-4">
+          <button
+            onClick={() => setStatusFilter('ALL')}
+            className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
+              statusFilter === 'ALL'
+                ? 'bg-gdfa-navy text-white shadow-xs'
+                : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+            }`}
+          >
+            All Competitions ({competitions.length})
+          </button>
+          <button
+            onClick={() => setStatusFilter('ONGOING')}
+            className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
+              statusFilter === 'ONGOING'
+                ? 'bg-gdfa-navy text-white shadow-xs'
+                : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+            }`}
+          >
+            Live & Ongoing
+          </button>
+          <button
+            onClick={() => setStatusFilter('UPCOMING')}
+            className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
+              statusFilter === 'UPCOMING'
+                ? 'bg-gdfa-navy text-white shadow-xs'
+                : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+            }`}
+          >
+            Upcoming Tournaments
+          </button>
+          <button
+            onClick={() => setStatusFilter('COMPLETED')}
+            className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
+              statusFilter === 'COMPLETED'
+                ? 'bg-gdfa-navy text-white shadow-xs'
+                : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+            }`}
+          >
+            Concluded Archives
+          </button>
+        </div>
+
+        {/* Competitions Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+          {filteredComps.map((comp) => (
+            <div
+              key={comp.id}
+              className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs card-hover flex flex-col justify-between"
+            >
+              <div>
+                <div className="relative h-48 overflow-hidden bg-slate-900">
+                  <img
+                    src={comp.banner_url || 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80'}
+                    alt={comp.name}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                  <div className="absolute top-4 left-4">
+                    <Badge
+                      variant={comp.status === 'ONGOING' ? 'live' : comp.status === 'COMPLETED' ? 'dark' : 'warning'}
+                      size="sm"
+                    >
+                      {comp.status_display}
+                    </Badge>
+                  </div>
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <span className="text-[11px] font-bold text-gdfa-gold uppercase tracking-wider block">
+                      Season {comp.season} • {comp.category_display}
+                    </span>
+                    <h3 className="font-heading font-black text-white text-xl leading-tight mt-0.5">
+                      {comp.name}
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="p-6 space-y-4">
+                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                    {comp.description}
+                  </p>
+
+                  <div className="grid grid-cols-3 gap-2 py-3 border-y border-slate-100 text-center">
+                    <div className="bg-slate-50 p-2 rounded-lg">
+                      <span className="block text-xs font-bold text-gdfa-navy">Win</span>
+                      <span className="text-[11px] text-slate-500 font-semibold">{comp.points_for_win} Pts</span>
+                    </div>
+                    <div className="bg-slate-50 p-2 rounded-lg">
+                      <span className="block text-xs font-bold text-gdfa-navy">Draw</span>
+                      <span className="text-[11px] text-slate-500 font-semibold">{comp.points_for_draw} Pt</span>
+                    </div>
+                    <div className="bg-slate-50 p-2 rounded-lg">
+                      <span className="block text-xs font-bold text-gdfa-navy">Loss</span>
+                      <span className="text-[11px] text-slate-500 font-semibold">{comp.points_for_loss} Pts</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-6 pt-0">
+                <button
+                  onClick={() => openCompetitionModal(comp)}
+                  className="w-full flex items-center justify-center gap-2 bg-gdfa-navy hover:bg-gdfa-blue text-white text-xs font-bold uppercase tracking-wider py-3 rounded-lg shadow-xs transition"
+                >
+                  <Trophy size={14} className="text-gdfa-gold" />
+                  <span>Open Competition Hub</span>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Competition Hub Modal */}
+      {selectedComp && (
+        <Modal
+          isOpen={!!selectedComp}
+          onClose={closeModal}
+          title={`${selectedComp.name} (${selectedComp.season})`}
+          maxWidth="max-w-4xl"
+        >
+          {overviewLoading ? (
+            <LoadingSpinner text="Retrieving live fixtures and standings..." />
+          ) : compOverview ? (
+            <div className="space-y-6">
+              {/* Tabs */}
+              <div className="flex border-b border-slate-200">
+                <button
+                  onClick={() => setActiveTab('standings')}
+                  className={`py-3 px-5 text-xs font-bold uppercase tracking-wider border-b-2 transition ${
+                    activeTab === 'standings'
+                      ? 'border-gdfa-red text-gdfa-red'
+                      : 'border-transparent text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  Official Standings ({compOverview.standings?.length || 0})
+                </button>
+                <button
+                  onClick={() => setActiveTab('fixtures')}
+                  className={`py-3 px-5 text-xs font-bold uppercase tracking-wider border-b-2 transition ${
+                    activeTab === 'fixtures'
+                      ? 'border-gdfa-red text-gdfa-red'
+                      : 'border-transparent text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  Fixtures & Results ({compOverview.matches?.length || 0})
+                </button>
+                <button
+                  onClick={() => setActiveTab('clubs')}
+                  className={`py-3 px-5 text-xs font-bold uppercase tracking-wider border-b-2 transition ${
+                    activeTab === 'clubs'
+                      ? 'border-gdfa-red text-gdfa-red'
+                      : 'border-transparent text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  Participating Teams ({compOverview.clubs?.length || 0})
+                </button>
+              </div>
+
+              {/* Tab 1: Standings */}
+              {activeTab === 'standings' && (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-slate-900 text-white font-bold uppercase text-[10px]">
+                      <tr>
+                        <th className="py-2.5 px-3 text-center">Pos</th>
+                        <th className="py-2.5 px-3">Club</th>
+                        <th className="py-2.5 px-2 text-center">P</th>
+                        <th className="py-2.5 px-2 text-center">W</th>
+                        <th className="py-2.5 px-2 text-center">D</th>
+                        <th className="py-2.5 px-2 text-center">L</th>
+                        <th className="py-2.5 px-2 text-center">GF</th>
+                        <th className="py-2.5 px-2 text-center">GA</th>
+                        <th className="py-2.5 px-2 text-center">GD</th>
+                        <th className="py-2.5 px-3 text-center text-gdfa-gold font-black">Pts</th>
+                        <th className="py-2.5 px-3 text-center">Form</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {compOverview.standings?.map((row) => (
+                        <tr key={row.id} className="hover:bg-slate-50">
+                          <td className="py-2.5 px-3 text-center font-bold">{row.position}</td>
+                          <td className="py-2.5 px-3 font-bold text-slate-800 flex items-center gap-2">
+                            <img src={row.club_logo || '/placeholder-club.png'} alt="" className="w-5 h-5 rounded-full object-contain" />
+                            <span>{row.club_name}</span>
+                          </td>
+                          <td className="py-2.5 px-2 text-center">{row.played}</td>
+                          <td className="py-2.5 px-2 text-center">{row.won}</td>
+                          <td className="py-2.5 px-2 text-center">{row.drawn}</td>
+                          <td className="py-2.5 px-2 text-center">{row.lost}</td>
+                          <td className="py-2.5 px-2 text-center text-slate-500">{row.goals_for}</td>
+                          <td className="py-2.5 px-2 text-center text-slate-500">{row.goals_against}</td>
+                          <td className="py-2.5 px-2 text-center font-semibold">{row.goal_difference}</td>
+                          <td className="py-2.5 px-3 text-center font-black bg-slate-50">{row.points}</td>
+                          <td className="py-2.5 px-3 text-center">
+                            <div className="flex items-center justify-center gap-0.5">
+                              {row.form ? row.form.split(',').map((char, i) => (
+                                <span key={i} className={`w-4 h-4 rounded-xs text-[9px] font-black flex items-center justify-center text-white ${char === 'W' ? 'bg-emerald-600' : char === 'D' ? 'bg-amber-500' : 'bg-rose-500'}`}>
+                                  {char}
+                                </span>
+                              )) : '-'}
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {/* Tab 2: Fixtures */}
+              {activeTab === 'fixtures' && (
+                <div className="space-y-3">
+                  {compOverview.matches?.map((m) => (
+                    <div key={m.id} className="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+                      <div className="flex items-center space-x-3 w-full sm:w-auto justify-between sm:justify-start">
+                        <span className="font-bold text-slate-800 text-sm sm:w-40 text-right truncate">{m.home_team_name}</span>
+                        <span className="font-black text-sm px-3 py-1 bg-white rounded border border-slate-200 text-gdfa-navy">
+                          {m.status === 'UPCOMING' ? 'vs' : `${m.home_score} - ${m.away_score}`}
+                        </span>
+                        <span className="font-bold text-slate-800 text-sm sm:w-40 truncate">{m.away_team_name}</span>
+                      </div>
+                      <div className="flex items-center gap-3 text-slate-500">
+                        <span className="flex items-center gap-1">
+                          <MapPin size={11} className="text-gdfa-red" />
+                          {m.venue_name}
+                        </span>
+                        <span>{new Date(m.scheduled_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
+                        <Badge variant={m.status === 'FINALIZED' ? 'success' : m.status === 'LIVE' ? 'live' : 'default'} size="sm">
+                          {m.status_display}
+                        </Badge>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Tab 3: Clubs */}
+              {activeTab === 'clubs' && (
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {compOverview.clubs?.map((entry) => (
+                    <div key={entry.id} className="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center space-x-3">
+                      <img src={entry.club_logo || '/placeholder-club.png'} alt="" className="w-8 h-8 rounded-full object-contain bg-white p-1" />
+                      <div className="truncate">
+                        <h4 className="font-bold text-xs text-slate-800 truncate">{entry.club_name}</h4>
+                        <span className="text-[10px] text-slate-400 font-semibold">{entry.group_name || 'Division 1'}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <p className="text-sm text-slate-500">No competition overview available.</p>
+          )}
+        </Modal>
+      )}
+    </div>
+  );
+};

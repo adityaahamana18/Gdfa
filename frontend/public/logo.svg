@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A192F" />
+      <stop offset="100%" stop-color="#123262" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#B91C1C" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Shield Crest -->
+  <path d="M100 8 C145 8, 178 22, 178 48 C178 122, 142 165, 100 192 C58 165, 22 122, 22 48 C22 22, 55 8, 100 8 Z" fill="url(#shieldGrad)" stroke="url(#goldGrad)" stroke-width="5" />
+  
+  <!-- Inner Shield Trim -->
+  <path d="M100 18 C138 18, 166 29, 166 52 C166 116, 136 154, 100 178 C64 154, 34 116, 34 52 C34 29, 62 18, 100 18 Z" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.3" />
+
+  <!-- Gold Laurel / Ribbon Banner Behind -->
+  <path d="M40 135 Q100 155 160 135 Q100 170 40 135 Z" fill="url(#goldGrad)" opacity="0.9" />
+
+  <!-- Football Graphic -->
+  <g transform="translate(100, 85)">
+    <!-- Ball Base -->
+    <circle r="36" fill="#FFFFFF" stroke="#0A192F" stroke-width="2.5" />
+    <!-- Center Pentagon -->
+    <polygon points="0,-12 11,-4 7,10 -7,10 -11,-4" fill="#0A192F" />
+    <!-- Outer Pentagons/Lines -->
+    <path d="M0,-12 L0,-36 M11,-4 L32,-14 M7,10 L25,27 M-7,10 L-25,27 M-11,-4 L-32,-14" stroke="#0A192F" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M0,-36 A36 36 0 0 1 32,-14 L20,-10 M32,-14 A36 36 0 0 1 25,27 L18,17 M25,27 A36 36 0 0 1 -25,27 L-18,17 M-25,27 A36 36 0 0 1 -32,-14 L-20,-10 M-32,-14 A36 36 0 0 1 0,-36 L0,-24" fill="#0A192F" />
+  </g>
+
+  <!-- GDFA Header Text -->
+  <text x="100" y="44" font-family="'Outfit', 'Inter', sans-serif" font-weight="900" font-size="20" fill="url(#goldGrad)" text-anchor="middle" letter-spacing="3">GDFA</text>
+  
+  <!-- Subtitle Text -->
+  <text x="100" y="146" font-family="'Inter', sans-serif" font-weight="700" font-size="9" fill="#0A192F" text-anchor="middle" letter-spacing="1.5">GWALIOR</text>
+  <text x="100" y="162" font-family="'Inter', sans-serif" font-weight="600" font-size="7" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">ESTD 1952</text>
+  
+  <!-- Red Star at Bottom -->
+  <polygon points="100,170 102,175 107,175 103,178 105,183 100,180 95,183 97,178 93,175 98,175" fill="url(#redGrad)" />
+</svg>

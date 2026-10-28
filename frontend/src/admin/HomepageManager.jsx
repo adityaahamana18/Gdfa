@@ -1,0 +1,373 @@
+import React, { useState, useEffect } from 'react';
+import { contentService, siteService } from '../api/client';
+import { Plus, Edit2, Trash2, CheckCircle2, Megaphone, Sliders, Image, Save } from 'lucide-react';
+import { LoadingSpinner } from '../components/common/LoadingSpinner';
+import { Modal } from '../components/common/Modal';
+import { Badge } from '../components/common/Badge';
+
+export const HomepageManager = () => {
+  const [slides, setSlides] = useState([]);
+  const [settings, setSettings] = useState(null);
+  const [tickerText, setTickerText] = useState('');
+  const [tickerActive, setTickerActive] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [editingSlide, setEditingSlide] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [msg, setMsg] = useState('');
+
+  const [slideForm, setSlideForm] = useState({
+    title: '',
+    subtitle: '',
+    cta_text: 'Explore Competitions',
+    cta_url: '/competitions',
+    image_url: '',
+    display_order: 0,
+    is_active: true,
+  });
+
+  const loadData = async () => {
+    try {
+      const [slidesRes, settingsRes] = await Promise.all([
+        contentService.getHeroSlides(true),
+        siteService.getSettings(),
+      ]);
+      setSlides(slidesRes?.results || slidesRes || []);
+      setSettings(settingsRes);
+      setTickerText(settingsRes?.announcement_ticker || '');
+      setTickerActive(settingsRes?.ticker_active ?? true);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const handleOpenAdd = () => {
+    setEditingSlide(null);
+    setSlideForm({
+      title: '',
+      subtitle: '',
+      cta_text: 'Explore Competitions',
+      cta_url: '/competitions',
+      image_url: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80',
+      display_order: slides.length + 1,
+      is_active: true,
+    });
+    setModalOpen(true);
+  };
+
+  const handleOpenEdit = (slide) => {
+    setEditingSlide(slide);
+    setSlideForm({
+      title: slide.title,
+      subtitle: slide.subtitle,
+      cta_text: slide.cta_text,
+      cta_url: slide.cta_url,
+      image_url: slide.image_url || '',
+      display_order: slide.display_order,
+      is_active: slide.is_active,
+    });
+    setModalOpen(true);
+  };
+
+  const handleDeleteSlide = async (id) => {
+    if (!window.confirm('Are you sure you want to delete this hero slide?')) return;
+    try {
+      await contentService.deleteHeroSlide(id);
+      loadData();
+    } catch (err) {
+      alert(err.message || 'Failed to delete slide.');
+    }
+  };
+
+  const handleSaveSlide = async (e) => {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      if (editingSlide) {
+        await contentService.updateHeroSlide(editingSlide.id, slideForm);
+      } else {
+        await contentService.createHeroSlide(slideForm);
+      }
+      setModalOpen(false);
+      loadData();
+    } catch (err) {
+      alert(err.message || 'Failed to save slide.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleSaveTicker = async (e) => {
+    e.preventDefault();
+    setSaving(true);
+    setMsg('');
+    try {
+      await siteService.updateSettings({
+        announcement_ticker: tickerText,
+        ticker_active: tickerActive,
+      });
+      setMsg('Announcement ticker updated successfully!');
+      setTimeout(() => setMsg(''), 4000);
+    } catch (err) {
+      alert('Failed to update ticker.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (loading) return <LoadingSpinner fullPage text="Loading Homepage Components..." />;
+
+  return (
+    <div className="space-y-8">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h1 className="font-heading font-black text-2xl text-gdfa-navy uppercase tracking-wide">
+            Homepage Content Manager
+          </h1>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Manage public hero banner slider, announcement ticker, and featured highlights
+          </p>
+        </div>
+        <button
+          onClick={handleOpenAdd}
+          className="inline-flex items-center gap-2 bg-gdfa-navy hover:bg-gdfa-blue text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl shadow-xs transition"
+        >
+          <Plus size={15} />
+          <span>Add Hero Slide</span>
+        </button>
+      </div>
+
+      {/* Live Announcement Ticker Section */}
+      <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+        <div className="flex items-center space-x-2 text-gdfa-navy">
+          <Megaphone size={18} className="text-gdfa-red" />
+          <h2 className="font-heading font-bold text-sm uppercase tracking-wide">
+            Live Header Announcement Ticker
+          </h2>
+        </div>
+
+        {msg && (
+          <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 p-3 rounded-xl text-xs font-semibold">
+            {msg}
+          </div>
+        )}
+
+        <form onSubmit={handleSaveTicker} className="space-y-4">
+          <div>
+            <textarea
+              rows={2}
+              value={tickerText}
+              onChange={(e) => setTickerText(e.target.value)}
+              placeholder="Enter announcement text to broadcast on the website header..."
+              className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl p-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+            />
+          </div>
+
+          <div className="flex items-center justify-between">
+            <label className="flex items-center space-x-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={tickerActive}
+                onChange={(e) => setTickerActive(e.target.checked)}
+                className="rounded border-slate-300 text-gdfa-accent focus:ring-gdfa-accent"
+              />
+              <span>Display live ticker on public portal</span>
+            </label>
+
+            <button
+              type="submit"
+              disabled={saving}
+              className="inline-flex items-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-xl shadow-xs transition disabled:opacity-50"
+            >
+              <Save size={14} />
+              <span>{saving ? 'Updating...' : 'Save Ticker'}</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* Hero Slides Table */}
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div className="p-6 border-b border-slate-100 flex items-center justify-between">
+          <h2 className="font-heading font-bold text-base text-gdfa-navy uppercase tracking-wide">
+            Hero Slides Carousel ({slides.length})
+          </h2>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-slate-900 text-white font-bold uppercase text-[10px]">
+              <tr>
+                <th className="py-3 px-4 w-16">Preview</th>
+                <th className="py-3 px-4">Title & Subtitle</th>
+                <th className="py-3 px-4">Button CTA</th>
+                <th className="py-3 px-3 text-center">Order</th>
+                <th className="py-3 px-3 text-center">Status</th>
+                <th className="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {slides.map((s) => (
+                <tr key={s.id} className="hover:bg-slate-50 transition">
+                  <td className="py-3 px-4">
+                    <img
+                      src={s.effective_image || s.image_url}
+                      alt=""
+                      className="w-12 h-8 object-cover rounded border border-slate-200"
+                    />
+                  </td>
+                  <td className="py-3 px-4">
+                    <span className="font-bold text-slate-800 block text-xs">{s.title}</span>
+                    <span className="text-[11px] text-slate-400 line-clamp-1">{s.subtitle}</span>
+                  </td>
+                  <td className="py-3 px-4 text-slate-600">
+                    <span className="font-semibold">{s.cta_text}</span>
+                    <span className="text-[10px] text-slate-400 block font-mono">{s.cta_url}</span>
+                  </td>
+                  <td className="py-3 px-3 text-center font-bold text-slate-700">{s.display_order}</td>
+                  <td className="py-3 px-3 text-center">
+                    <Badge variant={s.is_active ? 'success' : 'default'} size="sm">
+                      {s.is_active ? 'Active' : 'Disabled'}
+                    </Badge>
+                  </td>
+                  <td className="py-3 px-4 text-right">
+                    <div className="flex items-center justify-end space-x-2">
+                      <button
+                        onClick={() => handleOpenEdit(s)}
+                        className="p-1.5 text-slate-500 hover:text-gdfa-navy hover:bg-slate-100 rounded-lg transition"
+                      >
+                        <Edit2 size={14} />
+                      </button>
+                      <button
+                        onClick={() => handleDeleteSlide(s.id)}
+                        className="p-1.5 text-slate-500 hover:text-gdfa-red hover:bg-red-50 rounded-lg transition"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Add / Edit Slide Modal */}
+      {modalOpen && (
+        <Modal
+          isOpen={modalOpen}
+          onClose={() => setModalOpen(false)}
+          title={editingSlide ? 'Edit Hero Slide' : 'Add New Hero Slide'}
+        >
+          <form onSubmit={handleSaveSlide} className="space-y-4">
+            <div>
+              <label className="block text-xs font-bold uppercase text-slate-700 mb-1">Slide Title *</label>
+              <input
+                type="text"
+                required
+                value={slideForm.title}
+                onChange={(e) => setSlideForm({ ...slideForm, title: e.target.value })}
+                placeholder="e.g. GDFA District Senior League 2026"
+                className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl px-3.5 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase text-slate-700 mb-1">Subtitle</label>
+              <input
+                type="text"
+                value={slideForm.subtitle}
+                onChange={(e) => setSlideForm({ ...slideForm, subtitle: e.target.value })}
+                placeholder="Brief explanatory lead line..."
+                className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl px-3.5 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold uppercase text-slate-700 mb-1">Button Label</label>
+                <input
+                  type="text"
+                  value={slideForm.cta_text}
+                  onChange={(e) => setSlideForm({ ...slideForm, cta_text: e.target.value })}
+                  placeholder="Explore Competitions"
+                  className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl px-3.5 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold uppercase text-slate-700 mb-1">Destination URL</label>
+                <input
+                  type="text"
+                  value={slideForm.cta_url}
+                  onChange={(e) => setSlideForm({ ...slideForm, cta_url: e.target.value })}
+                  placeholder="/competitions"
+                  className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl px-3.5 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase text-slate-700 mb-1">Image URL</label>
+              <input
+                type="url"
+                value={slideForm.image_url}
+                onChange={(e) => setSlideForm({ ...slideForm, image_url: e.target.value })}
+                placeholder="https://..."
+                className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl px-3.5 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 items-center pt-2">
+              <div>
+                <label className="block text-xs font-bold uppercase text-slate-700 mb-1">Display Order</label>
+                <input
+                  type="number"
+                  value={slideForm.display_order}
+                  onChange={(e) => setSlideForm({ ...slideForm, display_order: parseInt(e.target.value) || 0 })}
+                  className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl px-3.5 py-2.5 outline-hidden"
+                />
+              </div>
+
+              <div className="pt-4">
+                <label className="flex items-center space-x-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={slideForm.is_active}
+                    onChange={(e) => setSlideForm({ ...slideForm, is_active: e.target.checked })}
+                    className="rounded border-slate-300 text-gdfa-accent"
+                  />
+                  <span>Active & Visible</span>
+                </label>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-slate-100 flex justify-end space-x-3">
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={saving}
+                className="px-5 py-2 bg-gdfa-navy hover:bg-gdfa-blue text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-xs"
+              >
+                {saving ? 'Saving...' : 'Save Hero Slide'}
+              </button>
+            </div>
+          </form>
+        </Modal>
+      )}
+    </div>
+  );
+};

@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: gdfa_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: gdfa_db
+      POSTGRES_USER: gdfa_user
+      POSTGRES_PASSWORD: gdfa_secure_password_2026
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: gdfa_django_backend
+    restart: always
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py collectstatic --noinput &&
+             gunicorn gdfa_backend.wsgi:application --bind 0.0.0.0:8000"
+    volumes:
+      - ./backend/media:/app/media
+      - ./backend/staticfiles:/app/staticfiles
+    environment:
+      - DJANGO_DEBUG=False
+      - DJANGO_SECRET_KEY=production-secret-key-change-me
+      - DJANGO_ALLOWED_HOSTS=*
+      - DB_ENGINE=postgres
+      - DB_NAME=gdfa_db
+      - DB_USER=gdfa_user
+      - DB_PASSWORD=gdfa_secure_password_2026
+      - DB_HOST=db
+      - DB_PORT=5432
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: gdfa_react_frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
