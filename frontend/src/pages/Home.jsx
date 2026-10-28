@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Trophy, Calendar, Users, ArrowRight, ChevronLeft, ChevronRight, 
-  MapPin, Shield, CheckCircle2, Award, FileText, Play, ExternalLink,
+  MapPin, Shield, CheckCircle2, Award, FileText, Play, Pause, ExternalLink,
   Sparkles, Clock, ArrowUpRight, Flame, ChevronRight as ChevronIcon
 } from 'lucide-react';
 import { 
@@ -73,30 +73,107 @@ export const Home = () => {
     fetchData();
   }, []);
 
-  // Slide carousel timer
+  // 8 Official Tournament Ceremony Photos for interactive slideshows
+  const tournamentSlides = [
+    {
+      id: 1,
+      image: '/images/gdfa-u15-league-banner.jpg',
+      title: 'Gwalior Under-15 Football League 2026',
+      subtitle: 'Official tournament stage backdrop organized by GDFA & Sports and Youth Welfare Department Gwalior.',
+      tag: 'Stage Backdrop Banner',
+      venue: 'Captain Roop Singh Stadium'
+    },
+    {
+      id: 2,
+      image: '/images/gdfa-flag-parade.jpg',
+      title: 'GDFA Official Crest Flag March',
+      subtitle: 'Youth footballers carrying the official association crest flag across the stadium pitch.',
+      tag: 'GDFA Flag March-Past',
+      venue: 'Captain Roop Singh Stadium'
+    },
+    {
+      id: 3,
+      image: '/images/galav-fc-parade.jpg',
+      title: 'Galav Football Club Youth Parade',
+      subtitle: 'Galav FC youth squad parading proudly with their golden lion standard.',
+      tag: 'Galav FC Squad Parade',
+      venue: 'Opening Ceremony Parade'
+    },
+    {
+      id: 4,
+      image: '/images/birla-nagar-fc-parade.jpg',
+      title: 'Birla Nagar FC — Play Smart, Play Together',
+      subtitle: 'Birla Nagar FC contingent led by team captain bearing the golden eagle banner.',
+      tag: 'Birla Nagar FC Parade',
+      venue: 'Opening Ceremony Parade'
+    },
+    {
+      id: 5,
+      image: '/images/mlb-boys-fc-parade.jpg',
+      title: 'MLB Boys FC — Strength in Unity',
+      subtitle: 'MLB Boys Football Club squad marching in disciplined team formation.',
+      tag: 'MLB Boys FC March Past',
+      venue: 'Opening Ceremony Parade'
+    },
+    {
+      id: 6,
+      image: '/images/gdfa-stadium-opening-ceremony.jpg',
+      title: 'Participating Teams Grand Assembly',
+      subtitle: 'All affiliated club squads assembled on stadium turf during opening declarations.',
+      tag: 'Grand Team Lineup',
+      venue: 'Captain Roop Singh Stadium Arena'
+    },
+    {
+      id: 7,
+      image: '/images/gdfa-u15-league-podium.jpg',
+      title: 'Official Trophy & Match Ball Stand',
+      subtitle: 'Official tournament match ball and trophy presentation podium stand.',
+      tag: 'Trophy & Match Ball Stand',
+      venue: 'Captain Roop Singh Stadium'
+    },
+    {
+      id: 8,
+      image: '/images/gdfa-youth-action-player.jpg',
+      title: 'Under-15 Match Action & Ball Control',
+      subtitle: 'Dynamic match moment capturing youth footballer #8 controlling play under pressure.',
+      tag: 'Championship Match Action',
+      venue: 'U-15 District Championship'
+    },
+  ];
+
+  const [heroSlideIdx, setHeroSlideIdx] = useState(0);
+  const [gallerySlideIdx, setGallerySlideIdx] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  // Auto-advance for Hero 8-photo slideshow (every 4.5 seconds)
   useEffect(() => {
-    if (heroSlides.length <= 1) return;
     const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 6000);
+      setHeroSlideIdx((prev) => (prev + 1) % tournamentSlides.length);
+    }, 4500);
     return () => clearInterval(timer);
-  }, [heroSlides.length]);
+  }, [tournamentSlides.length]);
+
+  // Auto-advance for Gallery Theater slideshow (every 5 seconds, pausable)
+  useEffect(() => {
+    if (!isPlaying) return;
+    const timer = setInterval(() => {
+      setGallerySlideIdx((prev) => (prev + 1) % tournamentSlides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [isPlaying, tournamentSlides.length]);
 
   if (loading) return <LoadingSpinner fullPage text="Loading GDFA Official Federation Portal..." />;
 
-  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-  const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
-
   // Fallback hero if CMS slides are empty
   const defaultSlide = {
-    title: "THE GAME. THE COMMUNITY. THE FUTURE.",
-    subtitle: "Governing, developing, and inspiring football excellence across Gwalior district under the charter of MPFA and AIFF since 1952.",
+    title: "Gwalior Under-15 Football League 2026",
+    subtitle: "Organized by District Football Association Gwalior & Sports and Youth Welfare Department Gwalior.",
     effective_image: "/images/gdfa-u15-league-banner.jpg",
     cta_text: "Explore Competitions",
     cta_url: "/competitions"
   };
 
-  const activeSlide = heroSlides.length > 0 ? heroSlides[currentSlide] : defaultSlide;
+  const activeSlide = heroSlides.length > 0 ? heroSlides[0] : defaultSlide;
   const featuredNews = news[0];
   const supportingNews = news.slice(1, 4);
 
@@ -155,51 +232,77 @@ export const Home = () => {
               </div>
             </div>
 
-            {/* Right Showcase Column: Full, Clear, 100% Uncropped Image */}
+            {/* Right Showcase Column: Full, Clear 8-Photo Interactive Slideshow */}
             <div className="lg:col-span-7">
-              <div className="bg-white/5 p-2 sm:p-3 rounded-2xl border border-white/15 shadow-2xl backdrop-blur-xs group">
-                <div className="rounded-xl overflow-hidden bg-slate-950 flex items-center justify-center">
+              <div className="bg-white/5 p-2 sm:p-3 rounded-2xl border border-white/15 shadow-2xl backdrop-blur-xs group relative">
+                {/* Image Display Frame */}
+                <div className="rounded-xl overflow-hidden bg-slate-950 flex items-center justify-center relative min-h-[280px] sm:min-h-[400px]">
                   <img
-                    src={activeSlide.effective_image || activeSlide.image_url || defaultSlide.effective_image}
-                    alt={activeSlide.title}
-                    className="w-full h-auto max-h-[520px] object-contain transition-transform duration-500 group-hover:scale-101"
+                    src={tournamentSlides[heroSlideIdx].image}
+                    alt={tournamentSlides[heroSlideIdx].title}
+                    className="w-full h-auto max-h-[500px] object-contain transition-all duration-700"
                   />
+
+                  {/* Previous / Next buttons */}
+                  <button
+                    onClick={() => setHeroSlideIdx((prev) => (prev - 1 + tournamentSlides.length) % tournamentSlides.length)}
+                    className="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/80 hover:bg-gdfa-red text-white flex items-center justify-center backdrop-blur-sm transition border border-white/20 shadow-md opacity-85 hover:opacity-100"
+                    aria-label="Previous Photo"
+                  >
+                    <ChevronLeft size={20} />
+                  </button>
+                  <button
+                    onClick={() => setHeroSlideIdx((prev) => (prev + 1) % tournamentSlides.length)}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/80 hover:bg-gdfa-red text-white flex items-center justify-center backdrop-blur-sm transition border border-white/20 shadow-md opacity-85 hover:opacity-100"
+                    aria-label="Next Photo"
+                  >
+                    <ChevronRight size={20} />
+                  </button>
+
+                  {/* Top-right Tag Badge */}
+                  <div className="absolute top-3 right-3">
+                    <span className="bg-gdfa-red text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-sm shadow-md">
+                      {tournamentSlides[heroSlideIdx].tag}
+                    </span>
+                  </div>
+
+                  {/* Bottom Counter */}
+                  <div className="absolute bottom-3 right-3 bg-slate-900/85 backdrop-blur-sm text-white px-2.5 py-1 rounded-sm font-mono text-[11px] font-bold border border-white/15">
+                    0{heroSlideIdx + 1} / 0{tournamentSlides.length}
+                  </div>
                 </div>
-                <div className="p-3 pb-1 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-300 gap-1">
-                  <span className="font-semibold text-gdfa-gold truncate">
-                    Gwalior Under-15 Football League 2026 — Official Stage Backdrop
-                  </span>
-                  <span className="text-[11px] text-slate-400 font-mono shrink-0">
-                    GDFA & Sports Dept Gwalior
-                  </span>
+
+                {/* Caption Bar & 8 Dot Indicators */}
+                <div className="p-3 pb-1 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-300 gap-2">
+                  <div className="min-w-0">
+                    <span className="font-semibold text-gdfa-gold block truncate">
+                      {tournamentSlides[heroSlideIdx].title}
+                    </span>
+                    <span className="text-[11px] text-slate-400 truncate block">
+                      {tournamentSlides[heroSlideIdx].subtitle}
+                    </span>
+                  </div>
+
+                  {/* 8 Dot Indicators */}
+                  <div className="flex items-center space-x-1.5 shrink-0 pt-1 sm:pt-0">
+                    {tournamentSlides.map((_, dotIdx) => (
+                      <button
+                        key={dotIdx}
+                        onClick={() => setHeroSlideIdx(dotIdx)}
+                        className={`h-2 rounded-full transition-all ${
+                          dotIdx === heroSlideIdx
+                            ? 'w-6 bg-gdfa-red'
+                            : 'w-2 bg-white/30 hover:bg-white/60'
+                        }`}
+                        aria-label={`Go to slide ${dotIdx + 1}`}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-
-        {/* Carousel Slide Indicators & Controls (if multiple slides exist) */}
-        {heroSlides.length > 1 && (
-          <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-8 z-20 flex items-center space-x-2 bg-slate-900/90 px-3 py-1.5 rounded-sm backdrop-blur-md border border-white/15">
-            <button
-              onClick={prevSlide}
-              className="w-8 h-8 rounded-sm hover:bg-gdfa-red text-white flex items-center justify-center transition"
-              aria-label="Previous Slide"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <span className="text-xs font-mono font-bold px-2 text-slate-200">
-              0{currentSlide + 1} / 0{heroSlides.length}
-            </span>
-            <button
-              onClick={nextSlide}
-              className="w-8 h-8 rounded-sm hover:bg-gdfa-red text-white flex items-center justify-center transition"
-              aria-label="Next Slide"
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
-        )}
       </section>
 
       {/* ========================================================
@@ -734,66 +837,126 @@ export const Home = () => {
       </section>
 
       {/* ========================================================
-          7. VISUAL MEDIA & PHOTO HIGHLIGHTS
+          7. VISUAL MEDIA & 8-PHOTO SLIDESHOW THEATER
          ======================================================== */}
-      {gallery.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-2 border-b border-slate-200 pb-4">
-            <div>
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-gdfa-red animate-pulse" />
               <span className="text-xs font-extrabold text-gdfa-red uppercase tracking-wider block">
-                Visual Archives
+                Official Tournament Photography Slideshow
               </span>
-              <h2 className="font-heading font-black text-gdfa-navy text-2xl sm:text-3xl tracking-tight">
-                Media Highlights & Matchday Moments
-              </h2>
             </div>
+            <h2 className="font-heading font-black text-gdfa-navy text-2xl sm:text-3xl tracking-tight mt-1">
+              Gwalior Under-15 League — Opening Ceremony & Highlights
+            </h2>
+          </div>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setIsPlaying(!isPlaying)}
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-gdfa-navy bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-sm border border-slate-200 transition"
+              title="Toggle slideshow autoplay"
+            >
+              {isPlaying ? <Pause size={13} className="text-gdfa-red" /> : <Play size={13} className="text-emerald-600" />}
+              <span>{isPlaying ? 'Pause Slideshow' : 'Play Slideshow'}</span>
+            </button>
             <Link
               to="/gallery"
               className="inline-flex items-center gap-1.5 text-xs font-extrabold text-gdfa-red hover:text-gdfa-crimson uppercase tracking-wider"
             >
-              <span>View Full Gallery</span>
+              <span>Full Archives</span>
               <ArrowRight size={14} />
             </Link>
           </div>
+        </div>
 
-          {/* Clean, Full, Unobstructed Matchday Photo Highlights */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {(gallery[0]?.assets && gallery[0].assets.length > 0 ? gallery[0].assets.slice(0, 8) : [
-              { file_url: '/images/gdfa-flag-parade.jpg', title: 'GDFA Flag March-Past', caption: 'Youth squad carrying association crest' },
-              { file_url: '/images/galav-fc-parade.jpg', title: 'Galav FC Squad Parade', caption: 'Marching with club standard' },
-              { file_url: '/images/birla-nagar-fc-parade.jpg', title: 'Birla Nagar FC Parade', caption: 'Play Smart, Play Together' },
-              { file_url: '/images/mlb-boys-fc-parade.jpg', title: 'MLB Boys FC March Past', caption: 'Strength in Unity contingent' },
-              { file_url: '/images/gdfa-stadium-opening-ceremony.jpg', title: 'Grand Stadium Lineup', caption: 'Opening ceremony at Roop Singh Stadium' },
-              { file_url: '/images/gdfa-u15-league-podium.jpg', title: 'U-15 League Trophy Podium', caption: 'Official match ball & trophy stand' },
-              { file_url: '/images/gdfa-youth-action-player.jpg', title: 'Youth Match Action Shot', caption: 'Precision ball control under pressure' },
-              { file_url: '/images/gdfa-u15-league-banner.jpg', title: 'Official League Stage Backdrop', caption: 'GDFA & Sports Dept Gwalior' },
-            ]).map((photo, pIdx) => (
-              <Link
-                key={photo.id || pIdx}
-                to="/gallery"
-                className="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs card-hover flex flex-col justify-between"
-              >
-                {/* 100% Bright & Clear, No Dark Overlays */}
-                <div className="relative aspect-[4/3] bg-slate-100 overflow-hidden">
-                  <img
-                    src={photo.file_url || photo.file}
-                    alt={photo.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-104"
-                  />
-                </div>
-                <div className="p-3.5 bg-white space-y-0.5">
-                  <h4 className="font-heading font-black text-slate-900 text-xs truncate group-hover:text-gdfa-red transition">
-                    {photo.title}
-                  </h4>
-                  <p className="text-[10px] text-slate-500 font-semibold truncate">
-                    {photo.caption || 'Captain Roop Singh Stadium'}
-                  </p>
-                </div>
-              </Link>
-            ))}
+        {/* Big Theater Showcase Card */}
+        <div className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-md">
+          {/* Main Photo Display Area: 100% Full & Clear, Zero Cropping */}
+          <div className="relative bg-slate-950 flex items-center justify-center min-h-[340px] sm:min-h-[480px] lg:min-h-[560px] overflow-hidden group">
+            <img
+              src={tournamentSlides[gallerySlideIdx].image}
+              alt={tournamentSlides[gallerySlideIdx].title}
+              className="w-full h-auto max-h-[560px] object-contain transition-all duration-500"
+            />
+
+            {/* Previous & Next Navigation Arrows */}
+            <button
+              onClick={() => setGallerySlideIdx((prev) => (prev - 1 + tournamentSlides.length) % tournamentSlides.length)}
+              className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-gdfa-red text-white flex items-center justify-center backdrop-blur-md transition border border-white/20 shadow-xl opacity-85 group-hover:opacity-100"
+              aria-label="Previous Slide"
+            >
+              <ChevronLeft size={24} />
+            </button>
+            <button
+              onClick={() => setGallerySlideIdx((prev) => (prev + 1) % tournamentSlides.length)}
+              className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-gdfa-red text-white flex items-center justify-center backdrop-blur-md transition border border-white/20 shadow-xl opacity-85 group-hover:opacity-100"
+              aria-label="Next Slide"
+            >
+              <ChevronRight size={24} />
+            </button>
+
+            {/* Slide Index Badge */}
+            <div className="absolute top-4 right-4 bg-slate-900/85 text-white text-xs font-mono font-bold px-3 py-1.5 rounded-sm border border-white/15 backdrop-blur-sm shadow-md">
+              Photo {gallerySlideIdx + 1} of {tournamentSlides.length}
+            </div>
+
+            {/* Category Tag Badge */}
+            <div className="absolute top-4 left-4">
+              <span className="bg-gdfa-red text-white text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-sm shadow-md">
+                {tournamentSlides[gallerySlideIdx].tag}
+              </span>
+            </div>
           </div>
-        </section>
-      )}
+
+          {/* Caption & Metadata Bar */}
+          <div className="p-5 sm:p-6 bg-white border-t border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <h3 className="font-heading font-black text-slate-900 text-lg sm:text-xl">
+                {tournamentSlides[gallerySlideIdx].title}
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
+                {tournamentSlides[gallerySlideIdx].subtitle}
+              </p>
+            </div>
+            <div className="text-xs text-slate-400 font-mono shrink-0">
+              Venue: <span className="text-gdfa-navy font-bold">{tournamentSlides[gallerySlideIdx].venue}</span>
+            </div>
+          </div>
+
+          {/* 8-Photo Thumbnail Carousel Bar */}
+          <div className="p-4 sm:p-5 bg-slate-50 border-t border-slate-200">
+            <div className="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-3 flex items-center justify-between">
+              <span>Select any photo to preview (8 Official Ceremony Photos):</span>
+              <span className="text-gdfa-red font-bold">Active: #{gallerySlideIdx + 1}</span>
+            </div>
+            <div className="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
+              {tournamentSlides.map((thumb, tIdx) => (
+                <button
+                  key={thumb.id}
+                  onClick={() => setGallerySlideIdx(tIdx)}
+                  className={`relative aspect-[4/3] rounded-xl overflow-hidden border-2 transition transform hover:scale-103 ${
+                    tIdx === gallerySlideIdx
+                      ? 'border-gdfa-red ring-2 ring-gdfa-red/30 shadow-md'
+                      : 'border-slate-200 opacity-70 hover:opacity-100'
+                  }`}
+                  aria-label={`Show ${thumb.title}`}
+                >
+                  <img
+                    src={thumb.image}
+                    alt={thumb.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute bottom-1 right-1 bg-slate-950/80 text-white font-mono text-[9px] font-bold px-1 rounded-xs">
+                    {tIdx + 1}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ========================================================
           8. ASSOCIATION CALL TO ACTION (Trials & Affiliations)
