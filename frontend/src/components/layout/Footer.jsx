@@ -78,13 +78,7 @@ export const Footer = ({ settings }) => {
               </li>
               <li>
                 <Link to="/matches" className="text-slate-300 hover:text-white transition flex items-center justify-between">
-                  <span>Fixtures & Results</span>
-                  <ArrowUpRight size={12} className="text-gdfa-red" />
-                </Link>
-              </li>
-              <li>
-                <Link to="/matches" className="text-slate-300 hover:text-white transition flex items-center justify-between">
-                  <span>Official League Standings</span>
+                  <span>Fixtures & League Standings</span>
                   <ArrowUpRight size={12} className="text-gdfa-red" />
                 </Link>
               </li>
@@ -95,8 +89,8 @@ export const Footer = ({ settings }) => {
                 </Link>
               </li>
               <li>
-                <Link to="/officials" className="text-slate-300 hover:text-white transition flex items-center justify-between">
-                  <span>Accredited Technical Staff</span>
+                <Link to="/gallery" className="text-slate-300 hover:text-white transition flex items-center justify-between">
+                  <span>Official Tournament Gallery</span>
                   <ArrowUpRight size={12} className="text-gdfa-red" />
                 </Link>
               </li>

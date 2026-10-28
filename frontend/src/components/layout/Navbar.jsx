@@ -246,15 +246,8 @@ export const Navbar = ({ settings }) => {
                         to="/matches"
                         className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
                       >
-                        <span className="block font-extrabold">Fixtures, Results & Scores</span>
-                        <span className="block text-[10px] text-slate-400 font-normal">Live updates & finalized match reports</span>
-                      </Link>
-                      <Link
-                        to="/matches"
-                        className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                      >
-                        <span className="block font-extrabold">Official Standings</span>
-                        <span className="block text-[10px] text-slate-400 font-normal">Points tables and tie-break records</span>
+                        <span className="block font-extrabold">Fixtures & League Standings</span>
+                        <span className="block text-[10px] text-slate-400 font-normal">Live updates, finalized reports & points table</span>
                       </Link>
                     </motion.div>
                   )}
@@ -271,18 +264,6 @@ export const Navbar = ({ settings }) => {
                 }`}
               >
                 Clubs
-              </Link>
-
-              {/* Technical (Officials & Trials) */}
-              <Link
-                to="/officials"
-                className={`px-3 py-2 text-xs font-extrabold uppercase tracking-wider rounded-md transition ${
-                  isActive('/officials') 
-                    ? 'text-gdfa-red bg-red-50/80' 
-                    : 'text-slate-700 hover:text-gdfa-navy hover:bg-slate-50'
-                }`}
-              >
-                Officials & Trials
               </Link>
 
               {/* Media & Press Dropdown */}
@@ -543,16 +524,8 @@ export const Navbar = ({ settings }) => {
                       onClick={() => setMobileMenuOpen(false)}
                       className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
                     >
-                      <span className="block text-slate-900">Fixtures & Live Scores</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">Official match reports & results</span>
-                    </Link>
-                    <Link
-                      to="/matches"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                    >
-                      <span className="block text-slate-900">Official Standings</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">Points tables and tie-break records</span>
+                      <span className="block text-slate-900">Fixtures & League Standings</span>
+                      <span className="block text-[10px] text-slate-400 font-normal">Official match reports & points table</span>
                     </Link>
                   </div>
                 )}
@@ -571,23 +544,6 @@ export const Navbar = ({ settings }) => {
                 <span className="flex items-center gap-2">
                   <Users size={15} className="text-gdfa-blue" />
                   <span>Affiliated Clubs</span>
-                </span>
-                <ArrowRight size={14} className="text-slate-400" />
-              </Link>
-
-              {/* Match Officials */}
-              <Link
-                to="/officials"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center justify-between p-3.5 rounded-xl font-heading font-black text-xs uppercase tracking-wider transition ${
-                  isActive('/officials')
-                    ? 'bg-red-50 text-gdfa-red border border-red-200'
-                    : 'text-slate-800 hover:bg-slate-50 border border-slate-200'
-                }`}
-              >
-                <span className="flex items-center gap-2">
-                  <Award size={15} className="text-gdfa-navy" />
-                  <span>Officials & Trials</span>
                 </span>
                 <ArrowRight size={14} className="text-slate-400" />
               </Link>
