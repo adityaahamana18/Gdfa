@@ -203,7 +203,7 @@ export const Home = () => {
           </div>
 
           {matches.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-5">
+            <div className={`grid gap-4 pt-5 ${matches.length === 1 ? 'grid-cols-1 max-w-xl mx-auto' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'}`}>
               {matches.slice(0, 3).map((m) => (
                 <div
                   key={m.id}
@@ -458,9 +458,9 @@ export const Home = () => {
         </div>
 
         {featuredNews ? (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            {/* Large Spotlight Featured Article (Left 7 Cols) */}
-            <article className="lg:col-span-7 group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs card-hover flex flex-col justify-between">
+          <div className={`grid gap-6 lg:gap-8 items-start ${supportingNews.length > 0 ? 'grid-cols-1 lg:grid-cols-12' : 'grid-cols-1 max-w-4xl mx-auto'}`}>
+            {/* Spotlight Featured Article */}
+            <article className={`${supportingNews.length > 0 ? 'lg:col-span-7' : 'w-full'} group bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-xs card-hover flex flex-col justify-between`}>
               <div>
                 <Link to={`/news/${featuredNews.slug}`} className="block relative aspect-[16/9] overflow-hidden bg-gdfa-navy">
                   <img
@@ -471,7 +471,7 @@ export const Home = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-gdfa-navy/90 via-gdfa-navy/20 to-transparent" />
                   <div className="absolute top-4 left-4">
                     <span className="bg-gdfa-red text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-sm shadow-xs">
-                      Spotlight Story
+                      Official Press Release
                     </span>
                   </div>
                   <div className="absolute bottom-4 left-4 right-4 text-white">
@@ -481,7 +481,7 @@ export const Home = () => {
                   </div>
                 </Link>
 
-                <div className="p-6 space-y-3">
+                <div className="p-6 sm:p-8 space-y-3">
                   <span className="text-[11px] font-bold text-slate-400 block">
                     {new Date(featuredNews.published_at || featuredNews.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
                   </span>
@@ -494,7 +494,7 @@ export const Home = () => {
                 </div>
               </div>
 
-              <div className="p-6 pt-0 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
+              <div className="p-6 sm:p-8 pt-0 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
                 <span>By {featuredNews.author_name}</span>
                 <Link to={`/news/${featuredNews.slug}`} className="text-xs font-extrabold uppercase tracking-wider text-gdfa-red hover:text-gdfa-crimson inline-flex items-center gap-1.5">
                   Read full story <ArrowRight size={14} />
@@ -502,34 +502,36 @@ export const Home = () => {
               </div>
             </article>
 
-            {/* Supporting Editorial Articles (Right 5 Cols) */}
-            <div className="lg:col-span-5 space-y-4">
-              {supportingNews.map((item) => (
-                <article 
-                  key={item.id} 
-                  className="group bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs card-hover flex gap-4 items-center justify-between"
-                >
-                  <div className="min-w-0 space-y-1.5">
-                    <span className="text-[10px] text-gdfa-red font-black uppercase tracking-wider">
-                      {item.category_name || 'Circular'}
-                    </span>
-                    <h4 className="font-heading text-sm sm:text-base font-bold text-slate-900 leading-snug group-hover:text-gdfa-red transition line-clamp-2">
-                      <Link to={`/news/${item.slug}`}>{item.title}</Link>
-                    </h4>
-                    <span className="text-[11px] text-slate-400 font-semibold block">
-                      {new Date(item.published_at || item.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
-                    </span>
-                  </div>
-                  <Link to={`/news/${item.slug}`} className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-slate-100 shrink-0">
-                    <img 
-                      src={item.effective_cover || item.cover_image_url} 
-                      alt="" 
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
-                    />
-                  </Link>
-                </article>
-              ))}
-            </div>
+            {/* Supporting Editorial Articles (Only rendered if present) */}
+            {supportingNews.length > 0 && (
+              <div className="lg:col-span-5 space-y-4">
+                {supportingNews.map((item) => (
+                  <article 
+                    key={item.id} 
+                    className="group bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs card-hover flex gap-4 items-center justify-between"
+                  >
+                    <div className="min-w-0 space-y-1.5">
+                      <span className="text-[10px] text-gdfa-red font-black uppercase tracking-wider">
+                        {item.category_name || 'Circular'}
+                      </span>
+                      <h4 className="font-heading text-sm sm:text-base font-bold text-slate-900 leading-snug group-hover:text-gdfa-red transition line-clamp-2">
+                        <Link to={`/news/${item.slug}`}>{item.title}</Link>
+                      </h4>
+                      <span className="text-[11px] text-slate-400 font-semibold block">
+                        {new Date(item.published_at || item.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                      </span>
+                    </div>
+                    <Link to={`/news/${item.slug}`} className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-slate-100 shrink-0">
+                      <img 
+                        src={item.effective_cover || item.cover_image_url} 
+                        alt="" 
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
+                      />
+                    </Link>
+                  </article>
+                ))}
+              </div>
+            )}
           </div>
         ) : (
           <div className="text-center py-12 text-slate-500 text-xs">
@@ -670,7 +672,7 @@ export const Home = () => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className={`grid gap-4 ${clubs.length <= 3 ? 'grid-cols-1 sm:grid-cols-3 max-w-4xl mx-auto' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6'}`}>
             {clubs.map((c) => (
               <div
                 key={c.id}
@@ -725,7 +727,7 @@ export const Home = () => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className={`grid gap-6 ${gallery.length === 1 ? 'grid-cols-1 max-w-2xl mx-auto' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'}`}>
             {gallery.map((album) => (
               <Link
                 key={album.id}

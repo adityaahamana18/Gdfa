@@ -34,6 +34,7 @@ export const News = () => {
   });
 
   const featured = articles.find((a) => a.is_featured) || articles[0];
+  const otherArticles = filteredArticles.filter((a) => a.id !== featured?.id);
 
   return (
     <div className="space-y-12 pb-20">
@@ -140,56 +141,58 @@ export const News = () => {
         </div>
 
         {/* Articles Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {filteredArticles.map((item) => (
-            <article
-              key={item.id}
-              className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs card-hover flex flex-col justify-between"
-            >
-              <div>
-                <div className="relative h-52 bg-slate-900 overflow-hidden">
-                  <img
-                    src={item.effective_cover || item.cover_image_url}
-                    alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                  />
-                  <div className="absolute top-3 left-3">
-                    <Badge variant="primary" size="sm">
-                      {item.category_name}
-                    </Badge>
+        {otherArticles.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {otherArticles.map((item) => (
+              <article
+                key={item.id}
+                className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs card-hover flex flex-col justify-between"
+              >
+                <div>
+                  <div className="relative h-52 bg-slate-900 overflow-hidden">
+                    <img
+                      src={item.effective_cover || item.cover_image_url}
+                      alt={item.title}
+                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                    />
+                    <div className="absolute top-3 left-3">
+                      <Badge variant="primary" size="sm">
+                        {item.category_name}
+                      </Badge>
+                    </div>
+                  </div>
+
+                  <div className="p-5 sm:p-6 space-y-3">
+                    <span className="text-[11px] font-semibold text-slate-400 block">
+                      {new Date(item.published_at || item.created_at).toLocaleDateString('en-IN', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric',
+                      })}
+                    </span>
+                    <h3 className="font-heading font-black text-slate-900 text-base leading-snug line-clamp-2 hover:text-gdfa-red transition">
+                      <Link to={`/news/${item.slug}`}>{item.title}</Link>
+                    </h3>
+                    <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
+                      {item.summary}
+                    </p>
                   </div>
                 </div>
 
-                <div className="p-5 sm:p-6 space-y-3">
-                  <span className="text-[11px] font-semibold text-slate-400 block">
-                    {new Date(item.published_at || item.created_at).toLocaleDateString('en-IN', {
-                      day: 'numeric',
-                      month: 'short',
-                      year: 'numeric',
-                    })}
-                  </span>
-                  <h3 className="font-heading font-black text-slate-900 text-base leading-snug line-clamp-2 hover:text-gdfa-red transition">
-                    <Link to={`/news/${item.slug}`}>{item.title}</Link>
-                  </h3>
-                  <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
-                    {item.summary}
-                  </p>
+                <div className="p-5 sm:p-6 pt-0 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
+                  <span className="truncate max-w-[140px]">{item.author_name}</span>
+                  <Link
+                    to={`/news/${item.slug}`}
+                    className="text-xs font-bold text-gdfa-navy hover:text-gdfa-red flex items-center gap-1 shrink-0"
+                  >
+                    <span>Read Article</span>
+                    <ArrowRight size={13} />
+                  </Link>
                 </div>
-              </div>
-
-              <div className="p-5 sm:p-6 pt-0 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
-                <span className="truncate max-w-[140px]">{item.author_name}</span>
-                <Link
-                  to={`/news/${item.slug}`}
-                  className="text-xs font-bold text-gdfa-navy hover:text-gdfa-red flex items-center gap-1 shrink-0"
-                >
-                  <span>Read Article</span>
-                  <ArrowRight size={13} />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
+              </article>
+            ))}
+          </div>
+        )}
 
         {filteredArticles.length === 0 && (
           <div className="text-center py-16 bg-white rounded-2xl border border-slate-200 space-y-2">

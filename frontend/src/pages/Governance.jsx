@@ -86,13 +86,22 @@ export const Governance = () => {
               className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs card-hover flex flex-col justify-between"
             >
               <div>
-                <div className="relative h-64 overflow-hidden bg-slate-900">
-                  <img
-                    src={m.effective_photo || m.photo_url || '/placeholder-person.jpg'}
-                    alt={m.name}
-                    className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-103"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
+                <div className="relative h-64 overflow-hidden bg-gradient-to-br from-gdfa-navy via-slate-900 to-gdfa-navy flex items-center justify-center">
+                  {m.photo_url ? (
+                    <img
+                      src={m.photo_url}
+                      alt={m.name}
+                      className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-103"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center text-white/40 p-6 text-center">
+                      <div className="w-20 h-20 rounded-full border-2 border-white/20 flex items-center justify-center mb-3 bg-white/5 shadow-inner">
+                        <Shield size={36} className="text-gdfa-gold/80" />
+                      </div>
+                      <span className="text-[11px] font-mono tracking-widest text-slate-300 uppercase">GDFA Executive Council</span>
+                    </div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent pointer-events-none" />
                   <div className="absolute bottom-4 left-4 right-4">
                     <span className="inline-block bg-gdfa-red text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-xs shadow-xs mb-1">
                       {m.category_name || 'Executive Member'}

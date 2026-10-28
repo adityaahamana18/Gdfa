@@ -31,7 +31,7 @@ export const MediaDocumentsManager = () => {
     title: '',
     category: 'TOURNAMENTS',
     description: '',
-    cover_image_url: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80',
+    cover_image_url: '/images/gdfa-u15-league-banner.jpg',
     event_date: new Date().toISOString().slice(0, 10),
   });
 
@@ -115,7 +115,7 @@ export const MediaDocumentsManager = () => {
       title: '',
       category: 'TOURNAMENTS',
       description: 'Tournament photographs.',
-      cover_image_url: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80',
+      cover_image_url: '/images/gdfa-u15-league-banner.jpg',
       event_date: new Date().toISOString().slice(0, 10),
     });
     setAlbumModalOpen(true);

@@ -167,10 +167,21 @@ export const Officials = () => {
           </div>
 
           {filteredOfficials.length === 0 && (
-            <div className="text-center py-16 bg-white rounded-2xl border border-slate-200 space-y-2">
-              <Award size={40} className="mx-auto text-slate-300" />
-              <h4 className="font-heading font-bold text-slate-700">No officials found</h4>
-              <p className="text-xs text-slate-400">Select another filter tab to view personnel.</p>
+            <div className="text-center py-16 bg-white rounded-2xl border border-slate-200 p-8 space-y-3">
+              <Award size={44} className="mx-auto text-slate-300" />
+              <h4 className="font-heading font-black text-slate-800 text-lg">Official Technical Registry Verification</h4>
+              <p className="text-xs text-slate-500 max-w-lg mx-auto leading-relaxed">
+                The GDFA certified coaches and match referees directory is currently undergoing accreditation audit in accordance with Madhya Pradesh Football Association (MPFA) and AIFF technical standards. Official credentials will be published following certification renewal.
+              </p>
+              <div className="pt-2">
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-gdfa-navy hover:text-gdfa-red uppercase tracking-wider transition"
+                >
+                  <span>Inquire with Technical Committee</span>
+                  <ArrowRight size={13} />
+                </Link>
+              </div>
             </div>
           )}
         </div>

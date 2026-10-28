@@ -156,7 +156,7 @@ export const Matches = () => {
               <p className="text-xs text-slate-400">No fixtures currently match the selected status filter.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className={`grid gap-6 ${filteredMatches.length === 1 ? 'grid-cols-1 max-w-xl mx-auto' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'}`}>
               {filteredMatches.map((m) => (
                 <div
                   key={m.id}

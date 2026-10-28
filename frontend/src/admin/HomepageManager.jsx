@@ -54,7 +54,7 @@ export const HomepageManager = () => {
       subtitle: '',
       cta_text: 'Explore Competitions',
       cta_url: '/competitions',
-      image_url: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80',
+      image_url: '/images/gdfa-u15-league-banner.jpg',
       display_order: slides.length + 1,
       is_active: true,
     });

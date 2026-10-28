@@ -70,9 +70,9 @@ export const ClubsManager = () => {
       established_year: 2015,
       location: 'Gwalior',
       affiliation_status: 'AFFILIATED',
-      logo_url: 'https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=200&q=80',
+      logo_url: '',
       home_venue: venues[0]?.id || '',
-      bio: 'Registered football club in Gwalior District.',
+      bio: '',
     });
     setClubModalOpen(true);
   };
@@ -127,7 +127,7 @@ export const ClubsManager = () => {
       qualification_level: "AIFF 'D' License",
       registration_number: `GDFA/LIC/2026/${Math.floor(100 + Math.random() * 900)}`,
       bio: 'Accredited coach under GDFA.',
-      photo_url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
+      photo_url: '',
       is_public_authorized: true,
     });
     setOfficialModalOpen(true);

@@ -55,7 +55,7 @@ export const CommitteeManager = () => {
       designation: 'Executive Member',
       committee_category: categories[0]?.id || '',
       bio: 'Member of Gwalior District Football Association.',
-      photo_url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+      photo_url: '',
       term_start: '2024',
       term_end: '2028',
       is_executive_officer: false,

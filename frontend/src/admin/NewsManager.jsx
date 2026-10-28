@@ -55,7 +55,7 @@ export const NewsManager = () => {
       summary: '',
       content: '<p>Write official news release content here...</p>',
       category: categories[0]?.id || '',
-      cover_image_url: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80',
+      cover_image_url: '/images/gdfa-u15-league-banner.jpg',
       author_name: 'GDFA Media Bureau',
       status: 'PUBLISHED',
       is_featured: false,
