@@ -73,8 +73,8 @@ export const Home = () => {
     fetchData();
   }, []);
 
-  // 8 Official Tournament Ceremony Photos for interactive slideshows
-  const tournamentSlides = [
+  // Fallback authentic tournament ceremony slides if database is initializing
+  const fallbackTournamentSlides = [
     {
       id: 1,
       image: '/images/gdfa-u15-league-banner.jpg',
@@ -93,30 +93,6 @@ export const Home = () => {
     },
     {
       id: 3,
-      image: '/images/galav-fc-parade.jpg',
-      title: 'Galav Football Club Youth Parade',
-      subtitle: 'Galav FC youth squad parading proudly with their golden lion standard.',
-      tag: 'Galav FC Squad Parade',
-      venue: 'Opening Ceremony Parade'
-    },
-    {
-      id: 4,
-      image: '/images/birla-nagar-fc-parade.jpg',
-      title: 'Birla Nagar FC — Play Smart, Play Together',
-      subtitle: 'Birla Nagar FC contingent led by team captain bearing the golden eagle banner.',
-      tag: 'Birla Nagar FC Parade',
-      venue: 'Opening Ceremony Parade'
-    },
-    {
-      id: 5,
-      image: '/images/mlb-boys-fc-parade.jpg',
-      title: 'MLB Boys FC — Strength in Unity',
-      subtitle: 'MLB Boys Football Club squad marching in disciplined team formation.',
-      tag: 'MLB Boys FC March Past',
-      venue: 'Opening Ceremony Parade'
-    },
-    {
-      id: 6,
       image: '/images/gdfa-stadium-opening-ceremony.jpg',
       title: 'Participating Teams Grand Assembly',
       subtitle: 'All affiliated club squads assembled on stadium turf during opening declarations.',
@@ -124,12 +100,36 @@ export const Home = () => {
       venue: 'Captain Roop Singh Stadium Arena'
     },
     {
-      id: 7,
+      id: 4,
       image: '/images/gdfa-u15-league-podium.jpg',
       title: 'Official Trophy & Match Ball Stand',
       subtitle: 'Official tournament match ball and trophy presentation podium stand.',
       tag: 'Trophy & Match Ball Stand',
       venue: 'Captain Roop Singh Stadium'
+    },
+    {
+      id: 5,
+      image: '/images/galav-fc-parade.jpg',
+      title: 'Galav Football Club Youth Parade',
+      subtitle: 'Galav FC youth squad parading proudly with their golden lion standard.',
+      tag: 'Galav FC Squad Parade',
+      venue: 'Opening Ceremony Parade'
+    },
+    {
+      id: 6,
+      image: '/images/birla-nagar-fc-parade.jpg',
+      title: 'Birla Nagar FC — Play Smart, Play Together',
+      subtitle: 'Birla Nagar FC contingent led by team captain bearing the golden eagle banner.',
+      tag: 'Birla Nagar FC Parade',
+      venue: 'Opening Ceremony Parade'
+    },
+    {
+      id: 7,
+      image: '/images/mlb-boys-fc-parade.jpg',
+      title: 'MLB Boys FC — Strength in Unity',
+      subtitle: 'MLB Boys Football Club squad marching in disciplined team formation.',
+      tag: 'MLB Boys FC March Past',
+      venue: 'Opening Ceremony Parade'
     },
     {
       id: 8,
@@ -140,6 +140,29 @@ export const Home = () => {
       venue: 'U-15 District Championship'
     },
   ];
+
+  // Dynamic database-driven media assets extracted from backend Gallery Albums
+  const activeGalleryAssets = React.useMemo(() => {
+    const assets = [];
+    gallery.forEach((alb) => {
+      if (alb.assets && Array.isArray(alb.assets)) {
+        alb.assets.forEach((ast) => {
+          assets.push({
+            id: ast.id,
+            image: ast.file || ast.file_url,
+            title: ast.title,
+            subtitle: ast.caption || alb.description || 'Gwalior District Football Association Tournament Photography',
+            tag: alb.category || 'Official Tournament Photo',
+            venue: alb.title || 'Captain Roop Singh Stadium',
+          });
+        });
+      }
+    });
+    return assets.length > 0 ? assets : fallbackTournamentSlides;
+  }, [gallery]);
+
+  // Dynamic database-driven hero slides
+  const activeHeroSlides = heroSlides.length > 0 ? heroSlides : fallbackTournamentSlides;
 
   const [heroSlideIdx, setHeroSlideIdx] = useState(0);
   const [gallerySlideIdx, setGallerySlideIdx] = useState(0);
@@ -155,10 +178,10 @@ export const Home = () => {
     const diff = heroTouchStart - touchEnd;
     if (diff > 40) {
       // Swiped left -> next
-      setHeroSlideIdx((prev) => (prev + 1) % tournamentSlides.length);
+      setHeroSlideIdx((prev) => (prev + 1) % activeHeroSlides.length);
     } else if (diff < -40) {
       // Swiped right -> prev
-      setHeroSlideIdx((prev) => (prev - 1 + tournamentSlides.length) % tournamentSlides.length);
+      setHeroSlideIdx((prev) => (prev - 1 + activeHeroSlides.length) % activeHeroSlides.length);
     }
     setHeroTouchStart(null);
   };
@@ -172,43 +195,35 @@ export const Home = () => {
     const diff = galleryTouchStart - touchEnd;
     if (diff > 40) {
       // Swiped left -> next
-      setGallerySlideIdx((prev) => (prev + 1) % tournamentSlides.length);
+      setGallerySlideIdx((prev) => (prev + 1) % activeGalleryAssets.length);
     } else if (diff < -40) {
       // Swiped right -> prev
-      setGallerySlideIdx((prev) => (prev - 1 + tournamentSlides.length) % tournamentSlides.length);
+      setGallerySlideIdx((prev) => (prev - 1 + activeGalleryAssets.length) % activeGalleryAssets.length);
     }
     setGalleryTouchStart(null);
   };
 
-  // Auto-advance for Hero 8-photo slideshow (every 4.5 seconds)
+  // Auto-advance for Hero slideshow (every 4.5 seconds)
   useEffect(() => {
     const timer = setInterval(() => {
-      setHeroSlideIdx((prev) => (prev + 1) % tournamentSlides.length);
+      setHeroSlideIdx((prev) => (prev + 1) % activeHeroSlides.length);
     }, 4500);
     return () => clearInterval(timer);
-  }, [tournamentSlides.length]);
+  }, [activeHeroSlides.length]);
 
   // Auto-advance for Gallery Theater slideshow (every 5 seconds, pausable)
   useEffect(() => {
     if (!isPlaying) return;
     const timer = setInterval(() => {
-      setGallerySlideIdx((prev) => (prev + 1) % tournamentSlides.length);
+      setGallerySlideIdx((prev) => (prev + 1) % activeGalleryAssets.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, [isPlaying, tournamentSlides.length]);
+  }, [isPlaying, activeGalleryAssets.length]);
 
   if (loading) return <LoadingSpinner fullPage text="Loading GDFA Official Federation Portal..." />;
 
-  // Fallback hero if CMS slides are empty
-  const defaultSlide = {
-    title: "Gwalior Under-15 Football League 2026",
-    subtitle: "Organized by District Football Association Gwalior & Sports and Youth Welfare Department Gwalior.",
-    effective_image: "/images/gdfa-u15-league-banner.jpg",
-    cta_text: "Explore Competitions",
-    cta_url: "/competitions"
-  };
-
-  const activeSlide = heroSlides.length > 0 ? heroSlides[0] : defaultSlide;
+  const currentHeroSlide = activeHeroSlides[heroSlideIdx % activeHeroSlides.length];
+  const currentGalleryItem = activeGalleryAssets[gallerySlideIdx % activeGalleryAssets.length];
   const featuredNews = news[0];
   const supportingNews = news.slice(1, 4);
 
@@ -223,30 +238,30 @@ export const Home = () => {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Narrative Column */}
+            {/* Left Narrative Column (Data-Driven from activeHeroSlide) */}
             <div className="lg:col-span-5 space-y-5">
               <div className="inline-flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-gdfa-red animate-pulse" />
                 <span className="text-white text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] border-l-2 border-gdfa-red pl-2.5">
-                  Gwalior District Football Association • Estd. 1952
+                  {settings?.association_name || 'Gwalior District Football Association'} • Estd. {settings?.established_year || '1952'}
                 </span>
               </div>
 
               <h1 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.08]">
-                {activeSlide.title}
+                {currentHeroSlide?.title}
               </h1>
 
               <p className="text-xs sm:text-sm lg:text-base text-slate-300 leading-relaxed font-normal">
-                {activeSlide.subtitle}
+                {currentHeroSlide?.subtitle}
               </p>
 
               {/* Action Buttons */}
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <Link
-                  to={activeSlide.cta_url || '/competitions'}
+                  to={currentHeroSlide?.cta_url || '/competitions'}
                   className="inline-flex items-center justify-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-sm shadow-xl transition transform hover:-translate-y-0.5"
                 >
-                  <span>{activeSlide.cta_text || 'Explore Competitions'}</span>
+                  <span>{currentHeroSlide?.cta_text || 'Explore Competitions'}</span>
                   <ArrowRight size={16} />
                 </Link>
                 <Link
@@ -260,14 +275,14 @@ export const Home = () => {
               <div className="pt-4 border-t border-white/10 flex items-center gap-3 text-[11px] text-slate-300">
                 <span className="flex items-center gap-1 text-gdfa-gold font-bold">
                   <Award size={14} />
-                  <span>MPFA & AIFF Affiliated</span>
+                  <span>{settings?.affiliated_to || 'MPFA & AIFF Affiliated'}</span>
                 </span>
                 <span>•</span>
                 <span>Captain Roop Singh Stadium Arena</span>
               </div>
             </div>
 
-            {/* Right Showcase Column: Full, Clear 8-Photo Interactive Slideshow */}
+            {/* Right Showcase Column: Dynamic Database-Driven Hero Showcase */}
             <div className="lg:col-span-7">
               <div className="bg-white/5 p-2 sm:p-3 rounded-2xl border border-white/15 shadow-2xl backdrop-blur-xs group relative">
                 {/* Image Display Frame with Mobile Touch Swipe Gesture */}
@@ -277,15 +292,15 @@ export const Home = () => {
                   onTouchEnd={handleHeroTouchEnd}
                 >
                   <img
-                    src={tournamentSlides[heroSlideIdx].image}
-                    alt={tournamentSlides[heroSlideIdx].title}
+                    src={currentHeroSlide?.effective_image || currentHeroSlide?.image_url || currentHeroSlide?.image}
+                    alt={currentHeroSlide?.title}
                     className="w-full h-auto max-h-[500px] object-contain transition-all duration-700 pointer-events-none"
                   />
 
                   {/* Previous / Next buttons (Thumb-friendly 44px tap targets) */}
                   <button
                     type="button"
-                    onClick={() => setHeroSlideIdx((prev) => (prev - 1 + tournamentSlides.length) % tournamentSlides.length)}
+                    onClick={() => setHeroSlideIdx((prev) => (prev - 1 + activeHeroSlides.length) % activeHeroSlides.length)}
                     className="absolute left-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-gdfa-red active:scale-90 text-white flex items-center justify-center backdrop-blur-sm transition border border-white/20 shadow-md opacity-90 hover:opacity-100 z-10"
                     aria-label="Previous Photo"
                   >
@@ -293,7 +308,7 @@ export const Home = () => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setHeroSlideIdx((prev) => (prev + 1) % tournamentSlides.length)}
+                    onClick={() => setHeroSlideIdx((prev) => (prev + 1) % activeHeroSlides.length)}
                     className="absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-gdfa-red active:scale-90 text-white flex items-center justify-center backdrop-blur-sm transition border border-white/20 shadow-md opacity-90 hover:opacity-100 z-10"
                     aria-label="Next Photo"
                   >
@@ -303,36 +318,36 @@ export const Home = () => {
                   {/* Top-right Tag Badge */}
                   <div className="absolute top-3 right-3">
                     <span className="bg-gdfa-red text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-sm shadow-md">
-                      {tournamentSlides[heroSlideIdx].tag}
+                      {currentHeroSlide?.tag || 'GDFA Showcase'}
                     </span>
                   </div>
 
                   {/* Bottom Counter & Swipe hint on mobile */}
                   <div className="absolute bottom-3 right-3 bg-slate-900/85 backdrop-blur-sm text-white px-2.5 py-1 rounded-sm font-mono text-[11px] font-bold border border-white/15 flex items-center gap-1.5">
                     <span className="sm:hidden text-[10px] text-gdfa-gold font-sans font-bold">Swipe ⇄</span>
-                    <span>0{heroSlideIdx + 1}/0{tournamentSlides.length}</span>
+                    <span>0{(heroSlideIdx % activeHeroSlides.length) + 1}/0{activeHeroSlides.length}</span>
                   </div>
                 </div>
 
-                {/* Caption Bar & 8 Dot Indicators */}
+                {/* Caption Bar & Dot Indicators */}
                 <div className="p-3 pb-1 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-300 gap-2">
                   <div className="min-w-0">
                     <span className="font-semibold text-gdfa-gold block truncate">
-                      {tournamentSlides[heroSlideIdx].title}
+                      {currentHeroSlide?.title}
                     </span>
                     <span className="text-[11px] text-slate-400 truncate block">
-                      {tournamentSlides[heroSlideIdx].subtitle}
+                      {currentHeroSlide?.subtitle}
                     </span>
                   </div>
 
-                  {/* 8 Dot Indicators */}
+                  {/* Dot Indicators */}
                   <div className="flex items-center space-x-1.5 shrink-0 pt-1 sm:pt-0">
-                    {tournamentSlides.map((_, dotIdx) => (
+                    {activeHeroSlides.map((_, dotIdx) => (
                       <button
                         key={dotIdx}
                         onClick={() => setHeroSlideIdx(dotIdx)}
                         className={`h-2 rounded-full transition-all ${
-                          dotIdx === heroSlideIdx
+                          dotIdx === (heroSlideIdx % activeHeroSlides.length)
                             ? 'w-6 bg-gdfa-red'
                             : 'w-2 bg-white/30 hover:bg-white/60'
                         }`}
@@ -821,11 +836,22 @@ export const Home = () => {
                 Seven Decades of Gwalior Football Excellence
               </h2>
               <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                Founded in 1952, the <strong>Gwalior District Football Association (GDFA)</strong> serves as the official district governing body affiliated to the Madhya Pradesh Football Association (MPFA) and the All India Football Federation (AIFF).
+                Founded in {settings?.established_year || 1952}, the <strong>{settings?.association_name || 'Gwalior District Football Association (GDFA)'}</strong> serves as the official district governing body affiliated to the {settings?.affiliated_to || 'Madhya Pradesh Football Association (MPFA) and the All India Football Federation (AIFF)'}.
               </p>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Over seventy years, GDFA has organized landmark tournaments including the historic Captain Roop Singh Gold Cup and Scindia Memorial Trophy, cultivating generations of athletes who have represented Madhya Pradesh and Indian national squads.
               </p>
+
+              {/* Official President Directive Quote from Database */}
+              {settings?.president_message && (
+                <div className="p-4 rounded-2xl bg-slate-50 border-l-4 border-gdfa-red shadow-2xs space-y-1.5 my-2">
+                  <span className="text-[10px] text-gdfa-red font-black uppercase tracking-widest block">Official Executive Directive</span>
+                  <p className="text-xs text-slate-700 italic leading-relaxed font-serif">
+                    "{settings.president_message}"
+                  </p>
+                  <span className="text-[10px] font-bold text-gdfa-navy block pt-0.5 not-italic">— Office of the President, GDFA</span>
+                </div>
+              )}
 
               {/* 4 Strategic Pillars */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-3">
@@ -1027,15 +1053,15 @@ export const Home = () => {
             onTouchEnd={handleGalleryTouchEnd}
           >
             <img
-              src={tournamentSlides[gallerySlideIdx].image}
-              alt={tournamentSlides[gallerySlideIdx].title}
+              src={currentGalleryItem?.image}
+              alt={currentGalleryItem?.title}
               className="w-full h-auto max-h-[560px] object-contain transition-all duration-500 pointer-events-none"
             />
 
             {/* Previous & Next Navigation Arrows (44px min tap targets) */}
             <button
               type="button"
-              onClick={() => setGallerySlideIdx((prev) => (prev - 1 + tournamentSlides.length) % tournamentSlides.length)}
+              onClick={() => setGallerySlideIdx((prev) => (prev - 1 + activeGalleryAssets.length) % activeGalleryAssets.length)}
               className="absolute left-2.5 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-gdfa-red active:scale-90 text-white flex items-center justify-center backdrop-blur-md transition border border-white/20 shadow-xl opacity-90 group-hover:opacity-100 z-10"
               aria-label="Previous Slide"
             >
@@ -1043,7 +1069,7 @@ export const Home = () => {
             </button>
             <button
               type="button"
-              onClick={() => setGallerySlideIdx((prev) => (prev + 1) % tournamentSlides.length)}
+              onClick={() => setGallerySlideIdx((prev) => (prev + 1) % activeGalleryAssets.length)}
               className="absolute right-2.5 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-gdfa-red active:scale-90 text-white flex items-center justify-center backdrop-blur-md transition border border-white/20 shadow-xl opacity-90 group-hover:opacity-100 z-10"
               aria-label="Next Slide"
             >
@@ -1053,13 +1079,13 @@ export const Home = () => {
             {/* Slide Index Badge & Mobile Swipe hint */}
             <div className="absolute top-4 right-4 bg-slate-900/85 text-white text-xs font-mono font-bold px-3 py-1.5 rounded-sm border border-white/15 backdrop-blur-sm shadow-md flex items-center gap-1.5">
               <span className="sm:hidden text-[10px] text-gdfa-gold font-sans font-bold">Swipe ⇄</span>
-              <span>Photo {gallerySlideIdx + 1} of {tournamentSlides.length}</span>
+              <span>Photo {(gallerySlideIdx % activeGalleryAssets.length) + 1} of {activeGalleryAssets.length}</span>
             </div>
 
             {/* Category Tag Badge */}
             <div className="absolute top-4 left-4">
               <span className="bg-gdfa-red text-white text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-sm shadow-md">
-                {tournamentSlides[gallerySlideIdx].tag}
+                {currentGalleryItem?.tag || 'GDFA Media'}
               </span>
             </div>
           </div>
@@ -1068,31 +1094,31 @@ export const Home = () => {
           <div className="p-4 sm:p-6 bg-white border-t border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
             <div className="space-y-1">
               <h3 className="font-heading font-black text-slate-900 text-base sm:text-xl">
-                {tournamentSlides[gallerySlideIdx].title}
+                {currentGalleryItem?.title}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
-                {tournamentSlides[gallerySlideIdx].subtitle}
+                {currentGalleryItem?.subtitle}
               </p>
             </div>
             <div className="text-xs text-slate-400 font-mono shrink-0">
-              Venue: <span className="text-gdfa-navy font-bold">{tournamentSlides[gallerySlideIdx].venue}</span>
+              Venue: <span className="text-gdfa-navy font-bold">{currentGalleryItem?.venue || 'Captain Roop Singh Stadium'}</span>
             </div>
           </div>
 
-          {/* 8-Photo Thumbnail Carousel Bar (Touch horizontal snap scroll on mobile) */}
+          {/* Dynamic Photo Thumbnail Carousel Bar (Touch horizontal snap scroll on mobile) */}
           <div className="p-3 sm:p-5 bg-slate-50 border-t border-slate-200">
             <div className="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-2 sm:mb-3 flex items-center justify-between">
-              <span>Select photo to preview (8 Official Ceremony Photos):</span>
-              <span className="text-gdfa-red font-bold">Active: #{gallerySlideIdx + 1}</span>
+              <span>Select photo to preview ({activeGalleryAssets.length} Official Ceremony Photos):</span>
+              <span className="text-gdfa-red font-bold">Active: #{(gallerySlideIdx % activeGalleryAssets.length) + 1}</span>
             </div>
             <div className="flex sm:grid sm:grid-cols-8 gap-2 sm:gap-2.5 overflow-x-auto pb-2 sm:pb-0 scrollbar-none snap-x">
-              {tournamentSlides.map((thumb, tIdx) => (
+              {activeGalleryAssets.map((thumb, tIdx) => (
                 <button
-                  key={thumb.id}
+                  key={thumb.id || tIdx}
                   type="button"
                   onClick={() => setGallerySlideIdx(tIdx)}
                   className={`relative shrink-0 w-24 sm:w-auto aspect-[4/3] snap-start rounded-xl overflow-hidden border-2 transition active:scale-95 ${
-                    tIdx === gallerySlideIdx
+                    tIdx === (gallerySlideIdx % activeGalleryAssets.length)
                       ? 'border-gdfa-red ring-2 ring-gdfa-red/30 shadow-md'
                       : 'border-slate-200 opacity-70 hover:opacity-100'
                   }`}
