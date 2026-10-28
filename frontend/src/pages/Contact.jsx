@@ -82,7 +82,7 @@ export const Contact = () => {
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-slate-900 text-white rounded-3xl p-8 border border-slate-800 shadow-lg space-y-6">
               <div className="flex items-center space-x-3 pb-4 border-b border-slate-800">
-                <img src="/logo.svg" alt="GDFA" className="w-12 h-12 object-contain" />
+                <img src="/logo.png" alt="GDFA" className="w-12 h-12 object-contain" />
                 <div>
                   <h3 className="font-heading font-bold text-base uppercase text-white">
                     Secretariat Headquarters

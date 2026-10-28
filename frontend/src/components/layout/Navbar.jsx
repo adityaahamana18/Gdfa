@@ -105,7 +105,7 @@ export const Navbar = ({ settings }) => {
             {/* GDFA Crest & Identity */}
             <Link to="/" className="flex items-center gap-3 sm:gap-3.5 group shrink-0 min-w-0">
               <img
-                src="/logo.svg"
+                src="/logo.png"
                 alt="GDFA Crest"
                 className="w-11 h-11 sm:w-13 sm:h-13 object-contain group-hover:scale-105 transition-transform shrink-0 drop-shadow-sm"
               />

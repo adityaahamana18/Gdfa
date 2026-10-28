@@ -7,7 +7,7 @@ export const Footer = ({ settings }) => {
     <footer className="bg-gdfa-navy text-slate-300 mt-auto border-t-4 border-gdfa-red relative overflow-hidden">
       {/* Subtle background federation watermarked crest pattern */}
       <div className="absolute right-0 bottom-0 pointer-events-none opacity-5 translate-x-12 translate-y-12">
-        <img src="/logo.svg" alt="" className="w-96 h-96 object-contain" />
+        <img src="/logo.png" alt="" className="w-96 h-96 object-contain" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 relative z-10">
@@ -15,7 +15,7 @@ export const Footer = ({ settings }) => {
           {/* Col 1 & 2: Association Brand & Affiliation */}
           <div className="lg:col-span-2 space-y-5">
             <div className="flex items-center space-x-3.5">
-              <img src="/logo.svg" alt="GDFA Crest" className="w-14 h-14 object-contain shrink-0 drop-shadow-sm" />
+              <img src="/logo.png" alt="GDFA Crest" className="w-14 h-14 object-contain shrink-0 drop-shadow-sm" />
               <div>
                 <h3 className="font-heading font-black text-white text-lg tracking-wide uppercase leading-tight">
                   Gwalior District Football Association
