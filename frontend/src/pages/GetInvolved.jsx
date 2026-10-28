@@ -48,8 +48,8 @@ export const GetInvolved = () => {
     },
     {
       id: 'VOLUNTEER',
-      title: 'Volunteer with GDFA',
-      subtitle: 'Support match-day operations and grassroots events',
+      title: 'Volunteer',
+      subtitle: 'Support match-day operations & grassroots events',
       icon: HeartHandshake,
     },
   ];
@@ -97,87 +97,92 @@ export const GetInvolved = () => {
   const currentTab = formTabs.find((t) => t.id === activeFormType);
 
   return (
-    <div className="space-y-12 pb-16">
+    <div className="space-y-8 sm:space-y-12 pb-16">
       {/* Header Banner */}
-      <section className="bg-gdfa-navy text-white py-16 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-gold">
-        <div className="max-w-7xl mx-auto">
-          <span className="text-xs font-bold text-gdfa-gold uppercase tracking-widest block mb-2">
-            Participate & Grow With Us
-          </span>
-          <h1 className="font-heading font-black text-3xl sm:text-5xl tracking-tight">
+      <section className="bg-gdfa-navy text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
+        <div className="max-w-7xl mx-auto space-y-3 relative z-10">
+          <div className="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+            <Link to="/" className="hover:text-white transition">Home</Link>
+            <span>/</span>
+            <span className="text-white">Get Involved</span>
+          </div>
+          <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
             Get Involved in Gwalior Football
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-3xl mt-3">
+          <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed font-normal">
             Register your club, enter district competitions, enrol for state youth trials, or qualify as an accredited match official.
           </p>
         </div>
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left Column: Form Selector Cards */}
-          <div className="lg:col-span-4 space-y-3">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+          {/* Left Column: Form Selector Tabs */}
+          <div className="lg:col-span-4 space-y-2 sm:space-y-3">
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">
               Select Registration Program
             </span>
-            {formTabs.map((tab) => {
-              const Icon = tab.icon;
-              const isSelected = activeFormType === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => handleTabChange(tab.id)}
-                  className={`w-full text-left p-4 rounded-xl border transition flex items-start space-x-3.5 ${
-                    isSelected
-                      ? 'bg-gdfa-navy text-white border-gdfa-navy shadow-md ring-2 ring-gdfa-red'
-                      : 'bg-white text-slate-700 hover:bg-slate-50 border-slate-200 shadow-xs'
-                  }`}
-                >
-                  <div
-                    className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
-                      isSelected ? 'bg-white/10 text-gdfa-gold' : 'bg-slate-100 text-gdfa-navy'
+            {/* Scrollable chip container on mobile, stack on desktop */}
+            <div className="flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0 table-scrollable">
+              {formTabs.map((tab) => {
+                const Icon = tab.icon;
+                const isSelected = activeFormType === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => handleTabChange(tab.id)}
+                    className={`text-left p-3.5 sm:p-4 rounded-2xl border transition flex items-center lg:items-start space-x-3 shrink-0 lg:shrink w-auto lg:w-full ${
+                      isSelected
+                        ? 'bg-gdfa-navy text-white border-gdfa-navy shadow-md ring-2 ring-gdfa-red'
+                        : 'bg-white text-slate-700 hover:bg-slate-50 border-slate-200 shadow-2xs'
                     }`}
                   >
-                    <Icon size={20} />
-                  </div>
-                  <div>
-                    <h3 className="font-heading font-bold text-sm leading-tight">{tab.title}</h3>
-                    <p className={`text-xs mt-0.5 leading-snug ${isSelected ? 'text-slate-300' : 'text-slate-500'}`}>
-                      {tab.subtitle}
-                    </p>
-                  </div>
-                </button>
-              );
-            })}
+                    <div
+                      className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                        isSelected ? 'bg-white/10 text-gdfa-gold' : 'bg-slate-100 text-gdfa-navy'
+                      }`}
+                    >
+                      <Icon size={18} />
+                    </div>
+                    <div className="truncate">
+                      <h3 className="font-heading font-bold text-xs sm:text-sm leading-tight truncate">{tab.title}</h3>
+                      <p className={`text-[11px] mt-0.5 leading-snug hidden lg:block ${isSelected ? 'text-slate-300' : 'text-slate-500'}`}>
+                        {tab.subtitle}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Right Column: Dynamic Form Container */}
-          <div className="lg:col-span-8 bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm">
-            <div className="pb-6 border-b border-slate-100 mb-6">
-              <span className="text-xs font-bold text-gdfa-red uppercase tracking-wider">
+          {/* Right Column: Form Container */}
+          <div className="lg:col-span-8 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xs">
+            <div className="pb-4 sm:pb-6 border-b border-slate-100 mb-6">
+              <span className="text-xs font-bold text-gdfa-red uppercase tracking-wider block">
                 Official Submission Form
               </span>
-              <h2 className="font-heading font-black text-2xl text-gdfa-navy mt-1">
+              <h2 className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy mt-1">
                 {currentTab?.title}
               </h2>
               <p className="text-xs text-slate-500 mt-1">{currentTab?.subtitle}</p>
             </div>
 
             {submittedRef ? (
-              <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-8 text-center space-y-4">
-                <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
-                  <CheckCircle2 size={36} />
+              <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 sm:p-10 text-center space-y-4">
+                <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
+                  <CheckCircle2 size={32} />
                 </div>
-                <h3 className="font-heading font-black text-2xl text-emerald-900">
+                <h3 className="font-heading font-black text-xl sm:text-2xl text-emerald-900">
                   Application Submitted Successfully
                 </h3>
                 <p className="text-xs sm:text-sm text-emerald-700 max-w-md mx-auto leading-relaxed">
                   Your registration enquiry has been recorded in the GDFA administrative registry. Our secretariat team will review your application and contact you.
                 </p>
-                <div className="inline-block bg-white border border-emerald-300 rounded-lg px-4 py-2 font-mono text-xs font-bold text-emerald-800">
+                <div className="inline-block bg-white border border-emerald-300 rounded-xl px-4 py-2 font-mono text-xs font-bold text-emerald-800 shadow-2xs">
                   Application Ref: {submittedRef}
                 </div>
-                <div className="pt-4">
+                <div className="pt-2">
                   <button
                     onClick={() => setSubmittedRef(null)}
                     className="text-xs font-bold text-gdfa-navy hover:text-gdfa-red underline"
@@ -187,15 +192,15 @@ export const GetInvolved = () => {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                 {error && (
-                  <div className="bg-rose-50 border border-rose-200 text-gdfa-red p-4 rounded-xl text-xs flex items-center gap-2">
+                  <div className="bg-rose-50 border border-rose-200 text-gdfa-red p-3.5 rounded-xl text-xs flex items-center gap-2">
                     <AlertCircle size={16} className="shrink-0" />
                     <span>{error}</span>
                   </div>
                 )}
 
-                {/* Honeypot field for spam prevention */}
+                {/* Honeypot field */}
                 <input
                   type="text"
                   name="honeypot"
@@ -206,7 +211,7 @@ export const GetInvolved = () => {
                   autoComplete="off"
                 />
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
                       Full Name *
@@ -218,7 +223,7 @@ export const GetInvolved = () => {
                       value={formData.full_name}
                       onChange={handleChange}
                       placeholder="e.g. Ramesh Chandra Sharma"
-                      className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+                      className="w-full bg-slate-50 border border-slate-200 text-xs sm:text-sm rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
                     />
                   </div>
 
@@ -233,15 +238,15 @@ export const GetInvolved = () => {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="e.g. ramesh@example.com"
-                      className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+                      className="w-full bg-slate-50 border border-slate-200 text-xs sm:text-sm rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
-                      Phone Number *
+                      Contact Phone Number *
                     </label>
                     <input
                       type="tel"
@@ -250,13 +255,13 @@ export const GetInvolved = () => {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="e.g. +91 94251 23456"
-                      className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+                      className="w-full bg-slate-50 border border-slate-200 text-xs sm:text-sm rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
                     />
                   </div>
 
                   <div>
                     <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
-                      Club / School / Academy Name
+                      Club / School / Academy
                     </label>
                     <input
                       type="text"
@@ -264,7 +269,7 @@ export const GetInvolved = () => {
                       value={formData.club_or_organization}
                       onChange={handleChange}
                       placeholder="e.g. Scindia School / Morar FC"
-                      className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+                      className="w-full bg-slate-50 border border-slate-200 text-xs sm:text-sm rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
                     />
                   </div>
                 </div>
@@ -279,13 +284,13 @@ export const GetInvolved = () => {
                     value={formData.subject}
                     onChange={handleChange}
                     placeholder={`e.g. ${currentTab?.title} Application`}
-                    className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+                    className="w-full bg-slate-50 border border-slate-200 text-xs sm:text-sm rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
-                    Detailed Proposal / Notes / Qualifications *
+                    Detailed Notes / Player DOB / Experience *
                   </label>
                   <textarea
                     name="message"
@@ -294,7 +299,7 @@ export const GetInvolved = () => {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Provide relevant information (e.g. player date of birth, coaching experience, or club registration history)..."
-                    className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+                    className="w-full bg-slate-50 border border-slate-200 text-xs sm:text-sm rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
                   />
                 </div>
 
@@ -302,7 +307,7 @@ export const GetInvolved = () => {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center justify-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson text-white text-xs font-bold uppercase tracking-wider px-8 py-3.5 rounded-xl shadow-md transition disabled:opacity-50"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-3.5 rounded-xl shadow-md transition disabled:opacity-50"
                   >
                     <Send size={15} />
                     <span>{submitting ? 'Submitting Application...' : 'Submit Official Application'}</span>
@@ -316,4 +321,3 @@ export const GetInvolved = () => {
     </div>
   );
 };
-

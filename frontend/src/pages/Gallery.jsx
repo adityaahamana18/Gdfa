@@ -21,18 +21,20 @@ export const Gallery = () => {
   if (loading) return <LoadingSpinner fullPage text="Loading GDFA Photo Gallery..." />;
 
   return (
-    <div className="space-y-12 pb-16">
+    <div className="space-y-12 pb-20">
       {/* Header Banner */}
-      <section className="bg-gdfa-navy text-white py-16 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-gold">
-        <div className="max-w-7xl mx-auto">
-          <span className="text-xs font-bold text-gdfa-gold uppercase tracking-widest block mb-2">
+      <section className="bg-gdfa-navy text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
+        <div className="max-w-7xl mx-auto space-y-3 relative z-10">
+          <div className="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+            <Link to="/" className="hover:text-white transition">Home</Link>
+            <span>/</span>
+            <span className="text-white">Media Gallery</span>
+          </div>
+          <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
             Visual Highlights & Archives
-          </span>
-          <h1 className="font-heading font-black text-3xl sm:text-5xl tracking-tight">
-            Media Gallery
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-3xl mt-3">
-            Capturing the passion, match moments, grassroots festivals, and trophy celebrations of Gwalior football.
+          <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed font-normal">
+            Capturing the passion, matchday moments, grassroots festivals, and trophy celebrations across Gwalior football.
           </p>
         </div>
       </section>

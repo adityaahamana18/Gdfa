@@ -46,28 +46,30 @@ export const Competitions = () => {
     : competitions.filter((c) => c.status === statusFilter);
 
   return (
-    <div className="space-y-12 pb-16">
+    <div className="space-y-12 pb-20">
       {/* Header Banner */}
-      <section className="bg-gdfa-navy text-white py-16 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-gold">
-        <div className="max-w-7xl mx-auto">
-          <span className="text-xs font-bold text-gdfa-gold uppercase tracking-widest block mb-2">
-            District Football Leagues & Cups
-          </span>
-          <h1 className="font-heading font-black text-3xl sm:text-5xl tracking-tight">
-            Official Competitions
+      <section className="bg-gdfa-navy text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
+        <div className="max-w-7xl mx-auto space-y-3 relative z-10">
+          <div className="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+            <Link to="/" className="hover:text-white transition">Home</Link>
+            <span>/</span>
+            <span className="text-white">Competitions</span>
+          </div>
+          <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+            Official Competitions & Leagues
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-3xl mt-3">
-            Official sanctioned leagues, knockout cups, and youth development tournaments across Gwalior District.
+          <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed font-normal">
+            Sanctioned district leagues, knockout trophy cups, and youth development tournaments conducted across Gwalior District.
           </p>
         </div>
       </section>
 
       {/* Filter Tabs */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-4">
+        <div className="flex items-center gap-2 border-b border-slate-200 pb-4 overflow-x-auto scrollbar-none">
           <button
             onClick={() => setStatusFilter('ALL')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
+            className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
               statusFilter === 'ALL'
                 ? 'bg-gdfa-navy text-white shadow-xs'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -77,7 +79,7 @@ export const Competitions = () => {
           </button>
           <button
             onClick={() => setStatusFilter('ONGOING')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
+            className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
               statusFilter === 'ONGOING'
                 ? 'bg-gdfa-navy text-white shadow-xs'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -87,7 +89,7 @@ export const Competitions = () => {
           </button>
           <button
             onClick={() => setStatusFilter('UPCOMING')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
+            className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
               statusFilter === 'UPCOMING'
                 ? 'bg-gdfa-navy text-white shadow-xs'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -97,7 +99,7 @@ export const Competitions = () => {
           </button>
           <button
             onClick={() => setStatusFilter('COMPLETED')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
+            className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
               statusFilter === 'COMPLETED'
                 ? 'bg-gdfa-navy text-white shadow-xs'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -108,7 +110,7 @@ export const Competitions = () => {
         </div>
 
         {/* Competitions Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-8">
           {filteredComps.map((comp) => (
             <div
               key={comp.id}
@@ -189,10 +191,10 @@ export const Competitions = () => {
           ) : compOverview ? (
             <div className="space-y-6">
               {/* Tabs */}
-              <div className="flex border-b border-slate-200">
+              <div className="flex border-b border-slate-200 overflow-x-auto scrollbar-none">
                 <button
                   onClick={() => setActiveTab('standings')}
-                  className={`py-3 px-5 text-xs font-bold uppercase tracking-wider border-b-2 transition ${
+                  className={`shrink-0 py-3 px-4 sm:px-5 text-xs font-bold uppercase tracking-wider border-b-2 transition ${
                     activeTab === 'standings'
                       ? 'border-gdfa-red text-gdfa-red'
                       : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -202,7 +204,7 @@ export const Competitions = () => {
                 </button>
                 <button
                   onClick={() => setActiveTab('fixtures')}
-                  className={`py-3 px-5 text-xs font-bold uppercase tracking-wider border-b-2 transition ${
+                  className={`shrink-0 py-3 px-4 sm:px-5 text-xs font-bold uppercase tracking-wider border-b-2 transition ${
                     activeTab === 'fixtures'
                       ? 'border-gdfa-red text-gdfa-red'
                       : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -212,7 +214,7 @@ export const Competitions = () => {
                 </button>
                 <button
                   onClick={() => setActiveTab('clubs')}
-                  className={`py-3 px-5 text-xs font-bold uppercase tracking-wider border-b-2 transition ${
+                  className={`shrink-0 py-3 px-4 sm:px-5 text-xs font-bold uppercase tracking-wider border-b-2 transition ${
                     activeTab === 'clubs'
                       ? 'border-gdfa-red text-gdfa-red'
                       : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -224,24 +226,29 @@ export const Competitions = () => {
 
               {/* Tab 1: Standings */}
               {activeTab === 'standings' && (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-900 text-white font-bold uppercase text-[10px]">
-                      <tr>
-                        <th className="py-2.5 px-3 text-center">Pos</th>
-                        <th className="py-2.5 px-3">Club</th>
-                        <th className="py-2.5 px-2 text-center">P</th>
-                        <th className="py-2.5 px-2 text-center">W</th>
-                        <th className="py-2.5 px-2 text-center">D</th>
-                        <th className="py-2.5 px-2 text-center">L</th>
-                        <th className="py-2.5 px-2 text-center">GF</th>
-                        <th className="py-2.5 px-2 text-center">GA</th>
-                        <th className="py-2.5 px-2 text-center">GD</th>
-                        <th className="py-2.5 px-3 text-center text-gdfa-gold font-black">Pts</th>
-                        <th className="py-2.5 px-3 text-center">Form</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
+                <div className="space-y-2">
+                  <div className="sm:hidden flex items-center justify-between text-[11px] text-slate-400 font-semibold px-1">
+                    <span>Swipe horizontally for full standings table</span>
+                    <span className="text-gdfa-accent">⇄</span>
+                  </div>
+                  <div className="overflow-x-auto rounded-xl border border-slate-200" style={{ WebkitOverflowScrolling: 'touch' }}>
+                    <table className="w-full text-left text-xs min-w-[540px]">
+                      <thead className="bg-slate-900 text-white font-bold uppercase text-[10px]">
+                        <tr>
+                          <th className="py-2.5 px-3 text-center">Pos</th>
+                          <th className="py-2.5 px-3">Club</th>
+                          <th className="py-2.5 px-2 text-center">P</th>
+                          <th className="py-2.5 px-2 text-center">W</th>
+                          <th className="py-2.5 px-2 text-center">D</th>
+                          <th className="py-2.5 px-2 text-center">L</th>
+                          <th className="py-2.5 px-2 text-center">GF</th>
+                          <th className="py-2.5 px-2 text-center">GA</th>
+                          <th className="py-2.5 px-2 text-center">GD</th>
+                          <th className="py-2.5 px-3 text-center text-gdfa-gold font-black">Pts</th>
+                          <th className="py-2.5 px-3 text-center">Form</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 bg-white">
                       {compOverview.standings?.map((row) => (
                         <tr key={row.id} className="hover:bg-slate-50">
                           <td className="py-2.5 px-3 text-center font-bold">{row.position}</td>
@@ -270,6 +277,7 @@ export const Competitions = () => {
                       ))}
                     </tbody>
                   </table>
+                  </div>
                 </div>
               )}
 

@@ -35,6 +35,7 @@ frontend/.env.local
 # Editor & OS files
 .vscode/
 .idea/
+.kilo/
 *.swp
 *.swo
 .DS_Store

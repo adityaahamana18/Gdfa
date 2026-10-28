@@ -61,7 +61,7 @@ class Command(BaseCommand):
         setting.abbreviation = 'GDFA'
         setting.tagline = 'Developing Grassroots, Youth & District Football Excellence in Gwalior'
         setting.established_year = 1952
-        setting.registration_no = 'MP-GWL/SOC/1952/GDFA-04 (Affiliated to MPFA & AIFF)'
+        setting.registration_no = '5591/06/2010'
         setting.affiliated_to = 'Madhya Pradesh Football Association (MPFA) & All India Football Federation (AIFF)'
         setting.email = 'contact@gwaliorfootball.org'
         setting.phone = '+91 751 244 8890'
@@ -136,15 +136,24 @@ class Command(BaseCommand):
         cat_ref, _ = CommitteeCategory.objects.get_or_create(name='Referees Board', defaults={'slug': 'referees-board', 'display_order': 3})
         cat_women, _ = CommitteeCategory.objects.get_or_create(name='Women Football Development Committee', defaults={'slug': 'women-football', 'display_order': 4})
 
+        # The elected association office bearers and members supplied by GDFA.
         members_data = [
-            ("Shri Yashodhar Scindia", "President", cat_exec, "Prominent sports patron and administrator dedicated to regional youth sports excellence.", True, 1, "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"),
-            ("Dr. Arvind Singh Tomar", "Senior Vice President", cat_exec, "Former state footballer and physical education veteran at Jiwaji University.", True, 2, "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80"),
-            ("Shri Manoj Sharma", "Honorary General Secretary", cat_exec, "Over 25 years of district football governance, managing state championship delegations.", True, 3, "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80"),
-            ("Shri Rajesh Bhargava", "Honorary Treasurer", cat_exec, "Chartered Accountant overseeing GDFA audited accounts and financial compliance.", True, 4, "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80"),
-            ("Coach Vikram Rathore", "Technical Director", cat_tech, "AFC 'A' Licensed coach with extensive grassroots player development background.", False, 5, "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80"),
-            ("Kavita Yadav", "Chairperson, Women's Football", cat_women, "Former National Games player spearheading inter-college women's leagues in Gwalior.", False, 6, "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80"),
-            ("Dharmendra Kushwah", "Chief Referee Inspector", cat_ref, "AIFF National Category 2 Match Commissioner and Referee Assessor.", False, 7, "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80"),
+            ("Mr. Jyoditya Bhadoriya", "President", cat_exec, "President of Gwalior District Football Association.", True, 1, ""),
+            ("Mr. Vinay Kadam", "Secretary", cat_exec, "Secretary of Gwalior District Football Association.", True, 2, ""),
+            ("Mr. Rajendra Pal", "Vice President", cat_exec, "Vice President of Gwalior District Football Association.", True, 3, ""),
+            ("Ms. Chandrani Kotiya", "Vice President", cat_exec, "Vice President of Gwalior District Football Association.", True, 4, ""),
+            ("Mr. Gajendra Tiwari", "Treasurer", cat_exec, "Treasurer of Gwalior District Football Association.", True, 5, ""),
+            ("Mr. Uday Singh Rajawat", "Member", cat_exec, "Executive member of Gwalior District Football Association.", False, 6, ""),
+            ("Mr. Shailendra Jadon", "Member", cat_exec, "Executive member of Gwalior District Football Association.", False, 7, ""),
+            ("Mr. Naveen Shukla", "Member", cat_exec, "Executive member of Gwalior District Football Association.", False, 8, ""),
+            ("Mr. Shubham Yadav", "Member", cat_exec, "Executive member of Gwalior District Football Association.", False, 9, ""),
+            ("Ms. Ankita Jadon", "Member", cat_exec, "Executive member of Gwalior District Football Association.", False, 10, ""),
+            ("Mr. Pradeep Singh", "Member", cat_exec, "Executive member of Gwalior District Football Association.", False, 11, ""),
+            ("Mr. Rahul Yadav", "Member", cat_exec, "Executive member of Gwalior District Football Association.", False, 12, ""),
+            ("Ms. Isha Chaudhary", "Member", cat_exec, "Executive member of Gwalior District Football Association.", False, 13, ""),
         ]
+
+        CommitteeMember.objects.all().delete()
 
         for name, desig, cat, bio, exec_officer, order, photo in members_data:
             CommitteeMember.objects.update_or_create(

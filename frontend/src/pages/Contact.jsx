@@ -58,18 +58,20 @@ export const Contact = () => {
   if (loading) return <LoadingSpinner fullPage text="Loading Secretariat Contact Details..." />;
 
   return (
-    <div className="space-y-12 pb-16">
+    <div className="space-y-12 pb-20">
       {/* Header Banner */}
-      <section className="bg-gdfa-navy text-white py-16 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-gold">
-        <div className="max-w-7xl mx-auto">
-          <span className="text-xs font-bold text-gdfa-gold uppercase tracking-widest block mb-2">
-            GDFA Secretariat
-          </span>
-          <h1 className="font-heading font-black text-3xl sm:text-5xl tracking-tight">
-            Contact Us
+      <section className="bg-gdfa-navy text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
+        <div className="max-w-7xl mx-auto space-y-3 relative z-10">
+          <div className="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+            <Link to="/" className="hover:text-white transition">Home</Link>
+            <span>/</span>
+            <span className="text-white">Contact Secretariat</span>
+          </div>
+          <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+            Contact Secretariat
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-3xl mt-3">
-            Official communications, media queries, competition correspondence, and public inquiries.
+          <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed font-normal">
+            Official communications, media queries, competition correspondence, referee clinics, and general public inquiries.
           </p>
         </div>
       </section>
@@ -197,7 +199,7 @@ export const Contact = () => {
                   autoComplete="off"
                 />
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                   <div>
                     <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
                       Your Full Name *
@@ -209,7 +211,7 @@ export const Contact = () => {
                       value={formData.full_name}
                       onChange={handleChange}
                       placeholder="e.g. Anand Kumar"
-                      className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+                      className="w-full bg-slate-50 border border-slate-200 text-sm rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
                     />
                   </div>
 
@@ -224,12 +226,12 @@ export const Contact = () => {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="e.g. anand@example.com"
-                      className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+                      className="w-full bg-slate-50 border border-slate-200 text-sm rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                   <div>
                     <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
                       Contact Phone *
@@ -241,7 +243,7 @@ export const Contact = () => {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="e.g. +91 94250 12345"
-                      className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+                      className="w-full bg-slate-50 border border-slate-200 text-sm rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
                     />
                   </div>
 
@@ -256,7 +258,7 @@ export const Contact = () => {
                       value={formData.subject}
                       onChange={handleChange}
                       placeholder="e.g. District League Query"
-                      className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+                      className="w-full bg-slate-50 border border-slate-200 text-sm rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
                     />
                   </div>
                 </div>
@@ -272,7 +274,7 @@ export const Contact = () => {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Write your detailed inquiry..."
-                    className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+                    className="w-full bg-slate-50 border border-slate-200 text-sm rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
                   />
                 </div>
 
@@ -280,7 +282,7 @@ export const Contact = () => {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center justify-center gap-2 bg-gdfa-navy hover:bg-gdfa-blue text-white text-xs font-bold uppercase tracking-wider px-8 py-3.5 rounded-xl shadow-md transition disabled:opacity-50"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gdfa-navy hover:bg-gdfa-blue text-white text-xs font-bold uppercase tracking-wider px-8 py-3.5 rounded-xl shadow-md transition disabled:opacity-50"
                   >
                     <Send size={15} />
                     <span>{submitting ? 'Sending Message...' : 'Send Message'}</span>

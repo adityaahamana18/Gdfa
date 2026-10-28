@@ -80,7 +80,7 @@ class SiteSetting(models.Model):
     abbreviation = models.CharField(max_length=20, default='GDFA')
     tagline = models.CharField(max_length=255, default='Developing Grassroots & District Football Excellence')
     established_year = models.PositiveIntegerField(default=1952)
-    registration_no = models.CharField(max_length=100, default='MP-GWL/SOC/1952/GDFA-04')
+    registration_no = models.CharField(max_length=100, default='5591/06/2010')
     affiliated_to = models.CharField(max_length=255, default='Madhya Pradesh Football Association (MPFA) & AIFF')
     
     email = models.EmailField(default='contact@gwaliorfootball.org')

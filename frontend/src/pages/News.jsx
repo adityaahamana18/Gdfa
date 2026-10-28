@@ -36,18 +36,20 @@ export const News = () => {
   const featured = articles.find((a) => a.is_featured) || articles[0];
 
   return (
-    <div className="space-y-12 pb-16">
+    <div className="space-y-12 pb-20">
       {/* Header Banner */}
-      <section className="bg-gdfa-navy text-white py-16 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-gold">
-        <div className="max-w-7xl mx-auto">
-          <span className="text-xs font-bold text-gdfa-gold uppercase tracking-widest block mb-2">
-            Press & Media Bureau
-          </span>
-          <h1 className="font-heading font-black text-3xl sm:text-5xl tracking-tight">
-            News & Announcements
+      <section className="bg-gdfa-navy text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
+        <div className="max-w-7xl mx-auto space-y-3 relative z-10">
+          <div className="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+            <Link to="/" className="hover:text-white transition">Home</Link>
+            <span>/</span>
+            <span className="text-white">Press & Media</span>
+          </div>
+          <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+            News & Press Releases
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-3xl mt-3">
-            Official announcements, tournament match reports, trial notices, and administrative circulars.
+          <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed font-normal">
+            Official announcements, tournament match reports, trial notices, and administrative circulars released by the GDFA media bureau.
           </p>
         </div>
       </section>
@@ -98,11 +100,11 @@ export const News = () => {
         )}
 
         {/* Filter & Search Bar */}
-        <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col sm:flex-row justify-between items-center gap-4">
-          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
             <button
               onClick={() => setSelectedCat('ALL')}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition ${
+              className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
                 selectedCat === 'ALL'
                   ? 'bg-gdfa-navy text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -114,7 +116,7 @@ export const News = () => {
               <button
                 key={c.id}
                 onClick={() => setSelectedCat(c.id)}
-                className={`px-3.5 py-2 rounded-lg text-xs font-bold transition ${
+                className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
                   selectedCat === c.id
                     ? 'bg-gdfa-navy text-white shadow-xs'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -125,27 +127,27 @@ export const News = () => {
             ))}
           </div>
 
-          <div className="relative w-full sm:w-72">
-            <Search size={15} className="absolute left-3 top-3 text-slate-400" />
+          <div className="relative w-full md:w-72">
+            <Search size={16} className="absolute left-3.5 top-3 text-slate-400" />
             <input
               type="text"
               placeholder="Search news & circulars..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 text-xs rounded-lg pl-9 pr-3.5 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+              className="w-full bg-slate-50 border border-slate-200 text-xs sm:text-sm rounded-xl pl-10 pr-4 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
             />
           </div>
         </div>
 
         {/* Articles Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filteredArticles.map((item) => (
             <article
               key={item.id}
               className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs card-hover flex flex-col justify-between"
             >
               <div>
-                <div className="relative h-48 bg-slate-900 overflow-hidden">
+                <div className="relative h-52 bg-slate-900 overflow-hidden">
                   <img
                     src={item.effective_cover || item.cover_image_url}
                     alt={item.title}
@@ -158,7 +160,7 @@ export const News = () => {
                   </div>
                 </div>
 
-                <div className="p-6 space-y-3">
+                <div className="p-5 sm:p-6 space-y-3">
                   <span className="text-[11px] font-semibold text-slate-400 block">
                     {new Date(item.published_at || item.created_at).toLocaleDateString('en-IN', {
                       day: 'numeric',
@@ -175,11 +177,11 @@ export const News = () => {
                 </div>
               </div>
 
-              <div className="p-6 pt-0 border-t border-slate-50 flex items-center justify-between text-xs font-semibold text-slate-500">
-                <span>{item.author_name}</span>
+              <div className="p-5 sm:p-6 pt-0 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
+                <span className="truncate max-w-[140px]">{item.author_name}</span>
                 <Link
                   to={`/news/${item.slug}`}
-                  className="text-xs font-bold text-gdfa-navy hover:text-gdfa-red flex items-center gap-1"
+                  className="text-xs font-bold text-gdfa-navy hover:text-gdfa-red flex items-center gap-1 shrink-0"
                 >
                   <span>Read Article</span>
                   <ArrowRight size={13} />
@@ -188,6 +190,14 @@ export const News = () => {
             </article>
           ))}
         </div>
+
+        {filteredArticles.length === 0 && (
+          <div className="text-center py-16 bg-white rounded-2xl border border-slate-200 space-y-2">
+            <Newspaper size={40} className="mx-auto text-slate-300" />
+            <h4 className="font-heading font-bold text-slate-700">No articles found</h4>
+            <p className="text-xs text-slate-400">Try searching with a different term or clear category filters.</p>
+          </div>
+        )}
       </div>
     </div>
   );

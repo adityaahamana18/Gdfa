@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { governanceService } from '../api/client';
-import { Users, Award, Shield, Mail, Phone, Calendar } from 'lucide-react';
+import { Users, Award, Shield, Mail, Phone, Calendar, CheckCircle2 } from 'lucide-react';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
 
 export const Governance = () => {
@@ -22,35 +23,39 @@ export const Governance = () => {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <LoadingSpinner fullPage text="Loading Committee Members..." />;
+  if (loading) return <LoadingSpinner fullPage text="Loading Committee Members & Leadership..." />;
 
   const filteredMembers = selectedCat === 'ALL'
     ? members
     : members.filter((m) => String(m.committee_category) === String(selectedCat));
 
   return (
-    <div className="space-y-12 pb-16">
+    <div className="space-y-12 pb-20">
       {/* Header Banner */}
-      <section className="bg-gdfa-navy text-white py-16 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-gold">
-        <div className="max-w-7xl mx-auto">
-          <span className="text-xs font-bold text-gdfa-gold uppercase tracking-widest block mb-2">
-            Governance & Leadership
-          </span>
-          <h1 className="font-heading font-black text-3xl sm:text-5xl tracking-tight">
-            GDFA Committee & Office Bearers
+      <section className="bg-gdfa-navy text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
+        <div className="max-w-7xl mx-auto space-y-3 relative z-10">
+          <div className="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+            <Link to="/" className="hover:text-white transition">Home</Link>
+            <span>/</span>
+            <Link to="/about" className="hover:text-white transition">About</Link>
+            <span>/</span>
+            <span className="text-white">Governance</span>
+          </div>
+          <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+            Governance & Executive Council
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-3xl mt-3">
-            Elected executive council, technical directors, and advisory board stewards of Gwalior football (Mandate 2024–2028).
+          <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed font-normal">
+            Elected office bearers, executive council, and technical directors stewards of Gwalior football (Mandate 2024–2028).
           </p>
         </div>
       </section>
 
-      {/* Filter Tabs */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-4">
+      {/* Filter Tabs & Member Grid */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="flex items-center gap-2 border-b border-slate-200 pb-4 overflow-x-auto scrollbar-none">
           <button
             onClick={() => setSelectedCat('ALL')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
+            className={`shrink-0 px-4 py-2.5 rounded-sm text-xs font-extrabold uppercase tracking-wider transition ${
               selectedCat === 'ALL'
                 ? 'bg-gdfa-navy text-white shadow-xs'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -62,7 +67,7 @@ export const Governance = () => {
             <button
               key={c.id}
               onClick={() => setSelectedCat(c.id)}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
+              className={`shrink-0 px-4 py-2.5 rounded-sm text-xs font-extrabold uppercase tracking-wider transition ${
                 selectedCat === c.id
                   ? 'bg-gdfa-navy text-white shadow-xs'
                   : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -74,7 +79,7 @@ export const Governance = () => {
         </div>
 
         {/* Member Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filteredMembers.map((m) => (
             <div
               key={m.id}
@@ -85,17 +90,17 @@ export const Governance = () => {
                   <img
                     src={m.effective_photo || m.photo_url || '/placeholder-person.jpg'}
                     alt={m.name}
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-103"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4">
-                    <span className="inline-block bg-gdfa-gold text-gdfa-dark text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded shadow-xs mb-1">
+                    <span className="inline-block bg-gdfa-red text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-xs shadow-xs mb-1">
                       {m.category_name || 'Executive Member'}
                     </span>
-                    <h3 className="font-heading font-black text-white text-lg leading-tight">
+                    <h3 className="font-heading font-black text-white text-lg sm:text-xl leading-tight">
                       {m.name}
                     </h3>
-                    <p className="text-xs font-semibold text-slate-200 mt-0.5">
+                    <p className="text-xs font-bold text-gdfa-gold mt-0.5">
                       {m.designation}
                     </p>
                   </div>
@@ -103,28 +108,35 @@ export const Governance = () => {
 
                 <div className="p-6 space-y-3">
                   <div className="flex items-center text-xs text-slate-500 font-semibold gap-1.5 pb-2 border-b border-slate-100">
-                    <Calendar size={13} className="text-gdfa-red" />
-                    <span>Term: {m.term_start} – {m.term_end}</span>
+                    <Calendar size={13} className="text-gdfa-red shrink-0" />
+                    <span>Elected Mandate: {m.term_start} – {m.term_end}</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    {m.bio || 'Member of the governing committee of Gwalior District Football Association.'}
+                    {m.bio || 'Member of the governing council of Gwalior District Football Association.'}
                   </p>
                 </div>
               </div>
 
               {/* Verified Badge footer */}
-              <div className="px-6 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                <span className="flex items-center gap-1 font-semibold text-emerald-700">
-                  <Shield size={12} />
-                  <span>Accredited Member</span>
+              <div className="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                <span className="flex items-center gap-1 font-bold text-emerald-700">
+                  <CheckCircle2 size={13} />
+                  <span>Verified Credentials</span>
                 </span>
-                <span className="text-[10px] font-mono">GDFA/GOV/2024</span>
+                <span className="text-[10px] font-mono text-slate-400">GDFA/GOV/2024</span>
               </div>
             </div>
           ))}
         </div>
+
+        {filteredMembers.length === 0 && (
+          <div className="text-center py-16 bg-white rounded-2xl border border-slate-200 space-y-2">
+            <Users size={40} className="mx-auto text-slate-300" />
+            <h4 className="font-heading font-bold text-slate-700">No members found</h4>
+            <p className="text-xs text-slate-400">No members listed under this committee category.</p>
+          </div>
+        )}
       </div>
     </div>
   );
 };
-

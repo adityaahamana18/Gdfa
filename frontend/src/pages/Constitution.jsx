@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { contentService } from '../api/client';
-import { BookOpen, Shield, Download, FileText } from 'lucide-react';
+import { BookOpen, Shield, Download, FileText, CheckCircle2 } from 'lucide-react';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
 
 export const Constitution = () => {
@@ -14,54 +15,67 @@ export const Constitution = () => {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <LoadingSpinner fullPage text="Loading Association Constitution..." />;
+  if (loading) return <LoadingSpinner fullPage text="Loading Association Constitution & Bylaws..." />;
 
   return (
-    <div className="space-y-12 pb-16">
-      <section className="bg-gdfa-navy text-white py-16 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-gold">
-        <div className="max-w-7xl mx-auto">
-          <span className="text-xs font-bold text-gdfa-gold uppercase tracking-widest block mb-2">
-            Statutes & Bylaws
-          </span>
-          <h1 className="font-heading font-black text-3xl sm:text-5xl tracking-tight">
-            GDFA Constitution & Regulations
+    <div className="space-y-12 pb-20">
+      <section className="bg-gdfa-navy text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
+        <div className="max-w-7xl mx-auto space-y-3 relative z-10">
+          <div className="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+            <Link to="/" className="hover:text-white transition">Home</Link>
+            <span>/</span>
+            <Link to="/about" className="hover:text-white transition">About</Link>
+            <span>/</span>
+            <span className="text-white">Constitution</span>
+          </div>
+          <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+            GDFA Constitution & Statutes
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-3xl mt-3">
-            Official legal statutes, regulatory authority, and disciplinary code of Gwalior District Football Association.
+          <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed font-normal">
+            Official legal statutes, regulatory authority, disciplinary codes, and governance bylaws of Gwalior District Football Association.
           </p>
         </div>
       </section>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-2xl p-8 sm:p-12 border border-slate-200 shadow-sm space-y-6">
-          <div className="flex items-center justify-between pb-6 border-b border-slate-100">
-            <div className="flex items-center space-x-3">
-              <BookOpen size={28} className="text-gdfa-red" />
+        <div className="bg-white rounded-3xl p-6 sm:p-12 border border-slate-200 shadow-xs space-y-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b border-slate-100 gap-4">
+            <div className="flex items-center space-x-3.5">
+              <div className="w-12 h-12 rounded-xl bg-red-50 text-gdfa-red border border-red-100 flex items-center justify-center shrink-0">
+                <BookOpen size={24} />
+              </div>
               <div>
-                <h3 className="font-heading font-bold text-lg text-gdfa-navy">
+                <h3 className="font-heading font-black text-lg sm:text-xl text-gdfa-navy">
                   Registered Constitution of GDFA
                 </h3>
-                <span className="text-xs text-slate-400">Under MP Societies Registration Act</span>
+                <span className="text-xs text-slate-500 font-semibold block">Under MP Societies Registration Act 1973</span>
               </div>
             </div>
             <a
               href="https://www.the-aiff.com/media/uploads/2023/07/AIFF-Constitution-2023.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-gdfa-blue text-white text-xs font-semibold px-4 py-2 rounded-lg transition"
+              className="inline-flex items-center gap-2 bg-gdfa-navy hover:bg-gdfa-red text-white text-xs font-extrabold uppercase tracking-wider px-5 py-3 rounded-sm transition shadow-xs"
             >
               <Download size={14} />
-              <span>Download PDF</span>
+              <span>Download Official PDF</span>
             </a>
           </div>
 
           <div
-            className="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-4"
+            className="prose prose-slate max-w-none text-slate-800 leading-relaxed space-y-4 text-xs sm:text-sm font-sans"
             dangerouslySetInnerHTML={{ __html: page?.content || '<p>Official Constitution loaded from GDFA records.</p>' }}
           />
+
+          <div className="pt-6 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span className="flex items-center gap-1.5 font-bold text-emerald-700">
+              <CheckCircle2 size={14} />
+              <span>Certified Official Document</span>
+            </span>
+            <span className="font-mono text-[11px]">Amended Mandate 2024</span>
+          </div>
         </div>
       </div>
     </div>
   );
 };
-

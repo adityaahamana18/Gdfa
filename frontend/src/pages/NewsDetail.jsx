@@ -23,7 +23,7 @@ export const NewsDetail = () => {
   return (
     <article className="space-y-10 pb-20">
       {/* Banner */}
-      <section className="bg-gdfa-navy text-white py-14 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-gold">
+      <section className="bg-gdfa-navy text-white py-14 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
         <div className="max-w-4xl mx-auto space-y-4">
           <Link
             to="/news"
@@ -65,9 +65,9 @@ export const NewsDetail = () => {
 
       {/* Main Content */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm space-y-8">
+        <div className="bg-white rounded-3xl p-5 sm:p-10 border border-slate-200 shadow-sm space-y-6 sm:space-y-8">
           {/* Cover image */}
-          <div className="rounded-2xl overflow-hidden bg-slate-900 h-80 sm:h-96">
+          <div className="rounded-2xl overflow-hidden bg-slate-900 h-60 sm:h-96 shadow-xs">
             <img
               src={article.effective_cover || article.cover_image_url}
               alt={article.title}
@@ -76,18 +76,18 @@ export const NewsDetail = () => {
           </div>
 
           {/* Excerpt Lead */}
-          <p className="text-base sm:text-lg text-slate-700 font-medium leading-relaxed italic border-l-4 border-gdfa-red pl-4 py-1">
+          <p className="text-sm sm:text-base text-slate-700 font-medium leading-relaxed italic border-l-4 border-gdfa-red pl-4 py-1 bg-slate-50 rounded-r-xl">
             {article.summary}
           </p>
 
           {/* HTML Content */}
           <div
-            className="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-4"
+            className="prose prose-slate max-w-none text-slate-800 leading-relaxed space-y-4 text-xs sm:text-sm font-sans"
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
 
           {/* Footer Metadata */}
-          <div className="pt-8 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-slate-500">
+          <div className="pt-6 sm:pt-8 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-slate-500">
             <div className="flex items-center gap-2">
               <Shield size={14} className="text-gdfa-blue" />
               <span>Official Release by GDFA Media Bureau</span>

@@ -43,9 +43,9 @@ export const AdminLayout = () => {
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
       {/* Sidebar - Desktop */}
-      <aside className="hidden md:flex flex-col w-64 bg-gdfa-dark text-slate-300 border-r border-slate-800 shrink-0 select-none">
+      <aside className="hidden md:flex flex-col w-64 bg-gdfa-navy text-slate-300 border-r border-slate-800 shrink-0 select-none">
         {/* Brand Header */}
-        <div className="p-6 border-b border-slate-800/80 flex items-center space-x-3">
+        <div className="p-6 border-b border-white/10 flex items-center space-x-3">
           <img src="/logo.svg" alt="GDFA Crest" className="w-10 h-10 object-contain" />
           <div>
             <h2 className="font-heading font-black text-white text-base tracking-wide uppercase leading-tight">
@@ -68,10 +68,10 @@ export const AdminLayout = () => {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
+                  className={`flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-xs font-bold transition ${
                     active
-                      ? 'bg-gdfa-accent text-white shadow-sm'
-                      : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+                      ? 'bg-gdfa-red text-white shadow-sm'
+                      : 'text-slate-300 hover:text-white hover:bg-white/10'
                   }`}
                 >
                   <Icon size={16} className={active ? 'text-white' : 'text-slate-400'} />
@@ -82,9 +82,9 @@ export const AdminLayout = () => {
         </nav>
 
         {/* User Card & Logout Footer */}
-        <div className="p-4 border-t border-slate-800/80 bg-slate-950/40 space-y-3">
+        <div className="p-4 border-t border-white/10 bg-slate-950/40 space-y-3">
           <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-full bg-gdfa-blue border border-gdfa-accent/40 flex items-center justify-center text-white font-bold text-xs uppercase">
+            <div className="w-9 h-9 rounded-full bg-gdfa-red/20 text-gdfa-red border border-gdfa-red/30 flex items-center justify-center text-white font-bold text-xs uppercase">
               {user?.username?.slice(0, 2) || 'AD'}
             </div>
             <div className="truncate">
@@ -99,7 +99,7 @@ export const AdminLayout = () => {
 
           <button
             onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 bg-slate-900 hover:bg-rose-950/60 hover:text-rose-300 text-slate-400 text-xs font-semibold py-2 rounded-lg border border-slate-800 transition"
+            className="w-full flex items-center justify-center gap-2 bg-slate-900 hover:bg-rose-950/60 hover:text-rose-300 text-slate-400 text-xs font-bold py-2 rounded-lg border border-slate-800 transition"
           >
             <LogOut size={13} />
             <span>Sign Out</span>

@@ -28,27 +28,29 @@ export const Documents = () => {
   return (
     <div className="space-y-12 pb-16">
       {/* Header Banner */}
-      <section className="bg-gdfa-navy text-white py-16 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-gold">
-        <div className="max-w-7xl mx-auto">
-          <span className="text-xs font-bold text-gdfa-gold uppercase tracking-widest block mb-2">
-            Regulatory & Administrative Library
-          </span>
-          <h1 className="font-heading font-black text-3xl sm:text-5xl tracking-tight">
+      <section className="bg-gdfa-navy text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
+        <div className="max-w-7xl mx-auto space-y-3 relative z-10">
+          <div className="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+            <Link to="/" className="hover:text-white transition">Home</Link>
+            <span>/</span>
+            <span className="text-white">Documents & Circulars</span>
+          </div>
+          <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
             Official Documents & Circulars
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-3xl mt-3">
-            Download verified tournament regulations, player registration protocols, annual reports, and association circulars.
+          <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed font-normal">
+            Download verified tournament regulations, player registration protocols, annual administrative reports, and statutory forms.
           </p>
         </div>
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Search & Filter Bar */}
-        <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col sm:flex-row justify-between items-center gap-4">
-          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
             <button
               onClick={() => setCategoryFilter('ALL')}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition ${
+              className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
                 categoryFilter === 'ALL'
                   ? 'bg-gdfa-navy text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -58,7 +60,7 @@ export const Documents = () => {
             </button>
             <button
               onClick={() => setCategoryFilter('REGULATION')}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition ${
+              className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
                 categoryFilter === 'REGULATION'
                   ? 'bg-gdfa-navy text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -68,7 +70,7 @@ export const Documents = () => {
             </button>
             <button
               onClick={() => setCategoryFilter('CIRCULAR')}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition ${
+              className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
                 categoryFilter === 'CIRCULAR'
                   ? 'bg-gdfa-navy text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -78,7 +80,7 @@ export const Documents = () => {
             </button>
             <button
               onClick={() => setCategoryFilter('AFFILIATION_FORM')}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition ${
+              className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
                 categoryFilter === 'AFFILIATION_FORM'
                   ? 'bg-gdfa-navy text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -88,14 +90,14 @@ export const Documents = () => {
             </button>
           </div>
 
-          <div className="relative w-full sm:w-72">
-            <Search size={15} className="absolute left-3 top-3 text-slate-400" />
+          <div className="relative w-full md:w-72">
+            <Search size={16} className="absolute left-3.5 top-3 text-slate-400" />
             <input
               type="text"
               placeholder="Search circulars by keyword..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 text-xs rounded-lg pl-9 pr-3.5 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
+              className="w-full bg-slate-50 border border-slate-200 text-xs sm:text-sm rounded-xl pl-10 pr-4 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
             />
           </div>
         </div>
@@ -105,13 +107,13 @@ export const Documents = () => {
           {filteredDocs.map((doc) => (
             <div
               key={doc.id}
-              className="p-6 hover:bg-slate-50 transition flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+              className="p-5 sm:p-6 hover:bg-slate-50 transition flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
             >
               <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 rounded-xl bg-red-50 text-gdfa-red border border-red-100 flex items-center justify-center shrink-0 mt-0.5">
-                  <FileText size={24} />
+                <div className="w-12 h-12 rounded-xl bg-red-50 text-gdfa-red border border-red-100 flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                  <FileText size={22} />
                 </div>
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-gdfa-blue bg-blue-50 px-2 py-0.5 rounded border border-blue-100">
                       {doc.category_display}
@@ -135,7 +137,7 @@ export const Documents = () => {
                   href={doc.file_url || doc.file || '#'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-gdfa-navy hover:bg-gdfa-blue text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-lg shadow-xs transition"
+                  className="inline-flex items-center justify-center gap-2 bg-gdfa-navy hover:bg-gdfa-blue text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl shadow-xs transition"
                 >
                   <ArrowDownToLine size={14} />
                   <span>Download</span>
@@ -143,6 +145,14 @@ export const Documents = () => {
               </div>
             </div>
           ))}
+
+          {filteredDocs.length === 0 && (
+            <div className="text-center py-16 space-y-2">
+              <FileText size={40} className="mx-auto text-slate-300" />
+              <h4 className="font-heading font-bold text-slate-700">No documents found</h4>
+              <p className="text-xs text-slate-400">Try adjusting your search query or filter tags.</p>
+            </div>
+          )}
         </div>
       </div>
     </div>

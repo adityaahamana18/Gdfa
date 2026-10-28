@@ -29,24 +29,26 @@ export const Clubs = () => {
   });
 
   return (
-    <div className="space-y-12 pb-16">
+    <div className="space-y-12 pb-20">
       {/* Header Banner */}
-      <section className="bg-gdfa-navy text-white py-16 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-gold">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
-          <div>
-            <span className="text-xs font-bold text-gdfa-gold uppercase tracking-widest block mb-2">
-              District Football Fraternity
-            </span>
-            <h1 className="font-heading font-black text-3xl sm:text-5xl tracking-tight">
-              Clubs & Academies
+      <section className="bg-gdfa-navy text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-6 relative z-10">
+          <div className="space-y-3">
+            <div className="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+              <Link to="/" className="hover:text-white transition">Home</Link>
+              <span>/</span>
+              <span className="text-white">Clubs & Academies</span>
+            </div>
+            <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+              Clubs & Academies Directory
             </h1>
-            <p className="text-slate-300 text-sm sm:text-base max-w-2xl mt-3">
-              Registered and affiliated football clubs competing under the jurisdiction of Gwalior District Football Association.
+            <p className="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed font-normal">
+              Official roster of accredited football clubs and developmental academies competing under GDFA district jurisdiction.
             </p>
           </div>
           <Link
             to="/get-involved"
-            className="inline-flex items-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson text-white text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-lg shadow-md transition"
+            className="inline-flex items-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson text-white text-xs font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-sm shadow-md transition shrink-0"
           >
             <span>Club Affiliation Enquiry</span>
           </Link>
@@ -55,11 +57,11 @@ export const Clubs = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Search & Filter Bar */}
-        <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col sm:flex-row justify-between items-center gap-4">
-          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
             <button
               onClick={() => setStatusFilter('ALL')}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition ${
+              className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
                 statusFilter === 'ALL'
                   ? 'bg-gdfa-navy text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -69,7 +71,7 @@ export const Clubs = () => {
             </button>
             <button
               onClick={() => setStatusFilter('AFFILIATED')}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition ${
+              className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
                 statusFilter === 'AFFILIATED'
                   ? 'bg-gdfa-navy text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -79,7 +81,7 @@ export const Clubs = () => {
             </button>
             <button
               onClick={() => setStatusFilter('PROVISIONAL')}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition ${
+              className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
                 statusFilter === 'PROVISIONAL'
                   ? 'bg-gdfa-navy text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -89,17 +91,19 @@ export const Clubs = () => {
             </button>
           </div>
 
-          <input
-            type="text"
-            placeholder="Search by club name or zone..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full sm:w-72 bg-slate-50 border border-slate-200 text-xs rounded-lg px-3.5 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
-          />
+          <div className="w-full md:w-72">
+            <input
+              type="text"
+              placeholder="Search by club name or zone..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full bg-slate-50 border border-slate-200 text-xs sm:text-sm rounded-xl px-4 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
+            />
+          </div>
         </div>
 
         {/* Clubs Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filteredClubs.map((club) => (
             <div
               key={club.id}
@@ -107,8 +111,8 @@ export const Clubs = () => {
             >
               <div>
                 {/* Header pattern with Logo */}
-                <div className="bg-gradient-to-r from-gdfa-dark to-gdfa-blue p-6 flex items-center justify-between">
-                  <div className="w-16 h-16 rounded-full bg-white p-2 border-2 border-gdfa-gold shadow-md flex items-center justify-center">
+                <div className="bg-gradient-to-r from-gdfa-dark to-gdfa-blue p-5 sm:p-6 flex items-center justify-between">
+                  <div className="w-16 h-16 rounded-full bg-white p-2 border-2 border-gdfa-gold shadow-md flex items-center justify-center shrink-0">
                     <img
                       src={club.effective_logo || club.logo_url}
                       alt={club.name}
@@ -120,35 +124,35 @@ export const Clubs = () => {
                   </Badge>
                 </div>
 
-                <div className="p-6 space-y-3">
+                <div className="p-5 sm:p-6 space-y-3">
                   <div>
-                    <h3 className="font-heading font-black text-slate-900 text-lg leading-tight">
+                    <h3 className="font-heading font-black text-slate-900 text-lg leading-snug">
                       {club.name}
                     </h3>
-                    <span className="text-xs font-semibold text-gdfa-red block mt-0.5">
+                    <span className="text-xs font-bold text-gdfa-red block mt-0.5">
                       Code: {club.code} • Established {club.established_year}
                     </span>
                   </div>
 
-                  <div className="space-y-1.5 text-xs text-slate-600 pt-2 border-t border-slate-100">
-                    <div className="flex items-center gap-2">
-                      <MapPin size={13} className="text-gdfa-red shrink-0" />
-                      <span>{club.location}</span>
+                  <div className="space-y-2 text-xs text-slate-600 pt-3 border-t border-slate-100">
+                    <div className="flex items-start gap-2">
+                      <MapPin size={14} className="text-gdfa-red shrink-0 mt-0.5" />
+                      <span className="leading-tight">{club.location}</span>
                     </div>
                     {club.home_venue_name && (
-                      <div className="flex items-center gap-2">
-                        <Shield size={13} className="text-gdfa-blue shrink-0" />
-                        <span>Home Ground: {club.home_venue_name}</span>
+                      <div className="flex items-start gap-2">
+                        <Shield size={14} className="text-gdfa-blue shrink-0 mt-0.5" />
+                        <span className="leading-tight">Home Ground: {club.home_venue_name}</span>
                       </div>
                     )}
                   </div>
                 </div>
               </div>
 
-              <div className="p-6 pt-0">
+              <div className="p-5 sm:p-6 pt-0">
                 <button
                   onClick={() => setSelectedClub(club)}
-                  className="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-gdfa-navy hover:text-white text-slate-800 text-xs font-bold uppercase tracking-wider py-2.5 rounded-lg transition"
+                  className="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-gdfa-navy hover:text-white text-slate-800 text-xs font-bold uppercase tracking-wider py-2.5 rounded-xl transition"
                 >
                   <span>View Club Profile</span>
                 </button>
@@ -156,6 +160,14 @@ export const Clubs = () => {
             </div>
           ))}
         </div>
+
+        {filteredClubs.length === 0 && (
+          <div className="text-center py-16 bg-white rounded-2xl border border-slate-200 space-y-2">
+            <Shield size={40} className="mx-auto text-slate-300" />
+            <h4 className="font-heading font-bold text-slate-700">No clubs found</h4>
+            <p className="text-xs text-slate-400">Try adjusting your search criteria or filter tags.</p>
+          </div>
+        )}
       </div>
 
       {/* Club Profile Modal */}
@@ -167,31 +179,41 @@ export const Clubs = () => {
           maxWidth="max-w-xl"
         >
           <div className="space-y-6">
-            <div className="flex items-center space-x-4 pb-4 border-b border-slate-100">
-              <div className="w-16 h-16 rounded-full bg-slate-50 border p-2 flex items-center justify-center">
+            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-200 text-center sm:text-left">
+              <div className="w-16 h-16 rounded-full bg-white border-2 border-gdfa-gold p-2 flex items-center justify-center shrink-0 shadow-xs">
                 <img src={selectedClub.effective_logo || selectedClub.logo_url} alt="" className="max-h-full object-contain" />
               </div>
-              <div>
-                <h3 className="font-heading font-black text-xl text-gdfa-navy">{selectedClub.name}</h3>
-                <span className="text-xs text-slate-500 font-semibold">Registered: {selectedClub.registration_no || 'GDFA Official Club'}</span>
+              <div className="space-y-1">
+                <Badge variant={selectedClub.affiliation_status === 'AFFILIATED' ? 'success' : 'warning'} size="sm">
+                  {selectedClub.affiliation_status_display}
+                </Badge>
+                <h3 className="font-heading font-black text-xl text-gdfa-navy leading-tight mt-1">{selectedClub.name}</h3>
+                <span className="text-xs text-slate-500 font-semibold block">Club Code: <span className="font-mono text-gdfa-red">{selectedClub.code}</span> • Reg: {selectedClub.registration_no || 'GDFA Official Club'}</span>
               </div>
             </div>
 
             <div className="space-y-3 text-xs text-slate-700">
               <div>
                 <span className="font-bold text-slate-400 uppercase text-[10px] block">Club Biography</span>
-                <p className="mt-1 leading-relaxed">{selectedClub.bio || 'Affiliated football club under GDFA district administration.'}</p>
+                <p className="mt-1 leading-relaxed text-slate-600">{selectedClub.bio || 'Affiliated football club under GDFA district administration, actively participating in official leagues and youth development.'}</p>
               </div>
-              <div className="grid grid-cols-2 gap-4 pt-2">
-                <div>
-                  <span className="font-bold text-slate-400 uppercase text-[10px] block">Affiliation Status</span>
-                  <Badge variant="success" size="sm" className="mt-1">{selectedClub.affiliation_status_display}</Badge>
-                </div>
-                <div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
                   <span className="font-bold text-slate-400 uppercase text-[10px] block">Home Ground</span>
-                  <span className="font-semibold text-slate-800 block mt-1">{selectedClub.home_venue_name || 'Captain Roop Singh Stadium'}</span>
+                  <span className="font-bold text-slate-800 block mt-1">{selectedClub.home_venue_name || 'Captain Roop Singh Stadium'}</span>
+                </div>
+                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                  <span className="font-bold text-slate-400 uppercase text-[10px] block">Location Zone</span>
+                  <span className="font-bold text-slate-800 block mt-1">{selectedClub.location}</span>
                 </div>
               </div>
+
+              {selectedClub.president_name && (
+                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                  <span className="font-bold text-slate-400 uppercase text-[10px] block">Club Leadership</span>
+                  <span className="font-bold text-slate-800 block mt-1">{selectedClub.president_name}</span>
+                </div>
+              )}
             </div>
           </div>
         </Modal>

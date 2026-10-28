@@ -2,42 +2,98 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-primary: #101D35;
+  --color-primary-light: #1B2D4A;
+  --color-accent: #D62839;
+  --color-accent-hover: #B91F30;
+  --color-background: #F4F6F9;
+  --color-surface: #FFFFFF;
+  --color-text: #172033;
+  --color-text-muted: #667085;
+  --color-border: #E4E8EF;
+  --color-success: #16845B;
+}
+
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-800 font-sans;
+    @apply bg-gdfa-light text-slate-800 font-sans tracking-normal;
+    -webkit-tap-highlight-color: transparent;
   }
   
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading tracking-tight;
+    @apply font-heading tracking-tight font-extrabold text-gdfa-navy;
+  }
+
+  p {
+    @apply leading-relaxed;
   }
 }
 
-/* Custom scrollbars */
+/* Custom Scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #eef1f5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
+  background: #bac2d0;
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #7b8799;
 }
 
-/* Glassmorphism & Card elevation */
+/* Card hover elevations */
 .card-hover {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
 }
 .card-hover:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 24px -10px rgba(10, 25, 47, 0.15);
+  box-shadow: 0 14px 28px -10px rgba(16, 29, 53, 0.18), 0 4px 10px -2px rgba(16, 29, 53, 0.05);
 }
 
-.table-responsive {
-  @apply w-full overflow-x-auto;
+/* Mobile responsive scrollable tables */
+.table-scrollable,
+.overflow-x-auto {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
+.overflow-x-auto table,
+.table-scrollable table {
+  min-width: 600px;
+}
+
+/* Glassmorphism */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-dark {
+  background: rgba(10, 25, 47, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Subtle pattern background for federation look */
+.bg-grid-pattern {
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, rgba(16, 29, 53, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 29, 53, 0.045) 1px, transparent 1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -24,47 +24,49 @@ export const Officials = () => {
     : officials.filter((o) => o.role === roleFilter);
 
   return (
-    <div className="space-y-12 pb-16">
+    <div className="space-y-12 pb-20">
       {/* Header Banner */}
-      <section className="bg-gdfa-navy text-white py-16 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-gold">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
-          <div>
-            <span className="text-xs font-bold text-gdfa-gold uppercase tracking-widest block mb-2">
-              Technical Staff & Talent Development
-            </span>
-            <h1 className="font-heading font-black text-3xl sm:text-5xl tracking-tight">
-              Coaches, Referees & Trials
+      <section className="bg-gdfa-navy text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-6 relative z-10">
+          <div className="space-y-3">
+            <div className="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+              <Link to="/" className="hover:text-white transition">Home</Link>
+              <span>/</span>
+              <span className="text-white">Technical & Officials</span>
+            </div>
+            <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+              Coaches, Referees & Scouting Trials
             </h1>
-            <p className="text-slate-300 text-sm sm:text-base max-w-2xl mt-3">
-              Official roster of accredited AIFF coaches, certified match referees, and talent identification trials.
+            <p className="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed font-normal">
+              Official roster of accredited AIFF coaches, certified match referees, and district talent scouting programs.
             </p>
           </div>
           <Link
             to="/get-involved"
-            className="inline-flex items-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson text-white text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-lg shadow-md transition"
+            className="inline-flex items-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson text-white text-xs font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-sm shadow-md transition shrink-0"
           >
             <span>Register for Trials</span>
           </Link>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
         {/* Talent Hunt Trials Spotlight Banner */}
-        <div className="bg-gradient-to-r from-gdfa-dark to-gdfa-blue rounded-2xl p-8 text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6 border-l-8 border-gdfa-gold">
-          <div className="space-y-2">
-            <span className="inline-block bg-gdfa-red text-white text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded shadow-xs">
+        <div className="bg-gradient-to-r from-gdfa-dark to-gdfa-blue rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-6 border-l-8 border-gdfa-gold">
+          <div className="space-y-3">
+            <span className="inline-block bg-gdfa-red text-white text-[10px] sm:text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-md shadow-xs">
               State Championship Scouting
             </span>
-            <h2 className="font-heading font-black text-2xl sm:text-3xl text-white">
+            <h2 className="font-heading font-black text-2xl sm:text-3xl text-white tracking-tight leading-snug">
               GDFA Sub-Junior (Under-15) District Trials 2026
             </h2>
-            <p className="text-slate-300 text-xs sm:text-sm max-w-2xl">
+            <p className="text-slate-300 text-xs sm:text-sm max-w-2xl leading-relaxed">
               Open to all district boys and girls born between 1st January 2011 and 31st December 2013. The selected squad will represent Gwalior District at the MP State Inter-District Championship.
             </p>
           </div>
           <Link
             to="/get-involved"
-            className="shrink-0 bg-gdfa-gold hover:bg-amber-400 text-gdfa-dark text-xs font-black uppercase tracking-wider px-6 py-3.5 rounded-lg shadow-md transition flex items-center gap-2"
+            className="w-full sm:w-auto text-center shrink-0 bg-gdfa-gold hover:bg-amber-400 text-gdfa-dark text-xs font-black uppercase tracking-wider px-6 py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2"
           >
             <span>Apply For Trial Slot</span>
             <ArrowRight size={16} />
@@ -74,13 +76,16 @@ export const Officials = () => {
         {/* Officials Directory Section */}
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-200 pb-4">
-            <h3 className="font-heading font-black text-2xl text-gdfa-navy uppercase tracking-wide">
-              Accredited Technical Personnel
-            </h3>
-            <div className="flex items-center gap-2">
+            <div>
+              <span className="text-xs font-bold text-gdfa-red uppercase tracking-wider block">Official Directory</span>
+              <h3 className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy tracking-tight">
+                Accredited Technical Personnel
+              </h3>
+            </div>
+            <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 scrollbar-none">
               <button
                 onClick={() => setRoleFilter('ALL')}
-                className={`px-3.5 py-2 rounded-lg text-xs font-bold transition ${
+                className={`shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition ${
                   roleFilter === 'ALL'
                     ? 'bg-gdfa-navy text-white shadow-xs'
                     : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -90,7 +95,7 @@ export const Officials = () => {
               </button>
               <button
                 onClick={() => setRoleFilter('COACH')}
-                className={`px-3.5 py-2 rounded-lg text-xs font-bold transition ${
+                className={`shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition ${
                   roleFilter === 'COACH'
                     ? 'bg-gdfa-navy text-white shadow-xs'
                     : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -100,7 +105,7 @@ export const Officials = () => {
               </button>
               <button
                 onClick={() => setRoleFilter('REFEREE')}
-                className={`px-3.5 py-2 rounded-lg text-xs font-bold transition ${
+                className={`shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition ${
                   roleFilter === 'REFEREE'
                     ? 'bg-gdfa-navy text-white shadow-xs'
                     : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -111,20 +116,20 @@ export const Officials = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {filteredOfficials.map((off) => (
               <div
                 key={off.id}
                 className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs card-hover flex flex-col justify-between"
               >
                 <div>
-                  <div className="relative h-56 bg-slate-900 overflow-hidden">
+                  <div className="relative h-60 bg-slate-900 overflow-hidden">
                     <img
                       src={off.photo_url || '/placeholder-person.jpg'}
                       alt={off.name}
                       className="w-full h-full object-cover object-top"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
                     <div className="absolute top-3 left-3">
                       <Badge variant={off.role === 'COACH' ? 'primary' : 'warning'} size="sm">
                         {off.role_display}
@@ -142,7 +147,7 @@ export const Officials = () => {
 
                   <div className="p-5 space-y-3">
                     <div className="text-[11px] text-slate-400 font-mono">
-                      Reg. No: {off.registration_number || 'GDFA/LIC/ACTIVE'}
+                      License ID: {off.registration_number || 'GDFA/LIC/ACTIVE'}
                     </div>
                     <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
                       {off.bio || 'Accredited match official under Gwalior District Football Association.'}
@@ -160,6 +165,14 @@ export const Officials = () => {
               </div>
             ))}
           </div>
+
+          {filteredOfficials.length === 0 && (
+            <div className="text-center py-16 bg-white rounded-2xl border border-slate-200 space-y-2">
+              <Award size={40} className="mx-auto text-slate-300" />
+              <h4 className="font-heading font-bold text-slate-700">No officials found</h4>
+              <p className="text-xs text-slate-400">Select another filter tab to view personnel.</p>
+            </div>
+          )}
         </div>
       </div>
     </div>
