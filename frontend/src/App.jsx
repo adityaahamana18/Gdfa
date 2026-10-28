@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from './context/AuthContext';
 import { siteService } from './api/client';
 
@@ -7,6 +8,7 @@ import { siteService } from './api/client';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { Ticker } from './components/common/Ticker';
+import { CinematicIntro, MOTION_EASE } from './components/motion/Motion';
 
 // Public Pages
 import { Home } from './pages/Home';
@@ -64,6 +66,9 @@ export default function App() {
 
   return (
     <div className="flex flex-col min-h-screen">
+      {/* 1. Cinematic Intro on First Homepage Visit (Session-based, 1.2s) */}
+      {location.pathname === '/' && <CinematicIntro />}
+
       {/* Public Header & Live Ticker */}
       {!isAdminRoute && (
         <>
@@ -74,53 +79,59 @@ export default function App() {
 
       {/* Main Routes */}
       <div className="flex-1">
-        <Routes>
-          {/* Public Pages */}
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/governance" element={<Governance />} />
-          <Route path="/constitution" element={<Constitution />} />
-          <Route path="/competitions" element={<Competitions />} />
-          <Route path="/matches" element={<Matches />} />
-          <Route path="/clubs" element={<Clubs />} />
-          <Route path="/officials" element={<Officials />} />
-          <Route path="/news" element={<News />} />
-          <Route path="/news/:slug" element={<NewsDetail />} />
-          <Route path="/gallery" element={<Gallery />} />
-          <Route path="/documents" element={<Documents />} />
-          <Route path="/get-involved" element={<GetInvolved />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/privacy-policy" element={<About />} />
-          <Route path="/terms" element={<Constitution />} />
-
-          {/* Admin Portal Authentication */}
-          <Route path="/admin-portal/login" element={<AdminLogin />} />
-
-          {/* Protected Admin Console */}
-          <Route
-            path="/admin-portal"
-            element={
-              <ProtectedAdminRoute>
-                <AdminLayout />
-              </ProtectedAdminRoute>
-            }
+        {isAdminRoute ? (
+          <Routes>
+            <Route path="/admin-portal/login" element={<AdminLogin />} />
+            <Route
+              path="/admin-portal"
+              element={
+                <ProtectedAdminRoute>
+                  <AdminLayout />
+                </ProtectedAdminRoute>
+              }
+            >
+              <Route index element={<Dashboard />} />
+              <Route path="homepage" element={<HomepageManager />} />
+              <Route path="news" element={<NewsManager />} />
+              <Route path="competitions" element={<CompetitionManager />} />
+              <Route path="clubs" element={<ClubsManager />} />
+              <Route path="committee" element={<CommitteeManager />} />
+              <Route path="media" element={<MediaDocumentsManager />} />
+              <Route path="enquiries" element={<EnquiriesManager />} />
+              <Route path="settings" element={<SettingsManager />} />
+              <Route path="users" element={<UsersManager />} />
+              <Route path="audit-logs" element={<AuditLogs />} />
+            </Route>
+          </Routes>
+        ) : (
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: MOTION_EASE }}
           >
-            <Route index element={<Dashboard />} />
-            <Route path="homepage" element={<HomepageManager />} />
-            <Route path="news" element={<NewsManager />} />
-            <Route path="competitions" element={<CompetitionManager />} />
-            <Route path="clubs" element={<ClubsManager />} />
-            <Route path="committee" element={<CommitteeManager />} />
-            <Route path="media" element={<MediaDocumentsManager />} />
-            <Route path="enquiries" element={<EnquiriesManager />} />
-            <Route path="settings" element={<SettingsManager />} />
-            <Route path="users" element={<UsersManager />} />
-            <Route path="audit-logs" element={<AuditLogs />} />
-          </Route>
-
-          {/* 404 Fallback */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+            <Routes location={location}>
+              {/* Public Pages */}
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/governance" element={<Governance />} />
+              <Route path="/constitution" element={<Constitution />} />
+              <Route path="/competitions" element={<Competitions />} />
+              <Route path="/matches" element={<Matches />} />
+              <Route path="/clubs" element={<Clubs />} />
+              <Route path="/officials" element={<Officials />} />
+              <Route path="/news" element={<News />} />
+              <Route path="/news/:slug" element={<NewsDetail />} />
+              <Route path="/gallery" element={<Gallery />} />
+              <Route path="/documents" element={<Documents />} />
+              <Route path="/get-involved" element={<GetInvolved />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/privacy-policy" element={<About />} />
+              <Route path="/terms" element={<Constitution />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </motion.div>
+        )}
       </div>
 
       {/* Public Footer */}

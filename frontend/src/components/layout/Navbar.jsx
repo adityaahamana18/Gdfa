@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Menu, X, Shield, Calendar, Trophy, Users, FileText, Phone, Mail, 
   ExternalLink, Lock, ChevronDown, Award, Compass, ArrowRight, Sparkles
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { MOTION_EASE } from '../motion/Motion';
 
 export const Navbar = ({ settings }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -169,31 +171,39 @@ export const Navbar = ({ settings }) => {
                   <ChevronDown size={13} className={`transition-transform duration-200 ${activeDropdown === 'about' ? 'rotate-180' : ''}`} />
                 </button>
 
-                {activeDropdown === 'about' && (
-                  <div className="absolute left-0 mt-1 w-60 bg-white rounded-xl shadow-xl border border-slate-100 py-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                    <Link
-                      to="/about"
-                      className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition"
+                <AnimatePresence>
+                  {activeDropdown === 'about' && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                      transition={{ duration: 0.16, ease: MOTION_EASE }}
+                      className="absolute left-0 mt-1 w-60 bg-white rounded-xl shadow-xl border border-slate-100 py-2 z-50"
                     >
-                      <span className="block font-extrabold">Overview & History</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">70+ years of Gwalior football legacy</span>
-                    </Link>
-                    <Link
-                      to="/governance"
-                      className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                    >
-                      <span className="block font-extrabold">Executive Committee</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">Office bearers & leadership council</span>
-                    </Link>
-                    <Link
-                      to="/constitution"
-                      className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                    >
-                      <span className="block font-extrabold">Constitution & Bylaws</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">Statutory rules and codes</span>
-                    </Link>
-                  </div>
-                )}
+                      <Link
+                        to="/about"
+                        className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition"
+                      >
+                        <span className="block font-extrabold">Overview & History</span>
+                        <span className="block text-[10px] text-slate-400 font-normal">70+ years of Gwalior football legacy</span>
+                      </Link>
+                      <Link
+                        to="/governance"
+                        className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
+                      >
+                        <span className="block font-extrabold">Executive Committee</span>
+                        <span className="block text-[10px] text-slate-400 font-normal">Office bearers & leadership council</span>
+                      </Link>
+                      <Link
+                        to="/constitution"
+                        className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
+                      >
+                        <span className="block font-extrabold">Constitution & Bylaws</span>
+                        <span className="block text-[10px] text-slate-400 font-normal">Statutory rules and codes</span>
+                      </Link>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
 
               {/* Competitions Dropdown */}
@@ -216,31 +226,39 @@ export const Navbar = ({ settings }) => {
                   <ChevronDown size={13} className={`transition-transform duration-200 ${activeDropdown === 'competitions' ? 'rotate-180' : ''}`} />
                 </button>
 
-                {activeDropdown === 'competitions' && (
-                  <div className="absolute left-0 mt-1 w-64 bg-white rounded-xl shadow-xl border border-slate-100 py-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                    <Link
-                      to="/competitions"
-                      className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition"
+                <AnimatePresence>
+                  {activeDropdown === 'competitions' && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                      transition={{ duration: 0.16, ease: MOTION_EASE }}
+                      className="absolute left-0 mt-1 w-64 bg-white rounded-xl shadow-xl border border-slate-100 py-2 z-50"
                     >
-                      <span className="block font-extrabold">Tournaments & Leagues</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">Senior division, cups, & youth leagues</span>
-                    </Link>
-                    <Link
-                      to="/matches"
-                      className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                    >
-                      <span className="block font-extrabold">Fixtures, Results & Scores</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">Live updates & finalized match reports</span>
-                    </Link>
-                    <Link
-                      to="/matches"
-                      className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                    >
-                      <span className="block font-extrabold">Official Standings</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">Points tables and tie-break records</span>
-                    </Link>
-                  </div>
-                )}
+                      <Link
+                        to="/competitions"
+                        className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition"
+                      >
+                        <span className="block font-extrabold">Tournaments & Leagues</span>
+                        <span className="block text-[10px] text-slate-400 font-normal">Senior division, cups, & youth leagues</span>
+                      </Link>
+                      <Link
+                        to="/matches"
+                        className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
+                      >
+                        <span className="block font-extrabold">Fixtures, Results & Scores</span>
+                        <span className="block text-[10px] text-slate-400 font-normal">Live updates & finalized match reports</span>
+                      </Link>
+                      <Link
+                        to="/matches"
+                        className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
+                      >
+                        <span className="block font-extrabold">Official Standings</span>
+                        <span className="block text-[10px] text-slate-400 font-normal">Points tables and tie-break records</span>
+                      </Link>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
 
               {/* Clubs */}
@@ -287,31 +305,39 @@ export const Navbar = ({ settings }) => {
                   <ChevronDown size={13} className={`transition-transform duration-200 ${activeDropdown === 'media' ? 'rotate-180' : ''}`} />
                 </button>
 
-                {activeDropdown === 'media' && (
-                  <div className="absolute left-0 mt-1 w-60 bg-white rounded-xl shadow-xl border border-slate-100 py-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                    <Link
-                      to="/news"
-                      className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition"
+                <AnimatePresence>
+                  {activeDropdown === 'media' && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                      transition={{ duration: 0.16, ease: MOTION_EASE }}
+                      className="absolute left-0 mt-1 w-60 bg-white rounded-xl shadow-xl border border-slate-100 py-2 z-50"
                     >
-                      <span className="block font-extrabold">Press Releases & News</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">Official association updates</span>
-                    </Link>
-                    <Link
-                      to="/gallery"
-                      className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                    >
-                      <span className="block font-extrabold">Photo & Video Gallery</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">Action moments & album archives</span>
-                    </Link>
-                    <Link
-                      to="/documents"
-                      className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                    >
-                      <span className="block font-extrabold">Official Documents</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">Download circulars & forms</span>
-                    </Link>
-                  </div>
-                )}
+                      <Link
+                        to="/news"
+                        className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition"
+                      >
+                        <span className="block font-extrabold">Press Releases & News</span>
+                        <span className="block text-[10px] text-slate-400 font-normal">Official association updates</span>
+                      </Link>
+                      <Link
+                        to="/gallery"
+                        className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
+                      >
+                        <span className="block font-extrabold">Photo & Video Gallery</span>
+                        <span className="block text-[10px] text-slate-400 font-normal">Action moments & album archives</span>
+                      </Link>
+                      <Link
+                        to="/documents"
+                        className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
+                      >
+                        <span className="block font-extrabold">Official Documents</span>
+                        <span className="block text-[10px] text-slate-400 font-normal">Download circulars & forms</span>
+                      </Link>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
 
               {/* Contact */}
@@ -353,17 +379,28 @@ export const Navbar = ({ settings }) => {
       </div>
 
       {/* 3. Mobile Navigation Full Drawer Experience */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 overflow-hidden animate-in fade-in duration-200">
-          {/* Backdrop Blur Overlay */}
-          <div 
-            className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-hidden="true"
-          />
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <div className="lg:hidden fixed inset-0 z-50 overflow-hidden">
+            {/* Backdrop Blur Overlay */}
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-hidden="true"
+            />
 
-          {/* Slide-out Drawer Panel */}
-          <div className="fixed top-0 right-0 bottom-0 w-[90vw] max-w-sm sm:max-w-md bg-white shadow-2xl flex flex-col z-50 animate-in slide-in-from-right duration-250">
+            {/* Slide-out Drawer Panel */}
+            <motion.div
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ duration: 0.28, ease: MOTION_EASE }}
+              className="fixed top-0 right-0 bottom-0 w-[90vw] max-w-sm sm:max-w-md bg-white shadow-2xl flex flex-col z-50"
+            >
             {/* Drawer Header */}
             <div className="bg-gdfa-navy text-white p-4 flex items-center justify-between border-b-2 border-gdfa-red shrink-0">
               <div className="flex items-center gap-3">
@@ -640,9 +677,10 @@ export const Navbar = ({ settings }) => {
                 <span>{isAuthenticated ? 'Master Admin Console' : 'Official Portal Login'}</span>
               </Link>
             </div>
-          </div>
+          </motion.div>
         </div>
       )}
-    </header>
-  );
+    </AnimatePresence>
+  </header>
+);
 };

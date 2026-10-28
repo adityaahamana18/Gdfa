@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Trophy, Calendar, Users, ArrowRight, ChevronLeft, ChevronRight, 
   MapPin, Shield, CheckCircle2, Award, FileText, Play, Pause, ExternalLink,
@@ -10,6 +11,15 @@ import {
 } from '../api/client';
 import { Badge } from '../components/common/Badge';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
+import { 
+  Reveal, 
+  StaggerContainer, 
+  StaggerItem, 
+  ImageReveal, 
+  AnimatedHeading, 
+  MotionButton,
+  MOTION_EASE 
+} from '../components/motion/Motion';
 
 export const Home = () => {
   const [heroSlides, setHeroSlides] = useState([]);
@@ -232,14 +242,21 @@ export const Home = () => {
       {/* ========================================================
           1. CINEMATIC FOOTBALL HERO & OFFICIAL SHOWCASE
          ======================================================== */}
-      <section className="bg-gdfa-navy text-white py-10 sm:py-16 lg:py-20 border-b-4 border-gdfa-red relative overflow-hidden">
-        {/* Subtle dark texture background */}
+      <section className="bg-gdfa-navy text-white py-12 sm:py-16 lg:py-24 border-b-4 border-gdfa-red relative overflow-hidden">
+        {/* Subtle dark texture background with Stadium Floodlight radial beam */}
         <div className="absolute inset-0 bg-gradient-to-br from-gdfa-navy via-slate-900 to-gdfa-navy opacity-95 pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_65%_25%,rgba(214,40,57,0.18)_0%,rgba(16,29,53,0.88)_55%,rgba(16,29,53,1)_100%)] pointer-events-none" />
+        <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Narrative Column (Data-Driven from activeHeroSlide) */}
-            <div className="lg:col-span-5 space-y-5">
+            <motion.div 
+              initial={{ opacity: 0, x: -25 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, ease: MOTION_EASE }}
+              className="lg:col-span-5 space-y-5"
+            >
               <div className="inline-flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-gdfa-red animate-pulse" />
                 <span className="text-white text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] border-l-2 border-gdfa-red pl-2.5">
@@ -247,29 +264,48 @@ export const Home = () => {
                 </span>
               </div>
 
-              <h1 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.08]">
-                {currentHeroSlide?.title}
-              </h1>
+              {/* Animated headline with key transition */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentHeroSlide?.title}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.45, ease: MOTION_EASE }}
+                  className="space-y-3"
+                >
+                  <h1 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.08]">
+                    {currentHeroSlide?.title}
+                  </h1>
 
-              <p className="text-xs sm:text-sm lg:text-base text-slate-300 leading-relaxed font-normal">
-                {currentHeroSlide?.subtitle}
-              </p>
+                  {/* Red Accent Reveal Line */}
+                  <div className="w-20 h-1 bg-gdfa-red rounded-full" />
 
-              {/* Action Buttons */}
+                  <p className="text-xs sm:text-sm lg:text-base text-slate-300 leading-relaxed font-normal">
+                    {currentHeroSlide?.subtitle}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Action Buttons with Refined Hover States */}
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <Link
-                  to={currentHeroSlide?.cta_url || '/competitions'}
-                  className="inline-flex items-center justify-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-sm shadow-xl transition transform hover:-translate-y-0.5"
-                >
-                  <span>{currentHeroSlide?.cta_text || 'Explore Competitions'}</span>
-                  <ArrowRight size={16} />
-                </Link>
-                <Link
-                  to="/matches"
-                  className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-3.5 rounded-sm border border-white/20 transition"
-                >
-                  <span>Match Centre & Scores</span>
-                </Link>
+                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                  <Link
+                    to={currentHeroSlide?.cta_url || '/competitions'}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-sm shadow-xl transition"
+                  >
+                    <span>{currentHeroSlide?.cta_text || 'Explore Competitions'}</span>
+                    <ArrowRight size={16} />
+                  </Link>
+                </motion.div>
+                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                  <Link
+                    to="/matches"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-3.5 rounded-sm border border-white/20 transition"
+                  >
+                    <span>Match Centre & Scores</span>
+                  </Link>
+                </motion.div>
               </div>
 
               <div className="pt-4 border-t border-white/10 flex items-center gap-3 text-[11px] text-slate-300">
@@ -280,10 +316,15 @@ export const Home = () => {
                 <span>•</span>
                 <span>Captain Roop Singh Stadium Arena</span>
               </div>
-            </div>
+            </motion.div>
 
             {/* Right Showcase Column: Dynamic Database-Driven Hero Showcase */}
-            <div className="lg:col-span-7">
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.15, ease: MOTION_EASE }}
+              className="lg:col-span-7"
+            >
               <div className="bg-white/5 p-2 sm:p-3 rounded-2xl border border-white/15 shadow-2xl backdrop-blur-xs group relative">
                 {/* Image Display Frame with Mobile Touch Swipe Gesture */}
                 <div 
@@ -291,11 +332,18 @@ export const Home = () => {
                   onTouchStart={handleHeroTouchStart}
                   onTouchEnd={handleHeroTouchEnd}
                 >
-                  <img
-                    src={currentHeroSlide?.effective_image || currentHeroSlide?.image_url || currentHeroSlide?.image}
-                    alt={currentHeroSlide?.title}
-                    className="w-full h-auto max-h-[500px] object-contain transition-all duration-700 pointer-events-none"
-                  />
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={currentHeroSlide?.effective_image || currentHeroSlide?.image_url}
+                      src={currentHeroSlide?.effective_image || currentHeroSlide?.image_url || currentHeroSlide?.image}
+                      alt={currentHeroSlide?.title}
+                      initial={{ opacity: 0.35, scale: 1.02 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0.35 }}
+                      transition={{ duration: 0.45, ease: MOTION_EASE }}
+                      className="w-full h-auto max-h-[500px] object-contain pointer-events-none"
+                    />
+                  </AnimatePresence>
 
                   {/* Previous / Next buttons (Thumb-friendly 44px tap targets) */}
                   <button
@@ -357,7 +405,7 @@ export const Home = () => {
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -366,97 +414,99 @@ export const Home = () => {
           2. OFFICIAL MATCH CENTRE (Scoreboard Cards)
          ======================================================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-14 relative z-20">
-        <div className="bg-white rounded-xl shadow-xl border border-gdfa-border p-5 sm:p-7">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-4 border-b border-slate-100 gap-2">
-            <div className="flex items-center gap-2.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-gdfa-red animate-pulse" />
-              <h2 className="font-heading font-black text-gdfa-navy text-sm sm:text-base tracking-wide uppercase">
-                GDFA Official Match Centre
-              </h2>
+        <Reveal direction="up" delay={0.1}>
+          <div className="bg-white rounded-xl shadow-xl border border-gdfa-border p-5 sm:p-7">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-4 border-b border-slate-100 gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-gdfa-red animate-pulse" />
+                <h2 className="font-heading font-black text-gdfa-navy text-sm sm:text-base tracking-wide uppercase">
+                  GDFA Official Match Centre
+                </h2>
+              </div>
+              <Link
+                to="/matches"
+                className="text-xs font-extrabold text-gdfa-red hover:text-gdfa-crimson inline-flex items-center gap-1 uppercase tracking-wider group"
+              >
+                <span>View Full Fixtures & Standings</span>
+                <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+              </Link>
             </div>
-            <Link
-              to="/matches"
-              className="text-xs font-extrabold text-gdfa-red hover:text-gdfa-crimson inline-flex items-center gap-1 uppercase tracking-wider"
-            >
-              <span>View Full Fixtures & Standings</span>
-              <ArrowRight size={13} />
-            </Link>
+
+            {matches.length > 0 ? (
+              <StaggerContainer className={`grid gap-4 pt-5 ${matches.length === 1 ? 'grid-cols-1 max-w-xl mx-auto' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'}`}>
+                {matches.slice(0, 3).map((m) => (
+                  <StaggerItem
+                    key={m.id}
+                    className="bg-slate-50 hover:bg-white rounded-xl p-4 sm:p-5 border border-slate-200 hover:border-gdfa-red/40 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                  >
+                    {/* Competition Header */}
+                    <div className="flex justify-between items-center text-[11px] text-slate-500 mb-3">
+                      <span className="font-bold text-gdfa-navy truncate max-w-[180px]">
+                        {m.competition_name || 'Senior District League'}
+                      </span>
+                      <Badge
+                        variant={m.status === 'FINALIZED' ? 'success' : m.status === 'LIVE' ? 'live' : 'default'}
+                        size="sm"
+                      >
+                        {m.status_display}
+                      </Badge>
+                    </div>
+
+                    {/* Teams & Scoreboard Numbers */}
+                    <div className="space-y-2.5 my-1">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-2.5 truncate">
+                          <img
+                            src={m.home_team_logo || '/placeholder-club.png'}
+                            alt={m.home_team_name}
+                            className="w-7 h-7 object-contain rounded-full bg-white p-0.5 border border-slate-200 shrink-0"
+                          />
+                          <span className="text-xs sm:text-sm font-bold text-slate-900 truncate">
+                            {m.home_team_name}
+                          </span>
+                        </div>
+                        <span className="text-base font-black text-gdfa-navy px-2.5 py-0.5 rounded-sm bg-white border border-slate-200 shadow-2xs font-mono shrink-0">
+                          {m.status === 'UPCOMING' ? '-' : m.home_score}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-2.5 truncate">
+                          <img
+                            src={m.away_team_logo || '/placeholder-club.png'}
+                            alt={m.away_team_name}
+                            className="w-7 h-7 object-contain rounded-full bg-white p-0.5 border border-slate-200 shrink-0"
+                          />
+                          <span className="text-xs sm:text-sm font-bold text-slate-900 truncate">
+                            {m.away_team_name}
+                          </span>
+                        </div>
+                        <span className="text-base font-black text-gdfa-navy px-2.5 py-0.5 rounded-sm bg-white border border-slate-200 shadow-2xs font-mono shrink-0">
+                          {m.status === 'UPCOMING' ? '-' : m.away_score}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Venue & Kickoff Footer */}
+                    <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-500">
+                      <span className="flex items-center gap-1 truncate text-slate-600">
+                        <MapPin size={12} className="text-gdfa-red shrink-0" />
+                        <span className="truncate">{m.venue_name || 'Captain Roop Singh Stadium'}</span>
+                      </span>
+                      <span className="font-semibold text-slate-800 shrink-0">
+                        {new Date(m.scheduled_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+                      </span>
+                    </div>
+                  </StaggerItem>
+                ))}
+              </StaggerContainer>
+            ) : (
+              <div className="text-center py-10 text-slate-500 text-xs">
+                No live matches currently in session. View our season fixture calendar.
+              </div>
+            )}
           </div>
-
-          {matches.length > 0 ? (
-            <div className={`grid gap-4 pt-5 ${matches.length === 1 ? 'grid-cols-1 max-w-xl mx-auto' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'}`}>
-              {matches.slice(0, 3).map((m) => (
-                <div
-                  key={m.id}
-                  className="bg-slate-50 hover:bg-white rounded-xl p-4 sm:p-5 border border-slate-200 transition card-hover flex flex-col justify-between"
-                >
-                  {/* Competition Header */}
-                  <div className="flex justify-between items-center text-[11px] text-slate-500 mb-3">
-                    <span className="font-bold text-gdfa-navy truncate max-w-[180px]">
-                      {m.competition_name || 'Senior District League'}
-                    </span>
-                    <Badge
-                      variant={m.status === 'FINALIZED' ? 'success' : m.status === 'LIVE' ? 'live' : 'default'}
-                      size="sm"
-                    >
-                      {m.status_display}
-                    </Badge>
-                  </div>
-
-                  {/* Teams & Scoreboard Numbers */}
-                  <div className="space-y-2.5 my-1">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-2.5 truncate">
-                        <img
-                          src={m.home_team_logo || '/placeholder-club.png'}
-                          alt={m.home_team_name}
-                          className="w-7 h-7 object-contain rounded-full bg-white p-0.5 border border-slate-200 shrink-0"
-                        />
-                        <span className="text-xs sm:text-sm font-bold text-slate-900 truncate">
-                          {m.home_team_name}
-                        </span>
-                      </div>
-                      <span className="text-base font-black text-gdfa-navy px-2.5 py-0.5 rounded-sm bg-white border border-slate-200 shadow-2xs font-mono shrink-0">
-                        {m.status === 'UPCOMING' ? '-' : m.home_score}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-2.5 truncate">
-                        <img
-                          src={m.away_team_logo || '/placeholder-club.png'}
-                          alt={m.away_team_name}
-                          className="w-7 h-7 object-contain rounded-full bg-white p-0.5 border border-slate-200 shrink-0"
-                        />
-                        <span className="text-xs sm:text-sm font-bold text-slate-900 truncate">
-                          {m.away_team_name}
-                        </span>
-                      </div>
-                      <span className="text-base font-black text-gdfa-navy px-2.5 py-0.5 rounded-sm bg-white border border-slate-200 shadow-2xs font-mono shrink-0">
-                        {m.status === 'UPCOMING' ? '-' : m.away_score}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Venue & Kickoff Footer */}
-                  <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-500">
-                    <span className="flex items-center gap-1 truncate text-slate-600">
-                      <MapPin size={12} className="text-gdfa-red shrink-0" />
-                      <span className="truncate">{m.venue_name || 'Captain Roop Singh Stadium'}</span>
-                    </span>
-                    <span className="font-semibold text-slate-800 shrink-0">
-                      {new Date(m.scheduled_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-10 text-slate-500 text-xs">
-              No live matches currently in session. View our season fixture calendar.
-            </div>
-          )}
-        </div>
+        </Reveal>
       </section>
 
       {/* ========================================================
@@ -466,256 +516,269 @@ export const Home = () => {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left: Tournament Spotlight Card */}
-            <div className="lg:col-span-4 bg-gdfa-navy text-white rounded-2xl p-6 sm:p-8 space-y-6 shadow-lg border-t-4 border-gdfa-red">
-              <div>
-                <span className="inline-block bg-gdfa-red text-white text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-xs mb-2">
-                  Official Sanctioned League
-                </span>
-                <h3 className="font-heading font-black text-2xl sm:text-3xl text-white leading-tight">
-                  {featuredComp.name}
-                </h3>
-                <p className="text-xs text-gdfa-gold font-bold uppercase tracking-wider mt-1">
-                  Season {featuredComp.season} • {featuredComp.category_display}
-                </p>
-              </div>
+            <div className="lg:col-span-4">
+              <Reveal direction="left">
+                <div className="bg-gdfa-navy text-white rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl border-t-4 border-gdfa-red relative overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-br from-gdfa-navy via-slate-900 to-gdfa-navy opacity-90 pointer-events-none" />
+                  <div className="relative z-10 space-y-5">
+                    <div>
+                      <span className="inline-block bg-gdfa-red text-white text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-xs mb-2 shadow-xs">
+                        Official Sanctioned League
+                      </span>
+                      <h3 className="font-heading font-black text-2xl sm:text-3xl text-white leading-tight">
+                        {featuredComp.name}
+                      </h3>
+                      <p className="text-xs text-gdfa-gold font-bold uppercase tracking-wider mt-1">
+                        Season {featuredComp.season} • {featuredComp.category_display}
+                      </p>
+                    </div>
 
-              <p className="text-xs text-slate-300 leading-relaxed">
-                {featuredComp.description || 'The premier division district football league of Gwalior, featuring registered clubs competing for state qualification.'}
-              </p>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      {featuredComp.description || 'The premier division district football league of Gwalior, featuring registered clubs competing for state qualification.'}
+                    </p>
 
-              {/* Tournament Scoring Rules */}
-              <div className="grid grid-cols-3 gap-2 bg-white/10 p-3 rounded-xl text-center border border-white/10">
-                <div>
-                  <span className="block text-xs font-black text-gdfa-gold">+{featuredComp.points_for_win}</span>
-                  <span className="text-[10px] text-slate-300 uppercase">Win Pts</span>
-                </div>
-                <div>
-                  <span className="block text-xs font-black text-white">+{featuredComp.points_for_draw}</span>
-                  <span className="text-[10px] text-slate-300 uppercase">Draw Pt</span>
-                </div>
-                <div>
-                  <span className="block text-xs font-black text-slate-400">+{featuredComp.points_for_loss}</span>
-                  <span className="text-[10px] text-slate-300 uppercase">Loss</span>
-                </div>
-              </div>
+                    {/* Tournament Scoring Rules */}
+                    <div className="grid grid-cols-3 gap-2 bg-white/10 p-3 rounded-xl text-center border border-white/10">
+                      <div>
+                        <span className="block text-xs font-black text-gdfa-gold">+{featuredComp.points_for_win}</span>
+                        <span className="text-[10px] text-slate-300 uppercase">Win Pts</span>
+                      </div>
+                      <div>
+                        <span className="block text-xs font-black text-white">+{featuredComp.points_for_draw}</span>
+                        <span className="text-[10px] text-slate-300 uppercase">Draw Pt</span>
+                      </div>
+                      <div>
+                        <span className="block text-xs font-black text-slate-400">+{featuredComp.points_for_loss}</span>
+                        <span className="text-[10px] text-slate-300 uppercase">Loss</span>
+                      </div>
+                    </div>
 
-              <div className="pt-2">
-                <Link
-                  to="/competitions"
-                  className="w-full flex items-center justify-center gap-2 bg-white text-gdfa-navy hover:bg-gdfa-red hover:text-white text-xs font-extrabold uppercase tracking-wider py-3 rounded-md transition"
-                >
-                  <Trophy size={14} />
-                  <span>Competition Regulations</span>
-                </Link>
-              </div>
+                    <div className="pt-2">
+                      <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                        <Link
+                          to="/competitions"
+                          className="w-full flex items-center justify-center gap-2 bg-white text-gdfa-navy hover:bg-gdfa-red hover:text-white text-xs font-extrabold uppercase tracking-wider py-3 rounded-md transition shadow-md"
+                        >
+                          <Trophy size={14} />
+                          <span>Competition Regulations</span>
+                        </Link>
+                      </motion.div>
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
             </div>
 
             {/* Right: Official Standings Table */}
-            <div className="lg:col-span-8 bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
-              <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                <div>
-                  <h4 className="font-heading font-black text-gdfa-navy text-base uppercase tracking-wide">
-                    Live League Standings
-                  </h4>
-                  <span className="text-[11px] text-slate-500 font-semibold">
-                    Computed exclusively from finalized and verified match scorecards
-                  </span>
-                </div>
-                <Link
-                  to="/matches"
-                  className="text-xs font-extrabold text-gdfa-red hover:text-gdfa-crimson inline-flex items-center gap-1 uppercase tracking-wider"
-                >
-                  <span>Full Table & Tiebreaks</span>
-                  <ArrowRight size={13} />
-                </Link>
-              </div>
-
-              {/* 1. Mobile-Native Standings List (Visible strictly on mobile screens < 640px) */}
-              <div className="block sm:hidden divide-y divide-slate-100">
-                <div className="bg-slate-900 text-white p-3.5 flex items-center justify-between text-xs font-heading font-black uppercase tracking-wider">
-                  <span>Club Ranking</span>
-                  <span className="text-gdfa-gold">P / GD / PTS</span>
-                </div>
-
-                {standings.map((row) => {
-                  const isExpanded = expandedClubId === row.id;
-                  return (
-                    <div key={row.id} className="p-3.5 bg-white transition hover:bg-slate-50">
-                      <div 
-                        onClick={() => setExpandedClubId(isExpanded ? null : row.id)}
-                        className="flex items-center justify-between gap-3 cursor-pointer select-none"
-                      >
-                        {/* Left: Position & Club */}
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <span className={`w-7 h-7 rounded-lg text-xs font-black flex items-center justify-center shrink-0 ${
-                            row.position === 1 
-                              ? 'bg-gdfa-gold text-gdfa-navy font-black shadow-xs' 
-                              : row.position <= 3
-                              ? 'bg-slate-100 text-gdfa-navy font-bold'
-                              : 'bg-slate-50 text-slate-500'
-                          }`}>
-                            {row.position}
-                          </span>
-
-                          <img
-                            src={row.club_logo || '/placeholder-club.png'}
-                            alt={row.club_name}
-                            className="w-8 h-8 object-contain rounded-full bg-slate-50 border border-slate-200 p-0.5 shrink-0"
-                          />
-
-                          <div className="min-w-0 truncate">
-                            <span className="font-heading font-black text-xs text-slate-900 block truncate">
-                              {row.club_name}
-                            </span>
-                            <span className="text-[10px] text-slate-400 font-semibold block uppercase">
-                              Tap for match stats
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Right: Summary Metrics Pills */}
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <span className="text-[11px] font-bold text-slate-500 px-2 py-1 rounded-md bg-slate-100">
-                            P:{row.played}
-                          </span>
-                          <span className="text-[11px] font-bold text-slate-600 px-2 py-1 rounded-md bg-slate-100">
-                            {row.goal_difference > 0 ? `+${row.goal_difference}` : row.goal_difference}
-                          </span>
-                          <span className="text-xs font-black text-white px-2.5 py-1 rounded-md bg-gdfa-navy font-mono shadow-2xs">
-                            {row.points} <span className="text-[9px] text-gdfa-gold font-bold">PTS</span>
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Expandable Match Breakdown Drawer */}
-                      {isExpanded && (
-                        <div className="mt-3 pt-3 border-t border-slate-100 bg-slate-50/80 rounded-xl p-3 space-y-2.5 animate-in fade-in duration-150">
-                          <div className="grid grid-cols-4 gap-2 text-center text-xs">
-                            <div className="bg-white p-2 rounded-lg border border-slate-200">
-                              <span className="block text-[10px] text-slate-400 font-bold uppercase">Won</span>
-                              <span className="font-black text-emerald-700">{row.won}</span>
-                            </div>
-                            <div className="bg-white p-2 rounded-lg border border-slate-200">
-                              <span className="block text-[10px] text-slate-400 font-bold uppercase">Drawn</span>
-                              <span className="font-black text-amber-600">{row.drawn}</span>
-                            </div>
-                            <div className="bg-white p-2 rounded-lg border border-slate-200">
-                              <span className="block text-[10px] text-slate-400 font-bold uppercase">Lost</span>
-                              <span className="font-black text-rose-600">{row.lost}</span>
-                            </div>
-                            <div className="bg-white p-2 rounded-lg border border-slate-200">
-                              <span className="block text-[10px] text-slate-400 font-bold uppercase">Goals</span>
-                              <span className="font-bold text-slate-700">{row.goals_for}:{row.goals_against}</span>
-                            </div>
-                          </div>
-
-                          {/* Form Last 5 */}
-                          <div className="flex items-center justify-between pt-1 text-[11px]">
-                            <span className="font-bold text-slate-500 uppercase tracking-wide">Form:</span>
-                            <div className="flex items-center gap-1">
-                              {row.form ? (
-                                row.form.split(',').map((char, i) => (
-                                  <span
-                                    key={i}
-                                    className={`w-5 h-5 rounded-xs text-[10px] font-black flex items-center justify-center text-white ${
-                                      char === 'W'
-                                        ? 'bg-emerald-600'
-                                        : char === 'D'
-                                        ? 'bg-amber-500'
-                                        : 'bg-rose-500'
-                                    }`}
-                                  >
-                                    {char}
-                                  </span>
-                                ))
-                              ) : (
-                                <span className="text-slate-400">-</span>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                      )}
+            <div className="lg:col-span-8">
+              <Reveal direction="right" delay={0.15}>
+                <div className="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                  <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                    <div>
+                      <h4 className="font-heading font-black text-gdfa-navy text-base uppercase tracking-wide">
+                        Live League Standings
+                      </h4>
+                      <span className="text-[11px] text-slate-500 font-semibold">
+                        Computed exclusively from finalized and verified match scorecards
+                      </span>
                     </div>
-                  );
-                })}
-              </div>
+                    <Link
+                      to="/matches"
+                      className="text-xs font-extrabold text-gdfa-red hover:text-gdfa-crimson inline-flex items-center gap-1 uppercase tracking-wider group"
+                    >
+                      <span>Full Table & Tiebreaks</span>
+                      <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+                    </Link>
+                  </div>
 
-              {/* 2. Desktop Full Table (Visible on sm: 640px and up) */}
-              <div className="hidden sm:block table-scrollable">
-                <table className="w-full text-left text-xs sm:text-sm min-w-[580px]">
-                  <thead className="bg-slate-900 text-white font-heading font-bold uppercase text-[10px] tracking-wider">
-                    <tr>
-                      <th className="py-3 px-3 text-center w-10">Pos</th>
-                      <th className="py-3 px-4">Club</th>
-                      <th className="py-3 px-2 text-center">P</th>
-                      <th className="py-3 px-2 text-center">W</th>
-                      <th className="py-3 px-2 text-center">D</th>
-                      <th className="py-3 px-2 text-center">L</th>
-                      <th className="py-3 px-2 text-center">GF</th>
-                      <th className="py-3 px-2 text-center">GA</th>
-                      <th className="py-3 px-2 text-center">GD</th>
-                      <th className="py-3 px-4 text-center font-black text-gdfa-gold bg-slate-800">Pts</th>
-                      <th className="py-3 px-3 text-center">Form</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {standings.map((row) => (
-                      <tr
-                        key={row.id}
-                        className="hover:bg-blue-50/50 transition duration-150"
-                      >
-                        <td className="py-3 px-3 text-center font-bold text-slate-800">
-                          {row.position}
-                        </td>
-                        <td className="py-3 px-4">
-                          <div className="flex items-center space-x-2.5">
-                            <img
-                              src={row.club_logo || '/placeholder-club.png'}
-                              alt={row.club_name}
-                              className="w-6 h-6 object-contain rounded-full bg-slate-50 border border-slate-200 p-0.5 shrink-0"
-                            />
-                            <span className="font-bold text-slate-900 truncate">{row.club_name}</span>
-                          </div>
-                        </td>
-                        <td className="py-3 px-2 text-center text-slate-600 font-semibold">{row.played}</td>
-                        <td className="py-3 px-2 text-center text-slate-600 font-semibold">{row.won}</td>
-                        <td className="py-3 px-2 text-center text-slate-600 font-semibold">{row.drawn}</td>
-                        <td className="py-3 px-2 text-center text-slate-600 font-semibold">{row.lost}</td>
-                        <td className="py-3 px-2 text-center text-slate-500">{row.goals_for}</td>
-                        <td className="py-3 px-2 text-center text-slate-500">{row.goals_against}</td>
-                        <td className="py-3 px-2 text-center font-bold text-slate-700">
-                          {row.goal_difference > 0 ? `+${row.goal_difference}` : row.goal_difference}
-                        </td>
-                        <td className="py-3 px-4 text-center font-black text-gdfa-navy text-sm bg-slate-50">
-                          {row.points}
-                        </td>
-                        <td className="py-3 px-3 text-center">
-                          <div className="flex items-center justify-center space-x-1">
-                            {row.form ? (
-                              row.form.split(',').map((char, i) => (
-                                <span
-                                  key={i}
-                                  className={`w-4 h-4 rounded-xs text-[9px] font-black flex items-center justify-center text-white ${
-                                    char === 'W'
-                                      ? 'bg-emerald-600'
-                                      : char === 'D'
-                                      ? 'bg-amber-500'
-                                      : 'bg-rose-500'
-                                  }`}
-                                >
-                                  {char}
+                  {/* 1. Mobile-Native Standings List (Visible strictly on mobile screens < 640px) */}
+                  <div className="block sm:hidden divide-y divide-slate-100">
+                    <div className="bg-slate-900 text-white p-3.5 flex items-center justify-between text-xs font-heading font-black uppercase tracking-wider">
+                      <span>Club Ranking</span>
+                      <span className="text-gdfa-gold">P / GD / PTS</span>
+                    </div>
+
+                    {standings.map((row) => {
+                      const isExpanded = expandedClubId === row.id;
+                      return (
+                        <div key={row.id} className="p-3.5 bg-white transition hover:bg-slate-50">
+                          <div 
+                            onClick={() => setExpandedClubId(isExpanded ? null : row.id)}
+                            className="flex items-center justify-between gap-3 cursor-pointer select-none"
+                          >
+                            {/* Left: Position & Club */}
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <span className={`w-7 h-7 rounded-lg text-xs font-black flex items-center justify-center shrink-0 ${
+                                row.position === 1 
+                                  ? 'bg-gdfa-gold text-gdfa-navy font-black shadow-xs' 
+                                  : row.position <= 3
+                                  ? 'bg-slate-100 text-gdfa-navy font-bold'
+                                  : 'bg-slate-50 text-slate-500'
+                              }`}>
+                                {row.position}
+                              </span>
+
+                              <img
+                                src={row.club_logo || '/placeholder-club.png'}
+                                alt={row.club_name}
+                                className="w-8 h-8 object-contain rounded-full bg-slate-50 border border-slate-200 p-0.5 shrink-0"
+                              />
+
+                              <div className="min-w-0 truncate">
+                                <span className="font-heading font-black text-xs text-slate-900 block truncate">
+                                  {row.club_name}
                                 </span>
-                              ))
-                            ) : (
-                              <span className="text-slate-400 text-xs">-</span>
-                            )}
+                                <span className="text-[10px] text-slate-400 font-semibold block uppercase">
+                                  Tap for match stats
+                                </span>
+                              </div>
+                            </div>
+
+                            {/* Right: Summary Metrics Pills */}
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <span className="text-[11px] font-bold text-slate-500 px-2 py-1 rounded-md bg-slate-100">
+                                P:{row.played}
+                              </span>
+                              <span className="text-[11px] font-bold text-slate-600 px-2 py-1 rounded-md bg-slate-100">
+                                {row.goal_difference > 0 ? `+${row.goal_difference}` : row.goal_difference}
+                              </span>
+                              <span className="text-xs font-black text-white px-2.5 py-1 rounded-md bg-gdfa-navy font-mono shadow-2xs">
+                                {row.points} <span className="text-[9px] text-gdfa-gold font-bold">PTS</span>
+                              </span>
+                            </div>
                           </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+
+                          {/* Expandable Match Breakdown Drawer */}
+                          {isExpanded && (
+                            <div className="mt-3 pt-3 border-t border-slate-100 bg-slate-50/80 rounded-xl p-3 space-y-2.5 animate-in fade-in duration-150">
+                              <div className="grid grid-cols-4 gap-2 text-center text-xs">
+                                <div className="bg-white p-2 rounded-lg border border-slate-200">
+                                  <span className="block text-[10px] text-slate-400 font-bold uppercase">Won</span>
+                                  <span className="font-black text-emerald-700">{row.won}</span>
+                                </div>
+                                <div className="bg-white p-2 rounded-lg border border-slate-200">
+                                  <span className="block text-[10px] text-slate-400 font-bold uppercase">Drawn</span>
+                                  <span className="font-black text-amber-600">{row.drawn}</span>
+                                </div>
+                                <div className="bg-white p-2 rounded-lg border border-slate-200">
+                                  <span className="block text-[10px] text-slate-400 font-bold uppercase">Lost</span>
+                                  <span className="font-black text-rose-600">{row.lost}</span>
+                                </div>
+                                <div className="bg-white p-2 rounded-lg border border-slate-200">
+                                  <span className="block text-[10px] text-slate-400 font-bold uppercase">Goals</span>
+                                  <span className="font-bold text-slate-700">{row.goals_for}:{row.goals_against}</span>
+                                </div>
+                              </div>
+
+                              {/* Form Last 5 */}
+                              <div className="flex items-center justify-between pt-1 text-[11px]">
+                                <span className="font-bold text-slate-500 uppercase tracking-wide">Form:</span>
+                                <div className="flex items-center gap-1">
+                                  {row.form ? (
+                                    row.form.split(',').map((char, i) => (
+                                      <span
+                                        key={i}
+                                        className={`w-5 h-5 rounded-xs text-[10px] font-black flex items-center justify-center text-white ${
+                                          char === 'W'
+                                            ? 'bg-emerald-600'
+                                            : char === 'D'
+                                            ? 'bg-amber-500'
+                                            : 'bg-rose-500'
+                                        }`}
+                                      >
+                                        {char}
+                                      </span>
+                                    ))
+                                  ) : (
+                                    <span className="text-slate-400">-</span>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* 2. Desktop Full Table (Visible on sm: 640px and up) */}
+                  <div className="hidden sm:block table-scrollable">
+                    <table className="w-full text-left text-xs sm:text-sm min-w-[580px]">
+                      <thead className="bg-slate-900 text-white font-heading font-bold uppercase text-[10px] tracking-wider">
+                        <tr>
+                          <th className="py-3 px-3 text-center w-10">Pos</th>
+                          <th className="py-3 px-4">Club</th>
+                          <th className="py-3 px-2 text-center">P</th>
+                          <th className="py-3 px-2 text-center">W</th>
+                          <th className="py-3 px-2 text-center">D</th>
+                          <th className="py-3 px-2 text-center">L</th>
+                          <th className="py-3 px-2 text-center">GF</th>
+                          <th className="py-3 px-2 text-center">GA</th>
+                          <th className="py-3 px-2 text-center">GD</th>
+                          <th className="py-3 px-4 text-center font-black text-gdfa-gold bg-slate-800">Pts</th>
+                          <th className="py-3 px-3 text-center">Form</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {standings.map((row) => (
+                          <tr
+                            key={row.id}
+                            className="hover:bg-blue-50/60 transition-colors duration-150"
+                          >
+                            <td className="py-3 px-3 text-center font-bold text-slate-800">
+                              {row.position}
+                            </td>
+                            <td className="py-3 px-4">
+                              <div className="flex items-center space-x-2.5">
+                                <img
+                                  src={row.club_logo || '/placeholder-club.png'}
+                                  alt={row.club_name}
+                                  className="w-6 h-6 object-contain rounded-full bg-slate-50 border border-slate-200 p-0.5 shrink-0"
+                                />
+                                <span className="font-bold text-slate-900 truncate">{row.club_name}</span>
+                              </div>
+                            </td>
+                            <td className="py-3 px-2 text-center text-slate-600 font-semibold">{row.played}</td>
+                            <td className="py-3 px-2 text-center text-slate-600 font-semibold">{row.won}</td>
+                            <td className="py-3 px-2 text-center text-slate-600 font-semibold">{row.drawn}</td>
+                            <td className="py-3 px-2 text-center text-slate-600 font-semibold">{row.lost}</td>
+                            <td className="py-3 px-2 text-center text-slate-500">{row.goals_for}</td>
+                            <td className="py-3 px-2 text-center text-slate-500">{row.goals_against}</td>
+                            <td className="py-3 px-2 text-center font-bold text-slate-700">
+                              {row.goal_difference > 0 ? `+${row.goal_difference}` : row.goal_difference}
+                            </td>
+                            <td className="py-3 px-4 text-center font-black text-gdfa-navy text-sm bg-slate-50">
+                              {row.points}
+                            </td>
+                            <td className="py-3 px-3 text-center">
+                              <div className="flex items-center justify-center space-x-1">
+                                {row.form ? (
+                                  row.form.split(',').map((char, i) => (
+                                    <span
+                                      key={i}
+                                      className={`w-4 h-4 rounded-xs text-[9px] font-black flex items-center justify-center text-white ${
+                                        char === 'W'
+                                          ? 'bg-emerald-600'
+                                          : char === 'D'
+                                          ? 'bg-amber-500'
+                                          : 'bg-rose-500'
+                                      }`}
+                                    >
+                                      {char}
+                                    </span>
+                                  ))
+                                ) : (
+                                  <span className="text-slate-400 text-xs">-</span>
+                                )}
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </Reveal>
             </div>
           </div>
         </section>
@@ -725,92 +788,94 @@ export const Home = () => {
           4. LATEST NEWS & PRESS (Editorial Magazine Layout)
          ======================================================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 sm:mb-8 gap-2 border-b border-slate-200 pb-4">
-          <div>
-            <span className="text-xs font-extrabold text-gdfa-red uppercase tracking-wider block">
-              Press Bureau & Announcements
-            </span>
-            <h2 className="font-heading font-black text-gdfa-navy text-2xl sm:text-3xl tracking-tight">
-              Latest News & Circulars
-            </h2>
-          </div>
-          <Link
-            to="/news"
-            className="inline-flex items-center gap-1.5 text-xs font-extrabold text-gdfa-red hover:text-gdfa-crimson uppercase tracking-wider"
-          >
-            <span>View All Press Releases</span>
-            <ArrowRight size={14} />
-          </Link>
-        </div>
+        <AnimatedHeading
+          subtitle="Press Bureau & Announcements"
+          title="Latest News & Circulars"
+          action={
+            <Link
+              to="/news"
+              className="inline-flex items-center gap-1.5 text-xs font-extrabold text-gdfa-red hover:text-gdfa-crimson uppercase tracking-wider group"
+            >
+              <span>View All Press Releases</span>
+              <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          }
+        />
 
         {featuredNews ? (
-          <div className={`grid gap-6 lg:gap-8 items-start ${supportingNews.length > 0 ? 'grid-cols-1 lg:grid-cols-12' : 'grid-cols-1 max-w-4xl mx-auto'}`}>
+          <div className={`grid gap-6 lg:gap-8 items-start mt-6 sm:mt-8 ${supportingNews.length > 0 ? 'grid-cols-1 lg:grid-cols-12' : 'grid-cols-1 max-w-4xl mx-auto'}`}>
             {/* Spotlight Featured Article */}
-            <article className={`${supportingNews.length > 0 ? 'lg:col-span-7' : 'w-full'} group bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-xs card-hover flex flex-col justify-between`}>
-              <div>
-                <Link to={`/news/${featuredNews.slug}`} className="block relative bg-slate-950 overflow-hidden flex items-center justify-center">
-                  <img
-                    src={featuredNews.effective_cover || featuredNews.cover_image_url}
-                    alt={featuredNews.title}
-                    className="w-full h-auto max-h-[460px] object-contain transition-transform duration-500 group-hover:scale-101"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="bg-gdfa-red text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-sm shadow-xs">
-                      Official Press Release
-                    </span>
+            <div className={supportingNews.length > 0 ? 'lg:col-span-7' : 'w-full'}>
+              <Reveal direction="up">
+                <article className="group bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                  <div>
+                    <Link to={`/news/${featuredNews.slug}`} className="block relative bg-slate-950 overflow-hidden flex items-center justify-center">
+                      <ImageReveal>
+                        <img
+                          src={featuredNews.effective_cover || featuredNews.cover_image_url}
+                          alt={featuredNews.title}
+                          className="w-full h-auto max-h-[460px] object-contain transition-transform duration-500 group-hover:scale-103"
+                        />
+                      </ImageReveal>
+                      <div className="absolute top-4 left-4 z-10">
+                        <span className="bg-gdfa-red text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-sm shadow-xs">
+                          Official Press Release
+                        </span>
+                      </div>
+                    </Link>
+
+                    <div className="p-6 sm:p-8 space-y-3">
+                      <span className="text-[11px] font-bold text-slate-400 block">
+                        {new Date(featuredNews.published_at || featuredNews.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+                      </span>
+                      <h3 className="font-heading text-xl sm:text-2xl font-black text-slate-900 leading-snug group-hover:text-gdfa-red transition">
+                        <Link to={`/news/${featuredNews.slug}`}>{featuredNews.title}</Link>
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
+                        {featuredNews.summary}
+                      </p>
+                    </div>
                   </div>
-                </Link>
 
-                <div className="p-6 sm:p-8 space-y-3">
-                  <span className="text-[11px] font-bold text-slate-400 block">
-                    {new Date(featuredNews.published_at || featuredNews.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
-                  </span>
-                  <h3 className="font-heading text-xl sm:text-2xl font-black text-slate-900 leading-snug group-hover:text-gdfa-red transition">
-                    <Link to={`/news/${featuredNews.slug}`}>{featuredNews.title}</Link>
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
-                    {featuredNews.summary}
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-6 sm:p-8 pt-0 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
-                <span>By {featuredNews.author_name}</span>
-                <Link to={`/news/${featuredNews.slug}`} className="text-xs font-extrabold uppercase tracking-wider text-gdfa-red hover:text-gdfa-crimson inline-flex items-center gap-1.5">
-                  Read full story <ArrowRight size={14} />
-                </Link>
-              </div>
-            </article>
+                  <div className="p-6 sm:p-8 pt-0 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
+                    <span>By {featuredNews.author_name}</span>
+                    <Link to={`/news/${featuredNews.slug}`} className="text-xs font-extrabold uppercase tracking-wider text-gdfa-red hover:text-gdfa-crimson inline-flex items-center gap-1.5 group">
+                      <span>Read full story</span>
+                      <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                    </Link>
+                  </div>
+                </article>
+              </Reveal>
+            </div>
 
             {/* Supporting Editorial Articles (Only rendered if present) */}
             {supportingNews.length > 0 && (
-              <div className="lg:col-span-5 space-y-4">
+              <StaggerContainer className="lg:col-span-5 space-y-4">
                 {supportingNews.map((item) => (
-                  <article 
-                    key={item.id} 
-                    className="group bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs card-hover flex gap-4 items-center justify-between"
-                  >
-                    <div className="min-w-0 space-y-1.5">
-                      <span className="text-[10px] text-gdfa-red font-black uppercase tracking-wider">
-                        {item.category_name || 'Circular'}
-                      </span>
-                      <h4 className="font-heading text-sm sm:text-base font-bold text-slate-900 leading-snug group-hover:text-gdfa-red transition line-clamp-2">
-                        <Link to={`/news/${item.slug}`}>{item.title}</Link>
-                      </h4>
-                      <span className="text-[11px] text-slate-400 font-semibold block">
-                        {new Date(item.published_at || item.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
-                      </span>
-                    </div>
-                    <Link to={`/news/${item.slug}`} className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-slate-100 shrink-0">
-                      <img 
-                        src={item.effective_cover || item.cover_image_url} 
-                        alt="" 
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
-                      />
-                    </Link>
-                  </article>
+                  <StaggerItem key={item.id}>
+                    <article className="group bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs hover:shadow-md hover:border-gdfa-red/40 transition-all duration-300 flex gap-4 items-center justify-between">
+                      <div className="min-w-0 space-y-1.5">
+                        <span className="text-[10px] text-gdfa-red font-black uppercase tracking-wider">
+                          {item.category_name || 'Circular'}
+                        </span>
+                        <h4 className="font-heading text-sm sm:text-base font-bold text-slate-900 leading-snug group-hover:text-gdfa-red transition line-clamp-2">
+                          <Link to={`/news/${item.slug}`}>{item.title}</Link>
+                        </h4>
+                        <span className="text-[11px] text-slate-400 font-semibold block">
+                          {new Date(item.published_at || item.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                        </span>
+                      </div>
+                      <Link to={`/news/${item.slug}`} className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-slate-100 shrink-0">
+                        <img 
+                          src={item.effective_cover || item.cover_image_url} 
+                          alt="" 
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
+                        />
+                      </Link>
+                    </article>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerContainer>
             )}
           </div>
         ) : (
@@ -824,120 +889,124 @@ export const Home = () => {
           5. ABOUT GDFA & STRATEGIC PILLARS (Federation Profile)
          ======================================================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xs">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Column: Narrative */}
-            <div className="lg:col-span-7 space-y-4">
-              <span className="inline-flex items-center gap-1.5 text-gdfa-red font-extrabold text-xs uppercase tracking-widest">
-                <Shield size={14} />
-                <span>Association Heritage & Purpose</span>
-              </span>
-              <h2 className="font-heading font-black text-gdfa-navy text-2xl sm:text-4xl tracking-tight leading-tight">
-                Seven Decades of Gwalior Football Excellence
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                Founded in {settings?.established_year || 1952}, the <strong>{settings?.association_name || 'Gwalior District Football Association (GDFA)'}</strong> serves as the official district governing body affiliated to the {settings?.affiliated_to || 'Madhya Pradesh Football Association (MPFA) and the All India Football Federation (AIFF)'}.
-              </p>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Over seventy years, GDFA has organized landmark tournaments including the historic Captain Roop Singh Gold Cup and Scindia Memorial Trophy, cultivating generations of athletes who have represented Madhya Pradesh and Indian national squads.
-              </p>
+        <Reveal direction="up">
+          <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {/* Left Column: Narrative */}
+              <div className="lg:col-span-7 space-y-4">
+                <span className="inline-flex items-center gap-1.5 text-gdfa-red font-extrabold text-xs uppercase tracking-widest">
+                  <Shield size={14} />
+                  <span>Association Heritage & Purpose</span>
+                </span>
+                <h2 className="font-heading font-black text-gdfa-navy text-2xl sm:text-4xl tracking-tight leading-tight">
+                  Seven Decades of Gwalior Football Excellence
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  Founded in {settings?.established_year || 1952}, the <strong>{settings?.association_name || 'Gwalior District Football Association (GDFA)'}</strong> serves as the official district governing body affiliated to the {settings?.affiliated_to || 'Madhya Pradesh Football Association (MPFA) and the All India Football Federation (AIFF)'}.
+                </p>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Over seventy years, GDFA has organized landmark tournaments including the historic Captain Roop Singh Gold Cup and Scindia Memorial Trophy, cultivating generations of athletes who have represented Madhya Pradesh and Indian national squads.
+                </p>
 
-              {/* Official President Directive Quote from Database */}
-              {settings?.president_message && (
-                <div className="p-4 rounded-2xl bg-slate-50 border-l-4 border-gdfa-red shadow-2xs space-y-1.5 my-2">
-                  <span className="text-[10px] text-gdfa-red font-black uppercase tracking-widest block">Official Executive Directive</span>
-                  <p className="text-xs text-slate-700 italic leading-relaxed font-serif">
-                    "{settings.president_message}"
-                  </p>
-                  <span className="text-[10px] font-bold text-gdfa-navy block pt-0.5 not-italic">— Office of the President, GDFA</span>
-                </div>
-              )}
+                {/* Official President Directive Quote from Database */}
+                {settings?.president_message && (
+                  <div className="p-4 rounded-2xl bg-slate-50 border-l-4 border-gdfa-red shadow-2xs space-y-1.5 my-2">
+                    <span className="text-[10px] text-gdfa-red font-black uppercase tracking-widest block">Official Executive Directive</span>
+                    <p className="text-xs text-slate-700 italic leading-relaxed font-serif">
+                      "{settings.president_message}"
+                    </p>
+                    <span className="text-[10px] font-bold text-gdfa-navy block pt-0.5 not-italic">— Office of the President, GDFA</span>
+                  </div>
+                )}
 
-              {/* 4 Strategic Pillars */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-3">
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                  <h5 className="font-bold text-xs text-gdfa-navy flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-gdfa-red" />
-                    <span>Grassroots Pipelines</span>
-                  </h5>
-                  <p className="text-[11px] text-slate-500 mt-1">U-13 to U-19 talent identification in schools and municipal zones.</p>
-                </div>
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                  <h5 className="font-bold text-xs text-gdfa-navy flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-gdfa-red" />
-                    <span>Accredited Coaching</span>
-                  </h5>
-                  <p className="text-[11px] text-slate-500 mt-1">AIFF D-License and C-License coaching certification programs.</p>
-                </div>
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                  <h5 className="font-bold text-xs text-gdfa-navy flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-gdfa-red" />
-                    <span>Certified Referees</span>
-                  </h5>
-                  <p className="text-[11px] text-slate-500 mt-1">Cat-5 and Cat-4 referee clinics for fair district officiation.</p>
-                </div>
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                  <h5 className="font-bold text-xs text-gdfa-navy flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-gdfa-red" />
-                    <span>Inclusive Football</span>
-                  </h5>
-                  <p className="text-[11px] text-slate-500 mt-1">District women's leagues and rural football outreach expansion.</p>
+                {/* 4 Strategic Pillars */}
+                <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-3">
+                  <StaggerItem className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-gdfa-red/30 transition">
+                    <h5 className="font-bold text-xs text-gdfa-navy flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-gdfa-red" />
+                      <span>Grassroots Pipelines</span>
+                    </h5>
+                    <p className="text-[11px] text-slate-500 mt-1">U-13 to U-19 talent identification in schools and municipal zones.</p>
+                  </StaggerItem>
+                  <StaggerItem className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-gdfa-red/30 transition">
+                    <h5 className="font-bold text-xs text-gdfa-navy flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-gdfa-red" />
+                      <span>Accredited Coaching</span>
+                    </h5>
+                    <p className="text-[11px] text-slate-500 mt-1">AIFF D-License and C-License coaching certification programs.</p>
+                  </StaggerItem>
+                  <StaggerItem className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-gdfa-red/30 transition">
+                    <h5 className="font-bold text-xs text-gdfa-navy flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-gdfa-red" />
+                      <span>Certified Referees</span>
+                    </h5>
+                    <p className="text-[11px] text-slate-500 mt-1">Cat-5 and Cat-4 referee clinics for fair district officiation.</p>
+                  </StaggerItem>
+                  <StaggerItem className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-gdfa-red/30 transition">
+                    <h5 className="font-bold text-xs text-gdfa-navy flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-gdfa-red" />
+                      <span>Inclusive Football</span>
+                    </h5>
+                    <p className="text-[11px] text-slate-500 mt-1">District women's leagues and rural football outreach expansion.</p>
+                  </StaggerItem>
+                </StaggerContainer>
+
+                <div className="pt-2">
+                  <Link
+                    to="/about"
+                    className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-gdfa-navy hover:text-gdfa-red transition group"
+                  >
+                    <span>Read Complete Association Charter</span>
+                    <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                  </Link>
                 </div>
               </div>
 
-              <div className="pt-2">
-                <Link
-                  to="/about"
-                  className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-gdfa-navy hover:text-gdfa-red transition"
-                >
-                  <span>Read Complete Association Charter</span>
-                  <ArrowRight size={14} />
-                </Link>
-              </div>
-            </div>
+              {/* Right Column: Verified Credentials Card */}
+              <div className="lg:col-span-5 bg-gdfa-navy text-white rounded-2xl p-6 sm:p-8 space-y-5 border-l-4 border-gdfa-gold shadow-xl">
+                <div className="flex items-center space-x-3 pb-3 border-b border-white/10">
+                  <Award size={26} className="text-gdfa-gold" />
+                  <div>
+                    <h4 className="font-heading font-black text-sm uppercase text-white">
+                      Verified District Charter
+                    </h4>
+                    <span className="text-[11px] text-slate-400">Governance Credentials</span>
+                  </div>
+                </div>
 
-            {/* Right Column: Verified Credentials Card */}
-            <div className="lg:col-span-5 bg-gdfa-navy text-white rounded-2xl p-6 sm:p-8 space-y-5 border-l-4 border-gdfa-gold shadow-md">
-              <div className="flex items-center space-x-3 pb-3 border-b border-white/10">
-                <Award size={26} className="text-gdfa-gold" />
-                <div>
-                  <h4 className="font-heading font-black text-sm uppercase text-white">
-                    Verified District Charter
-                  </h4>
-                  <span className="text-[11px] text-slate-400">Governance Credentials</span>
+                <div className="space-y-3 text-xs text-slate-300">
+                  <div>
+                    <span className="text-slate-400 block font-semibold text-[11px]">State Governing Body:</span>
+                    <span className="text-white font-bold">Madhya Pradesh Football Association (MPFA)</span>
+                  </div>
+                  <div>
+                    <span className="text-slate-400 block font-semibold text-[11px]">National Governing Body:</span>
+                    <span className="text-white font-bold">All India Football Federation (AIFF)</span>
+                  </div>
+                  <div>
+                    <span className="text-slate-400 block font-semibold text-[11px]">Registration No:</span>
+                    <span className="text-gdfa-gold font-mono">{settings?.registration_no || 'MP-GWL/SOC/1952/GDFA-04'}</span>
+                  </div>
+                  <div>
+                    <span className="text-slate-400 block font-semibold text-[11px]">Official Venue:</span>
+                    <span className="text-white">Captain Roop Singh Stadium, Gwalior</span>
+                  </div>
                 </div>
-              </div>
 
-              <div className="space-y-3 text-xs text-slate-300">
-                <div>
-                  <span className="text-slate-400 block font-semibold text-[11px]">State Governing Body:</span>
-                  <span className="text-white font-bold">Madhya Pradesh Football Association (MPFA)</span>
+                <div className="pt-2 border-t border-white/10">
+                  <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                    <Link
+                      to="/governance"
+                      className="w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider py-2.5 rounded-sm transition border border-white/15"
+                    >
+                      <span>Meet Executive Committee</span>
+                    </Link>
+                  </motion.div>
                 </div>
-                <div>
-                  <span className="text-slate-400 block font-semibold text-[11px]">National Governing Body:</span>
-                  <span className="text-white font-bold">All India Football Federation (AIFF)</span>
-                </div>
-                <div>
-                  <span className="text-slate-400 block font-semibold text-[11px]">Registration No:</span>
-                  <span className="text-gdfa-gold font-mono">{settings?.registration_no || 'MP-GWL/SOC/1952/GDFA-04'}</span>
-                </div>
-                <div>
-                  <span className="text-slate-400 block font-semibold text-[11px]">Official Venue:</span>
-                  <span className="text-white">Captain Roop Singh Stadium, Gwalior</span>
-                </div>
-              </div>
-
-              <div className="pt-2 border-t border-white/10">
-                <Link
-                  to="/governance"
-                  className="w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider py-2.5 rounded-sm transition"
-                >
-                  <span>Meet Executive Committee</span>
-                </Link>
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ========================================================
@@ -945,67 +1014,62 @@ export const Home = () => {
          ======================================================== */}
       <section className="bg-slate-100/70 py-14 sm:py-20 border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-2">
-            <div>
-              <span className="text-xs font-extrabold text-gdfa-red uppercase tracking-wider block">
-                District Football Fraternity
-              </span>
-              <h2 className="font-heading font-black text-gdfa-navy text-2xl sm:text-3xl tracking-tight">
-                Affiliated Clubs & Academies
-              </h2>
-            </div>
-            <Link
-              to="/clubs"
-              className="inline-flex items-center gap-1.5 text-xs font-extrabold text-gdfa-red hover:text-gdfa-crimson uppercase tracking-wider"
-            >
-              <span>Explore All Clubs ({clubs.length})</span>
-              <ArrowRight size={14} />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {clubs.map((c) => (
-              <div
-                key={c.id}
-                className="bg-white rounded-2xl overflow-hidden border border-slate-200 card-hover flex flex-col justify-between shadow-xs group"
+          <AnimatedHeading
+            subtitle="District Football Fraternity"
+            title="Affiliated Clubs & Academies"
+            action={
+              <Link
+                to="/clubs"
+                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-gdfa-red hover:text-gdfa-crimson uppercase tracking-wider group"
               >
-                {/* Real Team Parade Photo Shown Clearly & Fully */}
-                <div className="relative aspect-[16/11] bg-slate-900 overflow-hidden">
-                  <img
-                    src={c.effective_logo || c.logo_url}
-                    alt={c.name}
-                    className="w-full h-full object-cover group-hover:scale-103 transition duration-500"
-                  />
-                  <div className="absolute top-3 right-3">
-                    <Badge variant="success" size="sm">
-                      {c.affiliation_status_display || 'Affiliated'}
-                    </Badge>
-                  </div>
-                </div>
+                <span>Explore All Clubs ({clubs.length})</span>
+                <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            }
+          />
 
-                <div className="p-5 space-y-2 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h4 className="font-heading font-black text-slate-900 text-base leading-tight group-hover:text-gdfa-red transition">
-                      {c.name}
-                    </h4>
-                    <span className="text-[11px] text-gdfa-red font-bold uppercase tracking-wider block mt-1">
-                      Code: {c.code} • Estd. {c.established_year}
-                    </span>
-                    <p className="text-xs text-slate-600 line-clamp-2 mt-2 leading-relaxed">
-                      {c.bio}
-                    </p>
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mt-8">
+            {clubs.map((c) => (
+              <StaggerItem key={c.id}>
+                <div className="bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-gdfa-red/40 hover:shadow-xl transition-all duration-300 flex flex-col justify-between shadow-xs group h-full">
+                  {/* Real Team Parade Photo Shown Clearly & Fully */}
+                  <div className="relative aspect-[16/11] bg-slate-900 overflow-hidden">
+                    <img
+                      src={c.effective_logo || c.logo_url}
+                      alt={c.name}
+                      className="w-full h-full object-cover group-hover:scale-104 transition duration-500"
+                    />
+                    <div className="absolute top-3 right-3">
+                      <Badge variant="success" size="sm">
+                        {c.affiliation_status_display || 'Affiliated'}
+                      </Badge>
+                    </div>
                   </div>
-                  <div className="pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
-                    <span>{c.location}</span>
-                    <Link to="/clubs" className="font-bold text-gdfa-navy hover:text-gdfa-red inline-flex items-center gap-1">
-                      <span>Club Details</span>
-                      <ArrowRight size={12} />
-                    </Link>
+
+                  <div className="p-5 space-y-2 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h4 className="font-heading font-black text-slate-900 text-base leading-tight group-hover:text-gdfa-red transition">
+                        {c.name}
+                      </h4>
+                      <span className="text-[11px] text-gdfa-red font-bold uppercase tracking-wider block mt-1">
+                        Code: {c.code} • Estd. {c.established_year}
+                      </span>
+                      <p className="text-xs text-slate-600 line-clamp-2 mt-2 leading-relaxed">
+                        {c.bio}
+                      </p>
+                    </div>
+                    <div className="pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+                      <span>{c.location}</span>
+                      <Link to="/clubs" className="font-bold text-gdfa-navy hover:text-gdfa-red inline-flex items-center gap-1 group/link">
+                        <span>Club Details</span>
+                        <ArrowRight size={12} className="transition-transform group-hover/link:translate-x-0.5" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
@@ -1013,164 +1077,184 @@ export const Home = () => {
           7. VISUAL MEDIA & 8-PHOTO SLIDESHOW THEATER
          ======================================================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-3 border-b border-slate-200 pb-4">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-gdfa-red animate-pulse" />
-              <span className="text-xs font-extrabold text-gdfa-red uppercase tracking-wider block">
-                Official Tournament Photography Slideshow
-              </span>
+        <Reveal direction="up">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-3 border-b border-slate-200 pb-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-gdfa-red animate-pulse" />
+                <span className="text-xs font-extrabold text-gdfa-red uppercase tracking-wider block">
+                  Official Tournament Photography Slideshow
+                </span>
+              </div>
+              <h2 className="font-heading font-black text-gdfa-navy text-2xl sm:text-3xl tracking-tight mt-1">
+                Gwalior Under-15 League — Opening Ceremony & Highlights
+              </h2>
             </div>
-            <h2 className="font-heading font-black text-gdfa-navy text-2xl sm:text-3xl tracking-tight mt-1">
-              Gwalior Under-15 League — Opening Ceremony & Highlights
-            </h2>
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => setIsPlaying(!isPlaying)}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-gdfa-navy bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-sm border border-slate-200 transition"
+                title="Toggle slideshow autoplay"
+              >
+                {isPlaying ? <Pause size={13} className="text-gdfa-red" /> : <Play size={13} className="text-emerald-600" />}
+                <span>{isPlaying ? 'Pause Slideshow' : 'Play Slideshow'}</span>
+              </button>
+              <Link
+                to="/gallery"
+                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-gdfa-red hover:text-gdfa-crimson uppercase tracking-wider group"
+              >
+                <span>Full Archives</span>
+                <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </div>
           </div>
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => setIsPlaying(!isPlaying)}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-gdfa-navy bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-sm border border-slate-200 transition"
-              title="Toggle slideshow autoplay"
+
+          {/* Big Theater Showcase Card */}
+          <div className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-xl">
+            {/* Main Photo Display Area with Mobile Touch Swipe Gestures */}
+            <div 
+              className="relative bg-slate-950 flex items-center justify-center min-h-[280px] sm:min-h-[480px] lg:min-h-[560px] overflow-hidden group touch-pan-y select-none"
+              onTouchStart={handleGalleryTouchStart}
+              onTouchEnd={handleGalleryTouchEnd}
             >
-              {isPlaying ? <Pause size={13} className="text-gdfa-red" /> : <Play size={13} className="text-emerald-600" />}
-              <span>{isPlaying ? 'Pause Slideshow' : 'Play Slideshow'}</span>
-            </button>
-            <Link
-              to="/gallery"
-              className="inline-flex items-center gap-1.5 text-xs font-extrabold text-gdfa-red hover:text-gdfa-crimson uppercase tracking-wider"
-            >
-              <span>Full Archives</span>
-              <ArrowRight size={14} />
-            </Link>
-          </div>
-        </div>
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={currentGalleryItem?.image}
+                  src={currentGalleryItem?.image}
+                  alt={currentGalleryItem?.title}
+                  initial={{ opacity: 0.35, scale: 1.02 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0.35 }}
+                  transition={{ duration: 0.45, ease: MOTION_EASE }}
+                  className="w-full h-auto max-h-[560px] object-contain pointer-events-none"
+                />
+              </AnimatePresence>
 
-        {/* Big Theater Showcase Card */}
-        <div className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-md">
-          {/* Main Photo Display Area with Mobile Touch Swipe Gestures */}
-          <div 
-            className="relative bg-slate-950 flex items-center justify-center min-h-[280px] sm:min-h-[480px] lg:min-h-[560px] overflow-hidden group touch-pan-y select-none"
-            onTouchStart={handleGalleryTouchStart}
-            onTouchEnd={handleGalleryTouchEnd}
-          >
-            <img
-              src={currentGalleryItem?.image}
-              alt={currentGalleryItem?.title}
-              className="w-full h-auto max-h-[560px] object-contain transition-all duration-500 pointer-events-none"
-            />
+              {/* Previous & Next Navigation Arrows (44px min tap targets) */}
+              <button
+                type="button"
+                onClick={() => setGallerySlideIdx((prev) => (prev - 1 + activeGalleryAssets.length) % activeGalleryAssets.length)}
+                className="absolute left-2.5 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-gdfa-red active:scale-90 text-white flex items-center justify-center backdrop-blur-md transition border border-white/20 shadow-xl opacity-90 group-hover:opacity-100 z-10"
+                aria-label="Previous Slide"
+              >
+                <ChevronLeft size={24} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setGallerySlideIdx((prev) => (prev + 1) % activeGalleryAssets.length)}
+                className="absolute right-2.5 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-gdfa-red active:scale-90 text-white flex items-center justify-center backdrop-blur-md transition border border-white/20 shadow-xl opacity-90 group-hover:opacity-100 z-10"
+                aria-label="Next Slide"
+              >
+                <ChevronRight size={24} />
+              </button>
 
-            {/* Previous & Next Navigation Arrows (44px min tap targets) */}
-            <button
-              type="button"
-              onClick={() => setGallerySlideIdx((prev) => (prev - 1 + activeGalleryAssets.length) % activeGalleryAssets.length)}
-              className="absolute left-2.5 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-gdfa-red active:scale-90 text-white flex items-center justify-center backdrop-blur-md transition border border-white/20 shadow-xl opacity-90 group-hover:opacity-100 z-10"
-              aria-label="Previous Slide"
-            >
-              <ChevronLeft size={24} />
-            </button>
-            <button
-              type="button"
-              onClick={() => setGallerySlideIdx((prev) => (prev + 1) % activeGalleryAssets.length)}
-              className="absolute right-2.5 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-gdfa-red active:scale-90 text-white flex items-center justify-center backdrop-blur-md transition border border-white/20 shadow-xl opacity-90 group-hover:opacity-100 z-10"
-              aria-label="Next Slide"
-            >
-              <ChevronRight size={24} />
-            </button>
+              {/* Slide Index Badge & Mobile Swipe hint */}
+              <div className="absolute top-4 right-4 bg-slate-900/85 text-white text-xs font-mono font-bold px-3 py-1.5 rounded-sm border border-white/15 backdrop-blur-sm shadow-md flex items-center gap-1.5">
+                <span className="sm:hidden text-[10px] text-gdfa-gold font-sans font-bold">Swipe ⇄</span>
+                <span>Photo {(gallerySlideIdx % activeGalleryAssets.length) + 1} of {activeGalleryAssets.length}</span>
+              </div>
 
-            {/* Slide Index Badge & Mobile Swipe hint */}
-            <div className="absolute top-4 right-4 bg-slate-900/85 text-white text-xs font-mono font-bold px-3 py-1.5 rounded-sm border border-white/15 backdrop-blur-sm shadow-md flex items-center gap-1.5">
-              <span className="sm:hidden text-[10px] text-gdfa-gold font-sans font-bold">Swipe ⇄</span>
-              <span>Photo {(gallerySlideIdx % activeGalleryAssets.length) + 1} of {activeGalleryAssets.length}</span>
+              {/* Category Tag Badge */}
+              <div className="absolute top-4 left-4">
+                <span className="bg-gdfa-red text-white text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-sm shadow-md">
+                  {currentGalleryItem?.tag || 'GDFA Media'}
+                </span>
+              </div>
             </div>
 
-            {/* Category Tag Badge */}
-            <div className="absolute top-4 left-4">
-              <span className="bg-gdfa-red text-white text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-sm shadow-md">
-                {currentGalleryItem?.tag || 'GDFA Media'}
-              </span>
+            {/* Caption & Metadata Bar */}
+            <div className="p-4 sm:p-6 bg-white border-t border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
+              <div className="space-y-1">
+                <h3 className="font-heading font-black text-slate-900 text-base sm:text-xl">
+                  {currentGalleryItem?.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
+                  {currentGalleryItem?.subtitle}
+                </p>
+              </div>
+              <div className="text-xs text-slate-400 font-mono shrink-0">
+                Venue: <span className="text-gdfa-navy font-bold">{currentGalleryItem?.venue || 'Captain Roop Singh Stadium'}</span>
+              </div>
             </div>
-          </div>
 
-          {/* Caption & Metadata Bar */}
-          <div className="p-4 sm:p-6 bg-white border-t border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
-            <div className="space-y-1">
-              <h3 className="font-heading font-black text-slate-900 text-base sm:text-xl">
-                {currentGalleryItem?.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
-                {currentGalleryItem?.subtitle}
-              </p>
-            </div>
-            <div className="text-xs text-slate-400 font-mono shrink-0">
-              Venue: <span className="text-gdfa-navy font-bold">{currentGalleryItem?.venue || 'Captain Roop Singh Stadium'}</span>
-            </div>
-          </div>
-
-          {/* Dynamic Photo Thumbnail Carousel Bar (Touch horizontal snap scroll on mobile) */}
-          <div className="p-3 sm:p-5 bg-slate-50 border-t border-slate-200">
-            <div className="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-2 sm:mb-3 flex items-center justify-between">
-              <span>Select photo to preview ({activeGalleryAssets.length} Official Ceremony Photos):</span>
-              <span className="text-gdfa-red font-bold">Active: #{(gallerySlideIdx % activeGalleryAssets.length) + 1}</span>
-            </div>
-            <div className="flex sm:grid sm:grid-cols-8 gap-2 sm:gap-2.5 overflow-x-auto pb-2 sm:pb-0 scrollbar-none snap-x">
-              {activeGalleryAssets.map((thumb, tIdx) => (
-                <button
-                  key={thumb.id || tIdx}
-                  type="button"
-                  onClick={() => setGallerySlideIdx(tIdx)}
-                  className={`relative shrink-0 w-24 sm:w-auto aspect-[4/3] snap-start rounded-xl overflow-hidden border-2 transition active:scale-95 ${
-                    tIdx === (gallerySlideIdx % activeGalleryAssets.length)
-                      ? 'border-gdfa-red ring-2 ring-gdfa-red/30 shadow-md'
-                      : 'border-slate-200 opacity-70 hover:opacity-100'
-                  }`}
-                  aria-label={`Show ${thumb.title}`}
-                >
-                  <img
-                    src={thumb.image}
-                    alt={thumb.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute bottom-1 right-1 bg-slate-950/80 text-white font-mono text-[9px] font-bold px-1 rounded-xs">
-                    {tIdx + 1}
-                  </div>
-                </button>
-              ))}
+            {/* Dynamic Photo Thumbnail Carousel Bar (Touch horizontal snap scroll on mobile) */}
+            <div className="p-3 sm:p-5 bg-slate-50 border-t border-slate-200">
+              <div className="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-2 sm:mb-3 flex items-center justify-between">
+                <span>Select photo to preview ({activeGalleryAssets.length} Official Ceremony Photos):</span>
+                <span className="text-gdfa-red font-bold">Active: #{(gallerySlideIdx % activeGalleryAssets.length) + 1}</span>
+              </div>
+              <div className="flex sm:grid sm:grid-cols-8 gap-2 sm:gap-2.5 overflow-x-auto pb-2 sm:pb-0 scrollbar-none snap-x">
+                {activeGalleryAssets.map((thumb, tIdx) => (
+                  <motion.button
+                    key={thumb.id || tIdx}
+                    type="button"
+                    whileHover={{ scale: 1.04 }}
+                    whileTap={{ scale: 0.96 }}
+                    onClick={() => setGallerySlideIdx(tIdx)}
+                    className={`relative shrink-0 w-24 sm:w-auto aspect-[4/3] snap-start rounded-xl overflow-hidden border-2 transition ${
+                      tIdx === (gallerySlideIdx % activeGalleryAssets.length)
+                        ? 'border-gdfa-red ring-2 ring-gdfa-red/30 shadow-md'
+                        : 'border-slate-200 opacity-70 hover:opacity-100'
+                    }`}
+                    aria-label={`Show ${thumb.title}`}
+                  >
+                    <img
+                      src={thumb.image}
+                      alt={thumb.title}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute bottom-1 right-1 bg-slate-950/80 text-white font-mono text-[9px] font-bold px-1 rounded-xs">
+                      {tIdx + 1}
+                    </div>
+                  </motion.button>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ========================================================
           8. ASSOCIATION CALL TO ACTION (Trials & Affiliations)
          ======================================================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gdfa-navy text-white rounded-3xl p-8 sm:p-14 relative overflow-hidden border-t-4 border-gdfa-red shadow-xl">
-          <div className="relative z-10 max-w-2xl space-y-4">
-            <span className="inline-block bg-gdfa-red text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-sm shadow-xs">
-              District Player & Club Pathways
-            </span>
-            <h2 className="font-heading font-black text-2xl sm:text-4xl text-white tracking-tight leading-tight">
-              Get Involved with Gwalior District Football
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-              Whether you are an aspiring youth footballer aiming for state trials, an academy seeking official GDFA accreditation, or a certified referee looking to officiate district tournaments, our secretariat invites your participation.
-            </p>
-            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <Link
-                to="/get-involved"
-                className="inline-flex items-center justify-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-sm shadow-md transition"
-              >
-                <span>Register for Trials & Affiliation</span>
-                <ArrowRight size={15} />
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-3.5 rounded-sm border border-white/20 transition"
-              >
-                <span>Contact Secretariat</span>
-              </Link>
+        <Reveal direction="up">
+          <div className="bg-gdfa-navy text-white rounded-3xl p-8 sm:p-14 relative overflow-hidden border-t-4 border-gdfa-red shadow-2xl">
+            {/* Subtle stadium floodlight glow */}
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(214,40,57,0.2)_0%,rgba(16,29,53,0.9)_60%,rgba(16,29,53,1)_100%)] pointer-events-none" />
+            
+            <div className="relative z-10 max-w-2xl space-y-4">
+              <span className="inline-block bg-gdfa-red text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-sm shadow-xs">
+                District Player & Club Pathways
+              </span>
+              <h2 className="font-heading font-black text-2xl sm:text-4xl text-white tracking-tight leading-tight">
+                Get Involved with Gwalior District Football
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+                Whether you are an aspiring youth footballer aiming for state trials, an academy seeking official GDFA accreditation, or a certified referee looking to officiate district tournaments, our secretariat invites your participation.
+              </p>
+              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                  <Link
+                    to="/get-involved"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-sm shadow-md transition"
+                  >
+                    <span>Register for Trials & Affiliation</span>
+                    <ArrowRight size={15} />
+                  </Link>
+                </motion.div>
+                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                  <Link
+                    to="/contact"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-3.5 rounded-sm border border-white/20 transition"
+                  >
+                    <span>Contact Secretariat</span>
+                  </Link>
+                </motion.div>
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ========================================================
@@ -1178,35 +1262,38 @@ export const Home = () => {
          ======================================================== */}
       {sponsors.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-6 sm:mb-8">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-widest block">
-              Supporting District Football Excellence
-            </span>
-            <h2 className="font-heading font-bold text-gdfa-navy text-lg sm:text-2xl mt-1">
-              Official Partners & Patrons
-            </h2>
-          </div>
+          <Reveal direction="up">
+            <div className="text-center mb-6 sm:mb-8">
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-widest block">
+                Supporting District Football Excellence
+              </span>
+              <h2 className="font-heading font-bold text-gdfa-navy text-lg sm:text-2xl mt-1">
+                Official Partners & Patrons
+              </h2>
+            </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 items-center">
-            {sponsors.map((s) => (
-              <a
-                key={s.id}
-                href={s.website_url || '#'}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-white rounded-2xl p-5 border border-slate-200 flex flex-col items-center justify-center text-center hover:border-gdfa-red transition group h-28 sm:h-32 shadow-xs"
-              >
-                <img
-                  src={s.logo_url || '/placeholder-sponsor.png'}
-                  alt={s.name}
-                  className="max-h-10 sm:max-h-12 max-w-[130px] object-contain grayscale group-hover:grayscale-0 transition duration-300"
-                />
-                <span className="text-[11px] font-bold text-slate-500 mt-2 block truncate max-w-full">
-                  {s.name}
-                </span>
-              </a>
-            ))}
-          </div>
+            <StaggerContainer className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 items-center">
+              {sponsors.map((s) => (
+                <StaggerItem key={s.id}>
+                  <a
+                    href={s.website_url || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-white rounded-2xl p-5 border border-slate-200 flex flex-col items-center justify-center text-center hover:border-gdfa-red hover:shadow-md transition group h-28 sm:h-32 shadow-xs"
+                  >
+                    <img
+                      src={s.logo_url || '/placeholder-sponsor.png'}
+                      alt={s.name}
+                      className="max-h-10 sm:max-h-12 max-w-[130px] object-contain grayscale group-hover:grayscale-0 transition duration-300"
+                    />
+                    <span className="text-[11px] font-bold text-slate-500 mt-2 block truncate max-w-full">
+                      {s.name}
+                    </span>
+                  </a>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+          </Reveal>
         </section>
       )}
     </div>
