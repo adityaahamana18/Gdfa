@@ -25,3 +25,4 @@ def log_action(actor, action, model_name, object_id='', object_repr='', request=
         ip_address=ip,
         changes=payload
     )
+

@@ -26,3 +26,4 @@ class AdminEnquirySerializer(serializers.ModelSerializer):
     class Meta:
         model = Enquiry
         fields = '__all__'
+

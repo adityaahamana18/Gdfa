@@ -17,3 +17,4 @@ class CommitteeCategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = CommitteeCategory
         fields = ['id', 'name', 'slug', 'description', 'display_order', 'members_count', 'members']
+

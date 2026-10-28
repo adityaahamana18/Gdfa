@@ -329,3 +329,4 @@ export const Navbar = ({ settings }) => {
     </header>
   );
 };
+

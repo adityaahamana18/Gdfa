@@ -104,3 +104,4 @@ export const NewsDetail = () => {
     </article>
   );
 };
+

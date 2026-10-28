@@ -23,3 +23,4 @@ export const LoadingSpinner = ({ text = 'Loading GDFA records...', fullPage = fa
 
   return content;
 };
+

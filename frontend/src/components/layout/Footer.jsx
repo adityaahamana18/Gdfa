@@ -195,3 +195,4 @@ export const Footer = ({ settings }) => {
     </footer>
   );
 };
+

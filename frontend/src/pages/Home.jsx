@@ -587,3 +587,4 @@ export const Home = () => {
     </div>
   );
 };
+

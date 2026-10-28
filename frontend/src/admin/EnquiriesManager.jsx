@@ -270,3 +270,4 @@ export const EnquiriesManager = () => {
     </div>
   );
 };
+

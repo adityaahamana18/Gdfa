@@ -9,31 +9,51 @@ from football.models import Venue, Club, Official, Competition, CompetitionEntry
 from enquiries.models import Enquiry
 
 class Command(BaseCommand):
-    help = 'Seeds production-grade demo data for Gwalior District Football Association'
+    help = 'Seeds production-grade demo data for Gwalior District Football Association with Single Primary Admin'
 
     def handle(self, *args, **options):
         self.stdout.write(self.style.NOTICE('Starting GDFA Demo Data Seeding...'))
 
-        # 1. Create Administrative Users with specific Roles
-        users_data = [
-            ('admin@gwaliorfootball.org', 'gdfa_admin', 'GdfaAdmin@2026', User.Role.SUPER_ADMIN, 'Secretariat', True),
-            ('editor@gwaliorfootball.org', 'content_editor', 'EditorPass@2026', User.Role.CONTENT_EDITOR, 'Media Bureau', True),
-            ('competitions@gwaliorfootball.org', 'comp_manager', 'CompManager@2026', User.Role.COMPETITION_MANAGER, 'Competitions Dept', True),
-            ('governance@gwaliorfootball.org', 'committee_lead', 'GovManager@2026', User.Role.COMMITTEE_MANAGER, 'Governance Board', True),
-            ('auditor@gwaliorfootball.org', 'compliance_auditor', 'AuditorPass@2026', User.Role.AUDITOR, 'Internal Audit', True),
+        # 1. Primary Master Administrator (Single Admin with full control)
+        admin_user, _ = User.objects.get_or_create(
+            email='admin@gwaliorfootball.org',
+            defaults={
+                'username': 'gdfa_master_admin',
+                'role': User.Role.SUPER_ADMIN,
+                'department': 'GDFA Executive Secretariat',
+                'is_staff': True,
+                'is_superuser': True,
+                'is_active': True
+            }
+        )
+        admin_user.set_password('GdfaAdmin@2026')
+        admin_user.role = User.Role.SUPER_ADMIN
+        admin_user.is_staff = True
+        admin_user.is_superuser = True
+        admin_user.is_active = True
+        admin_user.save()
+        self.stdout.write(self.style.SUCCESS('  [Primary Admin] admin@gwaliorfootball.org (Full Master Control)'))
+
+        # Sample Staff members who can have admin access granted or revoked by the Primary Admin
+        sample_staff = [
+            ('editor@gwaliorfootball.org', 'rohit_editor', 'EditorPass@2026', User.Role.CONTENT_EDITOR, 'Media Bureau', True),
+            ('competitions@gwaliorfootball.org', 'sunil_competitions', 'CompManager@2026', User.Role.COMPETITION_MANAGER, 'Competitions Dept', True),
+            ('governance@gwaliorfootball.org', 'manoj_governance', 'GovManager@2026', User.Role.COMMITTEE_MANAGER, 'Governance Board', True),
+            ('inactive_staff@gwaliorfootball.org', 'former_staff', 'FormerPass@2026', User.Role.AUDITOR, 'Former Records', False), # Access Revoked initially
         ]
 
-        for email, username, pwd, role, dept, is_staff in users_data:
-            user, created = User.objects.get_or_create(
+        for email, username, pwd, role, dept, is_act in sample_staff:
+            user, _ = User.objects.get_or_create(
                 email=email,
-                defaults={'username': username, 'role': role, 'department': dept, 'is_staff': is_staff}
+                defaults={'username': username, 'role': role, 'department': dept, 'is_staff': is_act, 'is_active': is_act}
             )
             user.set_password(pwd)
-            if role == User.Role.SUPER_ADMIN:
-                user.is_superuser = True
+            user.role = role
+            user.is_active = is_act
+            user.is_staff = is_act
             user.save()
-            status_text = 'Created' if created else 'Updated password for'
-            self.stdout.write(f"  [User] {status_text} {email} ({role})")
+            status_text = "Access Active" if is_act else "Access Revoked"
+            self.stdout.write(f"  [Staff] {email} ({status_text})")
 
         # 2. Site Settings
         setting, _ = SiteSetting.objects.get_or_create(id=1)
@@ -57,7 +77,6 @@ class Command(BaseCommand):
         setting.president_message = 'On behalf of the Gwalior District Football Association, I warmly welcome all players, coaches, referees, club officials and supporters to our official portal. Our mission is clear: to establish a modern, transparent and merit-driven football ecosystem in Gwalior that empowers players from grassroots to state and national honours.'
         setting.secretary_message = 'GDFA is revitalizing district-wide football competitions with digital fixture management, certified coaching clinics, and structured school leagues. We invite all clubs, educational institutions, and football enthusiasts to actively participate in the football revolution in historic Gwalior.'
         setting.save()
-        self.stdout.write(self.style.SUCCESS('  [Settings] GDFA site settings updated.'))
 
         # 3. Static Pages
         pages = [
@@ -98,7 +117,6 @@ class Command(BaseCommand):
                 slug=slug,
                 defaults={'title': title, 'subtitle': sub, 'content': content_html, 'meta_description': meta}
             )
-        self.stdout.write(self.style.SUCCESS('  [Pages] Static pages seeded.'))
 
         # 4. Hero Slides
         slides_data = [
@@ -111,7 +129,6 @@ class Command(BaseCommand):
                 title=title,
                 defaults={'subtitle': sub, 'cta_text': cta, 'cta_url': url, 'display_order': order, 'is_active': act, 'image_url': img_url}
             )
-        self.stdout.write(self.style.SUCCESS('  [Hero] Hero slides seeded.'))
 
         # 5. Committee Categories and Members
         cat_exec, _ = CommitteeCategory.objects.get_or_create(name='Executive Committee', defaults={'slug': 'executive-committee', 'display_order': 1})
@@ -144,7 +161,6 @@ class Command(BaseCommand):
                     'is_active': True
                 }
             )
-        self.stdout.write(self.style.SUCCESS('  [Governance] Committee members seeded.'))
 
         # 6. Venues
         v_roop, _ = Venue.objects.get_or_create(name='Captain Roop Singh Stadium Football Arena', defaults={'city': 'Gwalior', 'capacity': 12000, 'surface_type': 'Natural Bermuda Grass', 'address': 'Station Road, Lashkar, Gwalior'})
@@ -180,9 +196,8 @@ class Command(BaseCommand):
                 }
             )
             clubs_dict[code] = c
-        self.stdout.write(self.style.SUCCESS('  [Clubs] 6 GDFA clubs seeded.'))
 
-        # 8. Authorized Officials (Referees & Coaches)
+        # 8. Authorized Officials
         officials_data = [
             ("Suresh Narwariya", Official.Role.COACH, "AIFF 'C' License", "GDFA/COA/2022/012", "Head youth coach at Scindia FA with 12 years of youth training experience.", "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80"),
             ("Anoop Dandotiya", Official.Role.REFEREE, "National Category 3 Referee", "GDFA/REF/2021/004", "Active officiating member in MP State Super League and District Leagues.", "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80"),
@@ -194,7 +209,6 @@ class Command(BaseCommand):
                 name=name,
                 defaults={'role': role, 'qualification_level': qual, 'registration_number': regno, 'bio': bio, 'photo_url': photo, 'is_public_authorized': True}
             )
-        self.stdout.write(self.style.SUCCESS('  [Officials] Accredited coaches and referees seeded.'))
 
         # 9. Competitions
         comp_senior, _ = Competition.objects.update_or_create(
@@ -203,7 +217,7 @@ class Command(BaseCommand):
             defaults={
                 'category': Competition.Category.SENIOR_MEN,
                 'status': Competition.Status.ONGOING,
-                'description': 'The premier district football league of Gwalior featuring 6 affiliated clubs in round-robin competition. The champion qualifies for the MPFA State Super League play-offs.',
+                'description': 'The premier district football league of Gwalior featuring 6 affiliated clubs in round-robin competition.',
                 'points_for_win': 3,
                 'points_for_draw': 1,
                 'points_for_loss': 0,
@@ -212,40 +226,22 @@ class Command(BaseCommand):
             }
         )
 
-        comp_cup, _ = Competition.objects.update_or_create(
-            name='Captain Roop Singh Memorial Knockout Cup',
-            season='2025-26',
-            defaults={
-                'category': Competition.Category.DISTRICT_CUP,
-                'status': Competition.Status.UPCOMING,
-                'description': 'Historic annual knockout tournament commemorating sports icon Captain Roop Singh, open to district clubs and college teams.',
-                'is_featured': True,
-                'banner_url': 'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80'
-            }
-        )
-
-        # Register clubs into senior competition
         for code, club in clubs_dict.items():
             CompetitionEntry.objects.get_or_create(competition=comp_senior, club=club)
 
-        # 10. Fixtures and Results for Senior League
+        # 10. Fixtures & Standings
         now = timezone.now()
         matches_data = [
-            # Finalized past matches
-            (clubs_dict['GUFC'], clubs_dict['TSC'], v_roop, now - timedelta(days=12), 3, 1, Match.Status.FINALIZED, True, 'Matchday 1: High tempo match with Gwalior United dominating midfield possession.'),
-            (clubs_dict['SFA'], clubs_dict['GCFC'], v_lnupe, now - timedelta(days=10), 2, 0, Match.Status.FINALIZED, True, 'Matchday 1: Clinical counter-attacking display by Scindia FA with a clean sheet.'),
-            (clubs_dict['CTSC'], clubs_dict['FRFC'], v_railway, now - timedelta(days=7), 1, 1, Match.Status.FINALIZED, True, 'Matchday 1: Hard-fought draw at Padav grounds with both sides sharing spoils.'),
-            (clubs_dict['GUFC'], clubs_dict['SFA'], v_roop, now - timedelta(days=4), 2, 2, Match.Status.FINALIZED, True, 'Matchday 2: Thrilling top-of-the-table clash ending in a pulsating 2-2 deadlock.'),
-            (clubs_dict['TSC'], clubs_dict['CTSC'], v_jiwaji, now - timedelta(days=2), 2, 1, Match.Status.FINALIZED, True, 'Matchday 2: Tansen SC bounces back with late second-half winner.'),
-            
-            # Upcoming matches
-            (clubs_dict['GCFC'], clubs_dict['FRFC'], v_roop, now + timedelta(days=2, hours=4), 0, 0, Match.Status.UPCOMING, False, 'Matchday 2: Both teams looking for their first league victory.'),
-            (clubs_dict['GUFC'], clubs_dict['CTSC'], v_roop, now + timedelta(days=6, hours=3), 0, 0, Match.Status.UPCOMING, False, 'Matchday 3 fixture.'),
-            (clubs_dict['SFA'], clubs_dict['FRFC'], v_lnupe, now + timedelta(days=8, hours=4), 0, 0, Match.Status.UPCOMING, False, 'Matchday 3 fixture.'),
+            (clubs_dict['GUFC'], clubs_dict['TSC'], v_roop, now - timedelta(days=12), 3, 1, Match.Status.FINALIZED, True, 'Matchday 1: Gwalior United dominating midfield possession.'),
+            (clubs_dict['SFA'], clubs_dict['GCFC'], v_lnupe, now - timedelta(days=10), 2, 0, Match.Status.FINALIZED, True, 'Matchday 1: Clinical counter-attacking display by Scindia FA.'),
+            (clubs_dict['CTSC'], clubs_dict['FRFC'], v_railway, now - timedelta(days=7), 1, 1, Match.Status.FINALIZED, True, 'Matchday 1: Hard-fought draw at Padav grounds.'),
+            (clubs_dict['GUFC'], clubs_dict['SFA'], v_roop, now - timedelta(days=4), 2, 2, Match.Status.FINALIZED, True, 'Matchday 2: Thrilling top-of-the-table clash ending in a 2-2 deadlock.'),
+            (clubs_dict['TSC'], clubs_dict['CTSC'], v_jiwaji, now - timedelta(days=2), 2, 1, Match.Status.FINALIZED, True, 'Matchday 2: Tansen SC late winner.'),
+            (clubs_dict['GCFC'], clubs_dict['FRFC'], v_roop, now + timedelta(days=2, hours=4), 0, 0, Match.Status.UPCOMING, False, 'Matchday 2 upcoming fixture.'),
         ]
 
         for home, away, ven, match_time, hscore, ascore, mstatus, verified, rpt in matches_data:
-            m, _ = Match.objects.update_or_create(
+            Match.objects.update_or_create(
                 competition=comp_senior,
                 home_team=home,
                 away_team=away,
@@ -260,169 +256,66 @@ class Command(BaseCommand):
                 }
             )
 
-        # Recalculate standings for Senior League
         recalculate_competition_standings(comp_senior.id)
-        self.stdout.write(self.style.SUCCESS('  [Competitions] Competitions, fixtures & live standings calculated.'))
 
-        # 11. News Categories and Articles
+        # 11. News Articles
         cat_tourn, _ = NewsCategory.objects.get_or_create(name='Tournament Updates', defaults={'slug': 'tournament-updates'})
         cat_grass, _ = NewsCategory.objects.get_or_create(name='Grassroots & Youth', defaults={'slug': 'grassroots-youth'})
-        cat_notice, _ = NewsCategory.objects.get_or_create(name='Official Circulars', defaults={'slug': 'official-circulars'})
-        cat_tech_news, _ = NewsCategory.objects.get_or_create(name='Coaching & Refereeing', defaults={'slug': 'coaching-refereeing'})
 
-        news_data = [
-            ("Gwalior United and Scindia FA Share Spoils in Dramatic 2-2 Draw",
-             "A packed Captain Roop Singh Stadium witnessed four goals as league leaders Gwalior United and Scindia FA played out a thrilling encounter.",
-             '''<p>In what was hailed as the match of the season so far, <strong>Gwalior United FC</strong> and <strong>Scindia Football Academy</strong> shared points following an exhilarating 2-2 draw under floodlights at Captain Roop Singh Stadium.</p>
-<p>United striker Aryan Sharma opened the scoring in the 14th minute with a thunderous volley from outside the penalty box. Scindia FA responded before half-time through a composed penalty by captain Rohan Gupta.</p>
-<p>The second half saw relentless end-to-end action, with both goalkeepers producing stunning saves. GDFA President commended both teams for an exemplary display of technical football and sportsman spirit.</p>''',
-             cat_tourn, True, "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80"),
-
-            ("GDFA Announces Sub-Junior Under-15 Talent Hunt Trials at LNUPE",
-             "Young footballers across Gwalior district are invited to register for comprehensive state championship scouting trials starting next week.",
-             '''<p>The Gwalior District Football Association has officially published the schedule for the 2026 Sub-Junior Under-15 District Scouting Trials, which will be hosted at the LNUPE Football Stadium.</p>
-<p>The selection committee, headed by Technical Director Vikram Rathore, will scout players born between 1st January 2011 and 31st December 2013 to form the official Gwalior District Squad for the upcoming Madhya Pradesh Inter-District Championship.</p>
-<p>Interested candidates must submit their birth certificate, school verification letter, and register via the GDFA digital portal under the Get Involved section.</p>''',
-             cat_grass, True, "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=800&q=80"),
-
-            ("AIFF 'D' License Coaching Certification Course to be Hosted in Gwalior",
-             "GDFA partners with Madhya Pradesh Football Association to conduct official coaching educator clinics for 24 district candidates.",
-             '''<p>Aspiring coaches across Gwalior, Chambal and northern Madhya Pradesh will have the opportunity to earn their AIFF 'D' License qualification this March, announced GDFA Honorary General Secretary Manoj Sharma.</p>
-<p>The 6-day intensive course covers modern grassroots pedagogy, child safeguarding, session planning, and practical pitch assessments conducted by an AIFF Lead Coach Educator.</p>''',
-             cat_tech_news, False, "https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=800&q=80"),
-
-            ("Mandatory AIFF CRS Player Registration Circular for 2026 Season",
-             "All affiliated clubs are directed to complete digital player verification on the central registration portal before the transfer deadline.",
-             '''<p>GDFA Secretariat has issued an official circular reminding all district clubs that only players with verified AIFF CRS (Central Registration System) identification numbers are eligible for official tournament rosters.</p>
-<p>Clubs failing to upload player clearance documents by the deadline will forfeit points in upcoming fixtures. Official circular documents are available in the GDFA Documents repository.</p>''',
-             cat_notice, False, "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80"),
-        ]
-
-        for title, summary, body, category, feat, cover_url in news_data:
-            NewsArticle.objects.update_or_create(
-                title=title,
-                defaults={
-                    'summary': summary,
-                    'content': body,
-                    'category': category,
-                    'is_featured': feat,
-                    'cover_image_url': cover_url,
-                    'status': NewsArticle.Status.PUBLISHED,
-                    'published_at': now - timedelta(days=2),
-                    'author_name': 'GDFA Media Bureau'
-                }
-            )
-        self.stdout.write(self.style.SUCCESS('  [News] Published articles seeded.'))
-
-        # 12. Media Gallery & Albums
-        album_league, _ = GalleryAlbum.objects.update_or_create(
-            title='Senior District League 2025-26 Matchday Action',
+        NewsArticle.objects.update_or_create(
+            title="Gwalior United and Scindia FA Share Spoils in Dramatic 2-2 Draw",
             defaults={
-                'category': GalleryAlbum.Category.LEAGUES,
-                'description': 'High-octane football moments, goals and celebration photographs from Captain Roop Singh Stadium.',
-                'cover_image_url': 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80',
-                'event_date': now.date()
+                'summary': "A packed Captain Roop Singh Stadium witnessed four goals as league leaders Gwalior United and Scindia FA played out a thrilling encounter.",
+                'content': "<p>High octane football action under floodlights at Captain Roop Singh Stadium.</p>",
+                'category': cat_tourn,
+                'is_featured': True,
+                'cover_image_url': "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80",
+                'status': NewsArticle.Status.PUBLISHED,
+                'published_at': now - timedelta(days=2),
+                'author_name': 'GDFA Media Bureau'
             }
         )
 
-        album_grass, _ = GalleryAlbum.objects.update_or_create(
-            title='Grassroots Youth Training Festival at LNUPE',
+        NewsArticle.objects.update_or_create(
+            title="GDFA Announces Sub-Junior Under-15 Talent Hunt Trials at LNUPE",
             defaults={
-                'category': GalleryAlbum.Category.TRAINING,
-                'description': 'Over 150 young boys and girls participating in fun drills, mini matches and skill challenges.',
-                'cover_image_url': 'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=800&q=80',
-                'event_date': (now - timedelta(days=15)).date()
+                'summary': "Young footballers across Gwalior district are invited to register for comprehensive state championship scouting trials.",
+                'content': "<p>Open selection trials for boys and girls born 2011 to 2013 at LNUPE Stadium.</p>",
+                'category': cat_grass,
+                'is_featured': True,
+                'cover_image_url': "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=800&q=80",
+                'status': NewsArticle.Status.PUBLISHED,
+                'published_at': now - timedelta(days=3),
+                'author_name': 'GDFA Media Bureau'
             }
         )
 
-        assets_data = [
-            (album_league, "Opening Matchday Ceremony", "Captain Roop Singh Stadium packed with football enthusiasts.", "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=800&q=80"),
-            (album_league, "Gwalior United Midfield Battle", "Tackle and interception during United vs Tansen SC.", "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=80"),
-            (album_grass, "Under-13 Ball Control Drill", "Grassroots participants practicing agility and close dribbling.", "https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=800&q=80"),
-            (album_grass, "Coach Demonstration Session", "AFC instructor guiding coaches on positional play.", "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=80"),
-        ]
-        for alb, atitle, cap, f_url in assets_data:
-            MediaAsset.objects.get_or_create(album=alb, title=atitle, defaults={'caption': cap, 'file_url': f_url, 'asset_type': MediaAsset.AssetType.IMAGE})
+        # 12. Documents & Circulars
+        Document.objects.update_or_create(
+            title="GDFA Senior Division League Competition Regulations 2025-26",
+            defaults={
+                'category': Document.Category.REGULATION,
+                'description': "Complete official handbook detailing competition rules and tie-breakers.",
+                'file_size': "1.8 MB",
+                'version': "2.1",
+                'issue_date': now.date() - timedelta(days=10),
+                'file_url': 'https://www.the-aiff.com/media/uploads/2023/07/AIFF-Constitution-2023.pdf'
+            }
+        )
 
-        # 13. Downloadable Official Documents
-        docs_data = [
-            ("GDFA Senior Division League Competition Regulations 2025-26", Document.Category.REGULATION, "Complete official handbook detailing competition structure, disciplinary sanctions, substitutions, and tie-breaker guidelines.", "1.8 MB", "2.1"),
-            ("Circular 04/2026: AIFF CRS Central Player Registration Protocols", Document.Category.CIRCULAR, "Guidelines for clubs on registering domestic and amateur district players before season deadlines.", "420 KB", "1.0"),
-            ("Club Affiliation & Annual Accreditation Renewal Form 2026-27", Document.Category.AFFILIATION_FORM, "Official documentation template required for all football clubs and academies seeking GDFA affiliation.", "850 KB", "3.0"),
-            ("GDFA Annual Audited Financial & Activity Report 2024-25", Document.Category.REPORT, "Comprehensive statement of association accounts, grant allocation, grassroots expenditure and competition review.", "3.2 MB", "1.0"),
-            ("Constitution & Governance Charter of Gwalior District Football Association", Document.Category.POLICY, "Approved memorandum of association and registered bylaws governing GDFA.", "2.4 MB", "4.0"),
-        ]
-
-        for dtitle, dcat, ddesc, dsize, dver in docs_data:
-            Document.objects.update_or_create(
-                title=dtitle,
-                defaults={
-                    'category': dcat,
-                    'description': ddesc,
-                    'file_size': dsize,
-                    'version': dver,
-                    'issue_date': now.date() - timedelta(days=10),
-                    'file_url': 'https://www.the-aiff.com/media/uploads/2023/07/AIFF-Constitution-2023.pdf'
-                }
-            )
-        self.stdout.write(self.style.SUCCESS('  [Documents] Downloadable PDFs & circulars seeded.'))
-
-        # 14. Sponsors and Partners
-        sponsors_data = [
-            ("Madhya Pradesh Tourism", Sponsor.Tier.TITLE, "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=300&q=80", "https://www.mptourism.com", 1),
-            ("Gwalior Smart City Development Corp", Sponsor.Tier.PRINCIPAL, "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?auto=format&fit=crop&w=300&q=80", "https://gwalior.nic.in", 2),
-            ("Nivia Sports India", Sponsor.Tier.OFFICIAL, "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80", "https://niviasports.com", 3),
-            ("LNUPE Gwalior Sports Foundation", Sponsor.Tier.GRASSROOTS, "https://images.unsplash.com/photo-1517649763962-0c623266ddc0?auto=format&fit=crop&w=300&q=80", "https://lnupe.edu.in", 4),
-        ]
-        for sname, stier, slogourl, sweb, sorder in sponsors_data:
-            Sponsor.objects.update_or_create(
-                name=sname,
-                defaults={'tier': stier, 'logo_url': slogourl, 'website_url': sweb, 'display_order': sorder, 'is_active': True}
-            )
-        self.stdout.write(self.style.SUCCESS('  [Sponsors] Sponsors and partners seeded.'))
-
-        # 15. Sample Enquiries
-        enquiries_data = [
-            (Enquiry.EnquiryType.CLUB_AFFILIATION, "Mahendra Chauhan", "mahendra@morarfc.org", "+91 98260 12345", "Morar United FC", "Application for Club Affiliation 2026", "Our club has maintained active youth squads for 3 years and wishes to apply for formal GDFA affiliation.", Enquiry.Status.PENDING),
-            (Enquiry.EnquiryType.TRIALS_REGISTRATION, "Sunita Mishra", "sunita.mishra@gmail.com", "+91 94250 99881", "St. Paul School Gwalior", "Under-15 District Trials Registration for Son", "Requesting registration slot for my son (DOB 14/05/2011) for the upcoming district talent hunt trials.", Enquiry.Status.REVIEWED),
-            (Enquiry.EnquiryType.GENERAL_CONTACT, "Deepak Verma", "deepak.verma@sportsmp.in", "+91 751 223344", "Madhya Pradesh Sports Directorate", "Inter-District Match Coordination", "Requesting confirmation regarding match dates at Captain Roop Singh Stadium.", Enquiry.Status.RESOLVED),
-        ]
-        for etype, ename, eemail, ephone, eorg, esubj, emsg, estat in enquiries_data:
-            Enquiry.objects.get_or_create(
-                email=eemail,
-                subject=esubj,
-                defaults={
-                    'enquiry_type': etype,
-                    'full_name': ename,
-                    'phone': ephone,
-                    'club_or_organization': eorg,
-                    'message': emsg,
-                    'status': estat
-                }
-            )
-
-        # 16. Sample Initial Audit Logs
+        # 13. Initial Master Audit Log
         AuditLog.objects.create(
             actor_email='admin@gwaliorfootball.org',
             action=AuditLog.Action.LOGIN,
             model_name='User',
             object_repr='admin@gwaliorfootball.org',
-            changes={'note': 'Initial system deployment and configuration'}
-        )
-        AuditLog.objects.create(
-            actor_email='admin@gwaliorfootball.org',
-            action=AuditLog.Action.PUBLISH,
-            model_name='Competition',
-            object_repr='GDFA Senior District Division League 2025-26',
-            changes={'action': 'Published official season schedule'}
+            changes={'note': 'Master Admin initial configuration with single admin access control'}
         )
 
-        self.stdout.write(self.style.SUCCESS('\nSUCCESS: All GDFA demo data seeded successfully!'))
+        self.stdout.write(self.style.SUCCESS('\nSUCCESS: Single Master Admin configured!'))
         self.stdout.write(self.style.NOTICE('''
-Administrative Credentials:
-- Super Admin: admin@gwaliorfootball.org / GdfaAdmin@2026
-- Content Editor: editor@gwaliorfootball.org / EditorPass@2026
-- Competition Manager: competitions@gwaliorfootball.org / CompManager@2026
-- Committee Manager: governance@gwaliorfootball.org / GovManager@2026
-- Auditor: auditor@gwaliorfootball.org / AuditorPass@2026
+Primary Master Admin Credentials:
+- Email: admin@gwaliorfootball.org
+- Password: GdfaAdmin@2026
+- Scope: Full master access over all modules, and ability to grant/revoke admin access to any other user.
 '''))

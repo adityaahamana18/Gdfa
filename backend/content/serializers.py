@@ -83,3 +83,4 @@ class StaticPageSerializer(serializers.ModelSerializer):
     class Meta:
         model = StaticPage
         fields = '__all__'
+

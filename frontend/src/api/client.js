@@ -211,3 +211,4 @@ export const adminUserService = {
   deleteUser: (id) => api.delete(`/users/${id}/`),
   getAuditLogs: (params) => api.get('/audit-logs/', params),
 };
+
