@@ -112,11 +112,11 @@ export const Clubs = () => {
               <div>
                 {/* Header pattern with Logo */}
                 <div className="bg-gradient-to-r from-gdfa-dark to-gdfa-blue p-5 sm:p-6 flex items-center justify-between">
-                  <div className="w-16 h-16 rounded-full bg-white p-2 border-2 border-gdfa-gold shadow-md flex items-center justify-center shrink-0">
+                  <div className="w-16 h-16 rounded-full bg-white p-1 border-2 border-gdfa-gold shadow-md flex items-center justify-center shrink-0 overflow-hidden">
                     <img
                       src={club.effective_logo || club.logo_url}
                       alt={club.name}
-                      className="max-h-full object-contain"
+                      className="w-full h-full object-cover rounded-full"
                     />
                   </div>
                   <Badge variant={club.affiliation_status === 'AFFILIATED' ? 'success' : 'warning'} size="sm">

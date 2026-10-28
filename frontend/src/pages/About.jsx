@@ -79,6 +79,30 @@ export const About = () => {
               )}
             </div>
 
+            {/* Visual Photo Card of GDFA Flag Parade */}
+            <div className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-xs">
+              <div className="relative aspect-[16/9] bg-gdfa-navy overflow-hidden">
+                <img
+                  src="/images/gdfa-flag-parade.jpg"
+                  alt="GDFA Youth March Past with Association Flag"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-5 right-5 text-white">
+                  <span className="text-[11px] font-mono text-gdfa-gold font-bold uppercase tracking-wider block">
+                    Gwalior District Football Association • Official March-Past
+                  </span>
+                  <h4 className="font-heading font-black text-lg sm:text-xl text-white">
+                    Youth Footballers Carrying the GDFA Crest Flag
+                  </h4>
+                </div>
+              </div>
+              <div className="p-4 sm:p-5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+                <span>Ceremonial opening march at Captain Roop Singh Stadium, Gwalior</span>
+                <span className="font-semibold text-gdfa-navy">Estd. 1952</span>
+              </div>
+            </div>
+
             {/* Historical Timeline */}
             <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xs space-y-6">
               <div className="border-b border-slate-100 pb-4">

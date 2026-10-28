@@ -119,7 +119,7 @@ export const Competitions = () => {
               <div>
                 <div className="relative h-48 overflow-hidden bg-slate-900">
                   <img
-                    src={comp.banner_url || 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80'}
+                    src={comp.banner_url || '/images/gdfa-u15-league-banner.jpg'}
                     alt={comp.name}
                     className="w-full h-full object-cover"
                   />

@@ -91,7 +91,7 @@ export const Home = () => {
   const defaultSlide = {
     title: "THE GAME. THE COMMUNITY. THE FUTURE.",
     subtitle: "Governing, developing, and inspiring football excellence across Gwalior district under the charter of MPFA and AIFF since 1952.",
-    effective_image: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1920&q=85",
+    effective_image: "/images/gdfa-u15-league-banner.jpg",
     cta_text: "Explore Competitions",
     cta_url: "/competitions"
   };
@@ -676,11 +676,11 @@ export const Home = () => {
                 key={c.id}
                 className="bg-white rounded-2xl p-5 text-center border border-slate-200 card-hover flex flex-col items-center justify-between shadow-xs"
               >
-                <div className="w-16 h-16 rounded-full bg-slate-50 border border-slate-100 p-2.5 mb-3 flex items-center justify-center shrink-0">
+                <div className="w-16 h-16 rounded-full bg-slate-50 border border-slate-200 p-1 mb-3 flex items-center justify-center shrink-0 overflow-hidden shadow-2xs">
                   <img
                     src={c.effective_logo || c.logo_url}
                     alt={c.name}
-                    className="max-h-full object-contain"
+                    className="w-full h-full object-cover rounded-full"
                   />
                 </div>
                 <div className="w-full">
@@ -735,7 +735,7 @@ export const Home = () => {
                 <div>
                   <div className="relative aspect-[4/3] bg-gdfa-navy overflow-hidden">
                     <img
-                      src={album.cover_image_url || 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80'}
+                      src={album.cover_image_url || '/images/gdfa-flag-parade.jpg'}
                       alt={album.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
