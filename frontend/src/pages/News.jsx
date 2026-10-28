@@ -129,13 +129,13 @@ export const News = () => {
           </div>
 
           <div className="relative w-full md:w-72">
-            <Search size={16} className="absolute left-3.5 top-3 text-slate-400" />
+            <Search size={16} className="absolute left-3.5 top-3.5 text-slate-400" />
             <input
               type="text"
               placeholder="Search news & circulars..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 text-xs sm:text-sm rounded-xl pl-10 pr-4 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
+              className="w-full bg-slate-50 border border-slate-200 text-base sm:text-sm rounded-xl pl-10 pr-4 py-3 sm:py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
             />
           </div>
         </div>

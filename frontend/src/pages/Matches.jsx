@@ -12,6 +12,7 @@ export const Matches = () => {
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [selectedCompId, setSelectedCompId] = useState('');
   const [loading, setLoading] = useState(true);
+  const [expandedClubId, setExpandedClubId] = useState(null);
 
   useEffect(() => {
     Promise.all([
@@ -248,13 +249,118 @@ export const Matches = () => {
           </div>
 
           <div className="bg-white rounded-3xl shadow-xs border border-slate-200 overflow-hidden">
-            {/* Mobile swipe banner */}
-            <div className="sm:hidden bg-slate-50 px-4 py-2 text-[11px] text-slate-500 font-semibold border-b border-slate-200 flex items-center justify-between">
-              <span>Swipe table horizontally for full record</span>
-              <span className="text-gdfa-red font-bold">⇄</span>
+            {/* 1. Mobile-Native Standings List (Visible strictly on mobile screens < 640px) */}
+            <div className="block sm:hidden divide-y divide-slate-100">
+              <div className="bg-slate-900 text-white p-3.5 flex items-center justify-between text-xs font-heading font-black uppercase tracking-wider">
+                <span>Club Ranking</span>
+                <span className="text-gdfa-gold">P / GD / PTS</span>
+              </div>
+
+              {standings.map((row) => {
+                const isExpanded = expandedClubId === row.id;
+                return (
+                  <div key={row.id} className="p-3.5 bg-white transition hover:bg-slate-50">
+                    <div 
+                      onClick={() => setExpandedClubId(isExpanded ? null : row.id)}
+                      className="flex items-center justify-between gap-3 cursor-pointer select-none"
+                    >
+                      {/* Left: Position & Club */}
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className={`w-7 h-7 rounded-lg text-xs font-black flex items-center justify-center shrink-0 ${
+                          row.position === 1 
+                            ? 'bg-gdfa-gold text-gdfa-navy font-black shadow-xs' 
+                            : row.position <= 3
+                            ? 'bg-slate-100 text-gdfa-navy font-bold'
+                            : 'bg-slate-50 text-slate-500'
+                        }`}>
+                          {row.position}
+                        </span>
+
+                        <img
+                          src={row.club_logo || '/placeholder-club.png'}
+                          alt={row.club_name}
+                          className="w-8 h-8 object-contain rounded-full bg-slate-50 border border-slate-200 p-0.5 shrink-0"
+                        />
+
+                        <div className="min-w-0 truncate">
+                          <span className="font-heading font-black text-xs text-slate-900 block truncate">
+                            {row.club_name}
+                          </span>
+                          <span className="text-[10px] text-slate-400 font-semibold block uppercase">
+                            {row.club_short || 'FC'} • Tap for breakdown
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Right: Summary Metrics Pills */}
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <span className="text-[11px] font-bold text-slate-500 px-2 py-1 rounded-md bg-slate-100">
+                          P:{row.played}
+                        </span>
+                        <span className="text-[11px] font-bold text-slate-600 px-2 py-1 rounded-md bg-slate-100">
+                          {row.goal_difference > 0 ? `+${row.goal_difference}` : row.goal_difference}
+                        </span>
+                        <span className="text-xs font-black text-white px-2.5 py-1 rounded-md bg-gdfa-navy font-mono shadow-2xs">
+                          {row.points} <span className="text-[9px] text-gdfa-gold font-bold">PTS</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Expandable Match Breakdown Drawer */}
+                    {isExpanded && (
+                      <div className="mt-3 pt-3 border-t border-slate-100 bg-slate-50/80 rounded-xl p-3 space-y-2.5 animate-in fade-in duration-150">
+                        <div className="grid grid-cols-4 gap-2 text-center text-xs">
+                          <div className="bg-white p-2 rounded-lg border border-slate-200">
+                            <span className="block text-[10px] text-slate-400 font-bold uppercase">Won</span>
+                            <span className="font-black text-emerald-700">{row.won}</span>
+                          </div>
+                          <div className="bg-white p-2 rounded-lg border border-slate-200">
+                            <span className="block text-[10px] text-slate-400 font-bold uppercase">Drawn</span>
+                            <span className="font-black text-amber-600">{row.drawn}</span>
+                          </div>
+                          <div className="bg-white p-2 rounded-lg border border-slate-200">
+                            <span className="block text-[10px] text-slate-400 font-bold uppercase">Lost</span>
+                            <span className="font-black text-rose-600">{row.lost}</span>
+                          </div>
+                          <div className="bg-white p-2 rounded-lg border border-slate-200">
+                            <span className="block text-[10px] text-slate-400 font-bold uppercase">Goals</span>
+                            <span className="font-bold text-slate-700">{row.goals_for}:{row.goals_against}</span>
+                          </div>
+                        </div>
+
+                        {/* Form Last 5 */}
+                        <div className="flex items-center justify-between pt-1 text-[11px]">
+                          <span className="font-bold text-slate-500 uppercase tracking-wide">Recent Form:</span>
+                          <div className="flex items-center gap-1">
+                            {row.form ? (
+                              row.form.split(',').map((char, i) => (
+                                <span
+                                  key={i}
+                                  className={`w-5 h-5 rounded-xs text-[10px] font-black flex items-center justify-center text-white ${
+                                    char === 'W'
+                                      ? 'bg-emerald-600'
+                                      : char === 'D'
+                                      ? 'bg-amber-500'
+                                      : 'bg-rose-500'
+                                  }`}
+                                >
+                                  {char}
+                                </span>
+                              ))
+                            ) : (
+                              <span className="text-slate-400">-</span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
 
-            <div className="table-scrollable">
+            {/* 2. Desktop Full Table (Visible on sm: 640px and up) */}
+            <div className="hidden sm:block table-scrollable">
               <table className="w-full text-left text-xs sm:text-sm min-w-[620px] sm:min-w-full">
                 <thead className="bg-slate-900 text-white font-heading font-bold uppercase text-[10px] tracking-wider">
                   <tr>

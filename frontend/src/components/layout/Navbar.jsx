@@ -8,6 +8,7 @@ import { useAuth } from '../../context/AuthContext';
 
 export const Navbar = ({ settings }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileAccordion, setMobileAccordion] = useState(null); // 'about' | 'competitions' | 'media' | null
   const [activeDropdown, setActiveDropdown] = useState(null); // 'about' | 'competitions' | 'technical' | 'media' | null
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
@@ -22,10 +23,23 @@ export const Navbar = ({ settings }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'auto';
+    }
+    return () => {
+      document.body.style.overflow = 'auto';
+    };
+  }, [mobileMenuOpen]);
+
   // Close menus on route change or Escape
   useEffect(() => {
     setMobileMenuOpen(false);
     setActiveDropdown(null);
+    setMobileAccordion(null);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -322,12 +336,14 @@ export const Navbar = ({ settings }) => {
               </Link>
             </nav>
 
-            {/* Mobile Hamburger Button */}
+            {/* Mobile Hamburger Button (Accessible 48px touch target) */}
             <div className="flex lg:hidden shrink-0">
               <button
+                type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 rounded-lg text-slate-700 hover:bg-slate-100 transition focus:outline-hidden"
+                className="w-11 h-11 rounded-xl text-slate-800 hover:bg-slate-100 flex items-center justify-center transition focus:outline-hidden active:scale-95 border border-slate-200 shadow-2xs"
                 aria-label="Toggle navigation menu"
+                aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? <X size={26} className="text-gdfa-red" /> : <Menu size={26} className="text-gdfa-navy" />}
               </button>
@@ -336,147 +352,294 @@ export const Navbar = ({ settings }) => {
         </div>
       </div>
 
-      {/* 3. Mobile Navigation Drawer */}
+      {/* 3. Mobile Navigation Full Drawer Experience */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-gdfa-border px-4 pt-3 pb-8 space-y-3 shadow-2xl animate-in slide-in-from-top-2 duration-200 max-h-[85vh] overflow-y-auto">
-          {/* Quick primary actions */}
-          <div className="grid grid-cols-2 gap-2 pb-2 border-b border-slate-100">
-            <Link
-              to="/get-involved"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-center bg-gdfa-red text-white text-xs font-extrabold uppercase tracking-wider py-2.5 rounded-sm shadow-xs"
-            >
-              Get Involved (Trials)
-            </Link>
-            <Link
-              to="/matches"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-center bg-gdfa-navy text-white text-xs font-extrabold uppercase tracking-wider py-2.5 rounded-sm shadow-xs"
-            >
-              Match Center
-            </Link>
-          </div>
+        <div className="lg:hidden fixed inset-0 z-50 overflow-hidden animate-in fade-in duration-200">
+          {/* Backdrop Blur Overlay */}
+          <div 
+            className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
+          />
 
-          {/* Links list */}
-          <div className="space-y-1 text-xs font-bold uppercase tracking-wider divide-y divide-slate-100">
-            <div className="pt-1">
-              <Link
-                to="/"
+          {/* Slide-out Drawer Panel */}
+          <div className="fixed top-0 right-0 bottom-0 w-[90vw] max-w-sm sm:max-w-md bg-white shadow-2xl flex flex-col z-50 animate-in slide-in-from-right duration-250">
+            {/* Drawer Header */}
+            <div className="bg-gdfa-navy text-white p-4 flex items-center justify-between border-b-2 border-gdfa-red shrink-0">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-white p-0.5 flex items-center justify-center shrink-0">
+                  <img src="/logo.png" alt="GDFA" className="w-full h-full object-contain" />
+                </div>
+                <div>
+                  <span className="font-heading font-black text-xs uppercase tracking-wide block leading-tight text-white">
+                    GDFA Navigation
+                  </span>
+                  <span className="text-[10px] text-gdfa-gold font-bold uppercase tracking-wider block">
+                    District Federation
+                  </span>
+                </div>
+              </div>
+              <button
+                type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className={`block px-3 py-2.5 rounded-lg transition ${
-                  isActive('/') && location.pathname === '/' ? 'text-gdfa-red bg-red-50' : 'text-slate-800 hover:bg-slate-50'
-                }`}
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-gdfa-red text-white flex items-center justify-center transition active:scale-95"
+                aria-label="Close navigation menu"
               >
-                Home
-              </Link>
+                <X size={20} />
+              </button>
             </div>
 
-            <div className="pt-2">
-              <span className="px-3 text-[10px] text-slate-400 font-black tracking-widest block mb-1">
-                ABOUT FEDERATION
-              </span>
+            {/* Quick Touch Action Pills */}
+            <div className="p-3 bg-slate-50 border-b border-slate-200 grid grid-cols-2 gap-2 shrink-0">
               <Link
-                to="/about"
+                to="/get-involved"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-slate-800 hover:text-gdfa-red transition"
+                className="flex items-center justify-center gap-1.5 text-center bg-gdfa-red active:bg-gdfa-crimson text-white text-xs font-black uppercase tracking-wider py-3 px-2 rounded-xl shadow-xs transition"
               >
-                Association History & Mission
-              </Link>
-              <Link
-                to="/governance"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-slate-800 hover:text-gdfa-red transition"
-              >
-                Executive Committee & Governance
-              </Link>
-              <Link
-                to="/constitution"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-slate-800 hover:text-gdfa-red transition"
-              >
-                Constitution & Policies
-              </Link>
-            </div>
-
-            <div className="pt-2">
-              <span className="px-3 text-[10px] text-slate-400 font-black tracking-widest block mb-1">
-                FOOTBALL COMPETITIONS
-              </span>
-              <Link
-                to="/competitions"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-slate-800 hover:text-gdfa-red transition"
-              >
-                Tournaments & Leagues
+                <Sparkles size={14} />
+                <span>Trials Entry</span>
               </Link>
               <Link
                 to="/matches"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-slate-800 hover:text-gdfa-red transition"
+                className="flex items-center justify-center gap-1.5 text-center bg-gdfa-navy active:bg-slate-800 text-white text-xs font-black uppercase tracking-wider py-3 px-2 rounded-xl shadow-xs transition"
               >
-                Fixtures, Results & Standings
+                <Trophy size={14} className="text-gdfa-gold" />
+                <span>Match Center</span>
               </Link>
+            </div>
+
+            {/* Scrollable Navigation Body */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-2 select-none overscroll-contain">
+              {/* Home */}
+              <Link
+                to="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center justify-between p-3.5 rounded-xl font-heading font-black text-xs uppercase tracking-wider transition ${
+                  isActive('/') && location.pathname === '/'
+                    ? 'bg-red-50 text-gdfa-red border border-red-200'
+                    : 'text-slate-800 hover:bg-slate-50 border border-slate-100'
+                }`}
+              >
+                <span>Home</span>
+                <ArrowRight size={14} className="text-slate-400" />
+              </Link>
+
+              {/* Accordion 1: About Federation */}
+              <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                <button
+                  type="button"
+                  onClick={() => setMobileAccordion(mobileAccordion === 'about' ? null : 'about')}
+                  className="w-full flex items-center justify-between p-3.5 text-xs font-heading font-black uppercase tracking-wider text-slate-900 bg-slate-50/70 hover:bg-slate-100 transition"
+                >
+                  <span className="flex items-center gap-2">
+                    <Shield size={15} className="text-gdfa-red" />
+                    <span>About Federation</span>
+                  </span>
+                  <ChevronDown
+                    size={16}
+                    className={`transition-transform duration-200 text-slate-500 ${
+                      mobileAccordion === 'about' ? 'rotate-180 text-gdfa-red' : ''
+                    }`}
+                  />
+                </button>
+                {mobileAccordion === 'about' && (
+                  <div className="p-2 space-y-1 bg-white border-t border-slate-100 animate-in fade-in duration-150">
+                    <Link
+                      to="/about"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition"
+                    >
+                      <span className="block text-slate-900">Overview & Heritage</span>
+                      <span className="block text-[10px] text-slate-400 font-normal">70+ years of Gwalior football history</span>
+                    </Link>
+                    <Link
+                      to="/governance"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
+                    >
+                      <span className="block text-slate-900">Executive Committee</span>
+                      <span className="block text-[10px] text-slate-400 font-normal">Official leadership council</span>
+                    </Link>
+                    <Link
+                      to="/constitution"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
+                    >
+                      <span className="block text-slate-900">Constitution & Bylaws</span>
+                      <span className="block text-[10px] text-slate-400 font-normal">Statutory rules and codes</span>
+                    </Link>
+                  </div>
+                )}
+              </div>
+
+              {/* Accordion 2: Competitions & Matches */}
+              <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                <button
+                  type="button"
+                  onClick={() => setMobileAccordion(mobileAccordion === 'competitions' ? null : 'competitions')}
+                  className="w-full flex items-center justify-between p-3.5 text-xs font-heading font-black uppercase tracking-wider text-slate-900 bg-slate-50/70 hover:bg-slate-100 transition"
+                >
+                  <span className="flex items-center gap-2">
+                    <Trophy size={15} className="text-gdfa-gold" />
+                    <span>Competitions & Leagues</span>
+                  </span>
+                  <ChevronDown
+                    size={16}
+                    className={`transition-transform duration-200 text-slate-500 ${
+                      mobileAccordion === 'competitions' ? 'rotate-180 text-gdfa-red' : ''
+                    }`}
+                  />
+                </button>
+                {mobileAccordion === 'competitions' && (
+                  <div className="p-2 space-y-1 bg-white border-t border-slate-100 animate-in fade-in duration-150">
+                    <Link
+                      to="/competitions"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition"
+                    >
+                      <span className="block text-slate-900">Tournaments Directory</span>
+                      <span className="block text-[10px] text-slate-400 font-normal">Senior division, cups & youth leagues</span>
+                    </Link>
+                    <Link
+                      to="/matches"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
+                    >
+                      <span className="block text-slate-900">Fixtures & Live Scores</span>
+                      <span className="block text-[10px] text-slate-400 font-normal">Official match reports & results</span>
+                    </Link>
+                    <Link
+                      to="/matches"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
+                    >
+                      <span className="block text-slate-900">Official Standings</span>
+                      <span className="block text-[10px] text-slate-400 font-normal">Points tables and tie-break records</span>
+                    </Link>
+                  </div>
+                )}
+              </div>
+
+              {/* Clubs Link */}
               <Link
                 to="/clubs"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-slate-800 hover:text-gdfa-red transition"
+                className={`flex items-center justify-between p-3.5 rounded-xl font-heading font-black text-xs uppercase tracking-wider transition ${
+                  isActive('/clubs')
+                    ? 'bg-red-50 text-gdfa-red border border-red-200'
+                    : 'text-slate-800 hover:bg-slate-50 border border-slate-200'
+                }`}
               >
-                Affiliated Clubs Directory
+                <span className="flex items-center gap-2">
+                  <Users size={15} className="text-gdfa-blue" />
+                  <span>Affiliated Clubs</span>
+                </span>
+                <ArrowRight size={14} className="text-slate-400" />
               </Link>
+
+              {/* Match Officials */}
               <Link
                 to="/officials"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-slate-800 hover:text-gdfa-red transition"
+                className={`flex items-center justify-between p-3.5 rounded-xl font-heading font-black text-xs uppercase tracking-wider transition ${
+                  isActive('/officials')
+                    ? 'bg-red-50 text-gdfa-red border border-red-200'
+                    : 'text-slate-800 hover:bg-slate-50 border border-slate-200'
+                }`}
               >
-                Accredited Coaches & Referees
+                <span className="flex items-center gap-2">
+                  <Award size={15} className="text-gdfa-navy" />
+                  <span>Officials & Trials</span>
+                </span>
+                <ArrowRight size={14} className="text-slate-400" />
               </Link>
-            </div>
 
-            <div className="pt-2">
-              <span className="px-3 text-[10px] text-slate-400 font-black tracking-widest block mb-1">
-                MEDIA & RESOURCES
-              </span>
-              <Link
-                to="/news"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-slate-800 hover:text-gdfa-red transition"
-              >
-                Press Releases & Circulars
-              </Link>
-              <Link
-                to="/gallery"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-slate-800 hover:text-gdfa-red transition"
-              >
-                Visual Highlights & Gallery
-              </Link>
-              <Link
-                to="/documents"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-slate-800 hover:text-gdfa-red transition"
-              >
-                Official Documents & Forms
-              </Link>
+              {/* Accordion 3: Media & Press */}
+              <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                <button
+                  type="button"
+                  onClick={() => setMobileAccordion(mobileAccordion === 'media' ? null : 'media')}
+                  className="w-full flex items-center justify-between p-3.5 text-xs font-heading font-black uppercase tracking-wider text-slate-900 bg-slate-50/70 hover:bg-slate-100 transition"
+                >
+                  <span className="flex items-center gap-2">
+                    <FileText size={15} className="text-gdfa-red" />
+                    <span>Media & Documents</span>
+                  </span>
+                  <ChevronDown
+                    size={16}
+                    className={`transition-transform duration-200 text-slate-500 ${
+                      mobileAccordion === 'media' ? 'rotate-180 text-gdfa-red' : ''
+                    }`}
+                  />
+                </button>
+                {mobileAccordion === 'media' && (
+                  <div className="p-2 space-y-1 bg-white border-t border-slate-100 animate-in fade-in duration-150">
+                    <Link
+                      to="/news"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition"
+                    >
+                      <span className="block text-slate-900">Press Releases & News</span>
+                      <span className="block text-[10px] text-slate-400 font-normal">Official association updates</span>
+                    </Link>
+                    <Link
+                      to="/gallery"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
+                    >
+                      <span className="block text-slate-900">Photo & Video Gallery</span>
+                      <span className="block text-[10px] text-slate-400 font-normal">8-photo ceremony showcase archives</span>
+                    </Link>
+                    <Link
+                      to="/documents"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
+                    >
+                      <span className="block text-slate-900">Official Circulars</span>
+                      <span className="block text-[10px] text-slate-400 font-normal">Download guidelines & entry forms</span>
+                    </Link>
+                  </div>
+                )}
+              </div>
+
+              {/* Contact Link */}
               <Link
                 to="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-slate-800 hover:text-gdfa-red transition"
+                className={`flex items-center justify-between p-3.5 rounded-xl font-heading font-black text-xs uppercase tracking-wider transition ${
+                  isActive('/contact')
+                    ? 'bg-red-50 text-gdfa-red border border-red-200'
+                    : 'text-slate-800 hover:bg-slate-50 border border-slate-200'
+                }`}
               >
-                Contact Secretariat
+                <span className="flex items-center gap-2">
+                  <Phone size={15} className="text-gdfa-red" />
+                  <span>Contact Secretariat</span>
+                </span>
+                <ArrowRight size={14} className="text-slate-400" />
               </Link>
             </div>
-          </div>
 
-          {/* Portal link footer */}
-          <div className="pt-3 border-t border-slate-200">
-            <Link
-              to={isAuthenticated ? '/admin-portal' : '/admin-portal/login'}
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 bg-gdfa-navy text-white text-xs font-black uppercase tracking-wider py-3 rounded-sm shadow-xs"
-            >
-              <Lock size={14} className="text-gdfa-gold" />
-              <span>{isAuthenticated ? 'Master Admin Console' : 'Official Portal Login'}</span>
-            </Link>
+            {/* Bottom Helplines & Admin Access Bar */}
+            <div className="p-4 bg-slate-50 border-t border-slate-200 space-y-2.5 shrink-0">
+              <a
+                href={`tel:${settings?.phone || '+917512448890'}`}
+                className="w-full flex items-center justify-center gap-2 bg-white text-slate-700 hover:text-gdfa-navy border border-slate-200 text-xs font-extrabold uppercase tracking-wider py-3 rounded-xl transition shadow-2xs active:scale-98"
+              >
+                <Phone size={14} className="text-gdfa-red" />
+                <span>Call Helpline: {settings?.phone || '+91 751 244 8890'}</span>
+              </a>
+
+              <Link
+                to={isAuthenticated ? '/admin-portal' : '/admin-portal/login'}
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full flex items-center justify-center gap-2 bg-gdfa-navy active:bg-slate-800 text-white text-xs font-black uppercase tracking-wider py-3.5 rounded-xl shadow-xs transition active:scale-98"
+              >
+                <Lock size={14} className="text-gdfa-gold" />
+                <span>{isAuthenticated ? 'Master Admin Console' : 'Official Portal Login'}</span>
+              </Link>
+            </div>
           </div>
         </div>
       )}

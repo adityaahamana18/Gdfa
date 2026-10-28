@@ -210,10 +210,11 @@ export const Contact = () => {
                       type="text"
                       name="full_name"
                       required
+                      autoComplete="name"
                       value={formData.full_name}
                       onChange={handleChange}
                       placeholder="e.g. Anand Kumar"
-                      className="w-full bg-slate-50 border border-slate-200 text-sm rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
+                      className="w-full bg-slate-50 border border-slate-200 text-base sm:text-sm rounded-xl px-4 py-3.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
                     />
                   </div>
 
@@ -225,10 +226,12 @@ export const Contact = () => {
                       type="email"
                       name="email"
                       required
+                      inputMode="email"
+                      autoComplete="email"
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="e.g. anand@example.com"
-                      className="w-full bg-slate-50 border border-slate-200 text-sm rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
+                      className="w-full bg-slate-50 border border-slate-200 text-base sm:text-sm rounded-xl px-4 py-3.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
                     />
                   </div>
                 </div>
@@ -242,10 +245,12 @@ export const Contact = () => {
                       type="tel"
                       name="phone"
                       required
+                      inputMode="tel"
+                      autoComplete="tel"
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="e.g. +91 94250 12345"
-                      className="w-full bg-slate-50 border border-slate-200 text-sm rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
+                      className="w-full bg-slate-50 border border-slate-200 text-base sm:text-sm rounded-xl px-4 py-3.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
                     />
                   </div>
 
@@ -260,7 +265,7 @@ export const Contact = () => {
                       value={formData.subject}
                       onChange={handleChange}
                       placeholder="e.g. District League Query"
-                      className="w-full bg-slate-50 border border-slate-200 text-sm rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
+                      className="w-full bg-slate-50 border border-slate-200 text-base sm:text-sm rounded-xl px-4 py-3.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
                     />
                   </div>
                 </div>
@@ -276,7 +281,7 @@ export const Contact = () => {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Write your detailed inquiry..."
-                    className="w-full bg-slate-50 border border-slate-200 text-sm rounded-xl px-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
+                    className="w-full bg-slate-50 border border-slate-200 text-base sm:text-sm rounded-xl px-4 py-3.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
                   />
                 </div>
 
@@ -284,7 +289,7 @@ export const Contact = () => {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gdfa-navy hover:bg-gdfa-blue text-white text-xs font-bold uppercase tracking-wider px-8 py-3.5 rounded-xl shadow-md transition disabled:opacity-50"
+                    className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 bg-gdfa-navy hover:bg-gdfa-blue active:scale-98 text-white text-xs font-bold uppercase tracking-wider px-8 py-3.5 rounded-xl shadow-md transition disabled:opacity-50"
                   >
                     <Send size={15} />
                     <span>{submitting ? 'Sending Message...' : 'Send Message'}</span>

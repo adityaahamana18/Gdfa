@@ -144,6 +144,41 @@ export const Home = () => {
   const [heroSlideIdx, setHeroSlideIdx] = useState(0);
   const [gallerySlideIdx, setGallerySlideIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [expandedClubId, setExpandedClubId] = useState(null);
+
+  // Mobile Touch Swipe support for Hero slideshow
+  const [heroTouchStart, setHeroTouchStart] = useState(null);
+  const handleHeroTouchStart = (e) => setHeroTouchStart(e.targetTouches[0].clientX);
+  const handleHeroTouchEnd = (e) => {
+    if (heroTouchStart === null) return;
+    const touchEnd = e.changedTouches[0].clientX;
+    const diff = heroTouchStart - touchEnd;
+    if (diff > 40) {
+      // Swiped left -> next
+      setHeroSlideIdx((prev) => (prev + 1) % tournamentSlides.length);
+    } else if (diff < -40) {
+      // Swiped right -> prev
+      setHeroSlideIdx((prev) => (prev - 1 + tournamentSlides.length) % tournamentSlides.length);
+    }
+    setHeroTouchStart(null);
+  };
+
+  // Mobile Touch Swipe support for Gallery Theater slideshow
+  const [galleryTouchStart, setGalleryTouchStart] = useState(null);
+  const handleGalleryTouchStart = (e) => setGalleryTouchStart(e.targetTouches[0].clientX);
+  const handleGalleryTouchEnd = (e) => {
+    if (galleryTouchStart === null) return;
+    const touchEnd = e.changedTouches[0].clientX;
+    const diff = galleryTouchStart - touchEnd;
+    if (diff > 40) {
+      // Swiped left -> next
+      setGallerySlideIdx((prev) => (prev + 1) % tournamentSlides.length);
+    } else if (diff < -40) {
+      // Swiped right -> prev
+      setGallerySlideIdx((prev) => (prev - 1 + tournamentSlides.length) % tournamentSlides.length);
+    }
+    setGalleryTouchStart(null);
+  };
 
   // Auto-advance for Hero 8-photo slideshow (every 4.5 seconds)
   useEffect(() => {
@@ -235,28 +270,34 @@ export const Home = () => {
             {/* Right Showcase Column: Full, Clear 8-Photo Interactive Slideshow */}
             <div className="lg:col-span-7">
               <div className="bg-white/5 p-2 sm:p-3 rounded-2xl border border-white/15 shadow-2xl backdrop-blur-xs group relative">
-                {/* Image Display Frame */}
-                <div className="rounded-xl overflow-hidden bg-slate-950 flex items-center justify-center relative min-h-[280px] sm:min-h-[400px]">
+                {/* Image Display Frame with Mobile Touch Swipe Gesture */}
+                <div 
+                  className="rounded-xl overflow-hidden bg-slate-950 flex items-center justify-center relative min-h-[260px] sm:min-h-[400px] touch-pan-y select-none"
+                  onTouchStart={handleHeroTouchStart}
+                  onTouchEnd={handleHeroTouchEnd}
+                >
                   <img
                     src={tournamentSlides[heroSlideIdx].image}
                     alt={tournamentSlides[heroSlideIdx].title}
-                    className="w-full h-auto max-h-[500px] object-contain transition-all duration-700"
+                    className="w-full h-auto max-h-[500px] object-contain transition-all duration-700 pointer-events-none"
                   />
 
-                  {/* Previous / Next buttons */}
+                  {/* Previous / Next buttons (Thumb-friendly 44px tap targets) */}
                   <button
+                    type="button"
                     onClick={() => setHeroSlideIdx((prev) => (prev - 1 + tournamentSlides.length) % tournamentSlides.length)}
-                    className="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/80 hover:bg-gdfa-red text-white flex items-center justify-center backdrop-blur-sm transition border border-white/20 shadow-md opacity-85 hover:opacity-100"
+                    className="absolute left-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-gdfa-red active:scale-90 text-white flex items-center justify-center backdrop-blur-sm transition border border-white/20 shadow-md opacity-90 hover:opacity-100 z-10"
                     aria-label="Previous Photo"
                   >
-                    <ChevronLeft size={20} />
+                    <ChevronLeft size={22} />
                   </button>
                   <button
+                    type="button"
                     onClick={() => setHeroSlideIdx((prev) => (prev + 1) % tournamentSlides.length)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/80 hover:bg-gdfa-red text-white flex items-center justify-center backdrop-blur-sm transition border border-white/20 shadow-md opacity-85 hover:opacity-100"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-gdfa-red active:scale-90 text-white flex items-center justify-center backdrop-blur-sm transition border border-white/20 shadow-md opacity-90 hover:opacity-100 z-10"
                     aria-label="Next Photo"
                   >
-                    <ChevronRight size={20} />
+                    <ChevronRight size={22} />
                   </button>
 
                   {/* Top-right Tag Badge */}
@@ -266,9 +307,10 @@ export const Home = () => {
                     </span>
                   </div>
 
-                  {/* Bottom Counter */}
-                  <div className="absolute bottom-3 right-3 bg-slate-900/85 backdrop-blur-sm text-white px-2.5 py-1 rounded-sm font-mono text-[11px] font-bold border border-white/15">
-                    0{heroSlideIdx + 1} / 0{tournamentSlides.length}
+                  {/* Bottom Counter & Swipe hint on mobile */}
+                  <div className="absolute bottom-3 right-3 bg-slate-900/85 backdrop-blur-sm text-white px-2.5 py-1 rounded-sm font-mono text-[11px] font-bold border border-white/15 flex items-center gap-1.5">
+                    <span className="sm:hidden text-[10px] text-gdfa-gold font-sans font-bold">Swipe ⇄</span>
+                    <span>0{heroSlideIdx + 1}/0{tournamentSlides.length}</span>
                   </div>
                 </div>
 
@@ -473,13 +515,118 @@ export const Home = () => {
                 </Link>
               </div>
 
-              {/* Mobile swipe hint */}
-              <div className="sm:hidden bg-slate-50 px-4 py-2 text-[11px] text-slate-500 font-semibold border-b border-slate-200 flex items-center justify-between">
-                <span>Swipe table horizontally for details</span>
-                <span className="text-gdfa-red font-bold">⇄</span>
+              {/* 1. Mobile-Native Standings List (Visible strictly on mobile screens < 640px) */}
+              <div className="block sm:hidden divide-y divide-slate-100">
+                <div className="bg-slate-900 text-white p-3.5 flex items-center justify-between text-xs font-heading font-black uppercase tracking-wider">
+                  <span>Club Ranking</span>
+                  <span className="text-gdfa-gold">P / GD / PTS</span>
+                </div>
+
+                {standings.map((row) => {
+                  const isExpanded = expandedClubId === row.id;
+                  return (
+                    <div key={row.id} className="p-3.5 bg-white transition hover:bg-slate-50">
+                      <div 
+                        onClick={() => setExpandedClubId(isExpanded ? null : row.id)}
+                        className="flex items-center justify-between gap-3 cursor-pointer select-none"
+                      >
+                        {/* Left: Position & Club */}
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span className={`w-7 h-7 rounded-lg text-xs font-black flex items-center justify-center shrink-0 ${
+                            row.position === 1 
+                              ? 'bg-gdfa-gold text-gdfa-navy font-black shadow-xs' 
+                              : row.position <= 3
+                              ? 'bg-slate-100 text-gdfa-navy font-bold'
+                              : 'bg-slate-50 text-slate-500'
+                          }`}>
+                            {row.position}
+                          </span>
+
+                          <img
+                            src={row.club_logo || '/placeholder-club.png'}
+                            alt={row.club_name}
+                            className="w-8 h-8 object-contain rounded-full bg-slate-50 border border-slate-200 p-0.5 shrink-0"
+                          />
+
+                          <div className="min-w-0 truncate">
+                            <span className="font-heading font-black text-xs text-slate-900 block truncate">
+                              {row.club_name}
+                            </span>
+                            <span className="text-[10px] text-slate-400 font-semibold block uppercase">
+                              Tap for match stats
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Right: Summary Metrics Pills */}
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <span className="text-[11px] font-bold text-slate-500 px-2 py-1 rounded-md bg-slate-100">
+                            P:{row.played}
+                          </span>
+                          <span className="text-[11px] font-bold text-slate-600 px-2 py-1 rounded-md bg-slate-100">
+                            {row.goal_difference > 0 ? `+${row.goal_difference}` : row.goal_difference}
+                          </span>
+                          <span className="text-xs font-black text-white px-2.5 py-1 rounded-md bg-gdfa-navy font-mono shadow-2xs">
+                            {row.points} <span className="text-[9px] text-gdfa-gold font-bold">PTS</span>
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Expandable Match Breakdown Drawer */}
+                      {isExpanded && (
+                        <div className="mt-3 pt-3 border-t border-slate-100 bg-slate-50/80 rounded-xl p-3 space-y-2.5 animate-in fade-in duration-150">
+                          <div className="grid grid-cols-4 gap-2 text-center text-xs">
+                            <div className="bg-white p-2 rounded-lg border border-slate-200">
+                              <span className="block text-[10px] text-slate-400 font-bold uppercase">Won</span>
+                              <span className="font-black text-emerald-700">{row.won}</span>
+                            </div>
+                            <div className="bg-white p-2 rounded-lg border border-slate-200">
+                              <span className="block text-[10px] text-slate-400 font-bold uppercase">Drawn</span>
+                              <span className="font-black text-amber-600">{row.drawn}</span>
+                            </div>
+                            <div className="bg-white p-2 rounded-lg border border-slate-200">
+                              <span className="block text-[10px] text-slate-400 font-bold uppercase">Lost</span>
+                              <span className="font-black text-rose-600">{row.lost}</span>
+                            </div>
+                            <div className="bg-white p-2 rounded-lg border border-slate-200">
+                              <span className="block text-[10px] text-slate-400 font-bold uppercase">Goals</span>
+                              <span className="font-bold text-slate-700">{row.goals_for}:{row.goals_against}</span>
+                            </div>
+                          </div>
+
+                          {/* Form Last 5 */}
+                          <div className="flex items-center justify-between pt-1 text-[11px]">
+                            <span className="font-bold text-slate-500 uppercase tracking-wide">Form:</span>
+                            <div className="flex items-center gap-1">
+                              {row.form ? (
+                                row.form.split(',').map((char, i) => (
+                                  <span
+                                    key={i}
+                                    className={`w-5 h-5 rounded-xs text-[10px] font-black flex items-center justify-center text-white ${
+                                      char === 'W'
+                                        ? 'bg-emerald-600'
+                                        : char === 'D'
+                                        ? 'bg-amber-500'
+                                        : 'bg-rose-500'
+                                    }`}
+                                  >
+                                    {char}
+                                  </span>
+                                ))
+                              ) : (
+                                <span className="text-slate-400">-</span>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
 
-              <div className="table-scrollable">
+              {/* 2. Desktop Full Table (Visible on sm: 640px and up) */}
+              <div className="hidden sm:block table-scrollable">
                 <table className="w-full text-left text-xs sm:text-sm min-w-[580px]">
                   <thead className="bg-slate-900 text-white font-heading font-bold uppercase text-[10px] tracking-wider">
                     <tr>
@@ -873,33 +1020,40 @@ export const Home = () => {
 
         {/* Big Theater Showcase Card */}
         <div className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-md">
-          {/* Main Photo Display Area: 100% Full & Clear, Zero Cropping */}
-          <div className="relative bg-slate-950 flex items-center justify-center min-h-[340px] sm:min-h-[480px] lg:min-h-[560px] overflow-hidden group">
+          {/* Main Photo Display Area with Mobile Touch Swipe Gestures */}
+          <div 
+            className="relative bg-slate-950 flex items-center justify-center min-h-[280px] sm:min-h-[480px] lg:min-h-[560px] overflow-hidden group touch-pan-y select-none"
+            onTouchStart={handleGalleryTouchStart}
+            onTouchEnd={handleGalleryTouchEnd}
+          >
             <img
               src={tournamentSlides[gallerySlideIdx].image}
               alt={tournamentSlides[gallerySlideIdx].title}
-              className="w-full h-auto max-h-[560px] object-contain transition-all duration-500"
+              className="w-full h-auto max-h-[560px] object-contain transition-all duration-500 pointer-events-none"
             />
 
-            {/* Previous & Next Navigation Arrows */}
+            {/* Previous & Next Navigation Arrows (44px min tap targets) */}
             <button
+              type="button"
               onClick={() => setGallerySlideIdx((prev) => (prev - 1 + tournamentSlides.length) % tournamentSlides.length)}
-              className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-gdfa-red text-white flex items-center justify-center backdrop-blur-md transition border border-white/20 shadow-xl opacity-85 group-hover:opacity-100"
+              className="absolute left-2.5 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-gdfa-red active:scale-90 text-white flex items-center justify-center backdrop-blur-md transition border border-white/20 shadow-xl opacity-90 group-hover:opacity-100 z-10"
               aria-label="Previous Slide"
             >
               <ChevronLeft size={24} />
             </button>
             <button
+              type="button"
               onClick={() => setGallerySlideIdx((prev) => (prev + 1) % tournamentSlides.length)}
-              className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-gdfa-red text-white flex items-center justify-center backdrop-blur-md transition border border-white/20 shadow-xl opacity-85 group-hover:opacity-100"
+              className="absolute right-2.5 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-gdfa-red active:scale-90 text-white flex items-center justify-center backdrop-blur-md transition border border-white/20 shadow-xl opacity-90 group-hover:opacity-100 z-10"
               aria-label="Next Slide"
             >
               <ChevronRight size={24} />
             </button>
 
-            {/* Slide Index Badge */}
-            <div className="absolute top-4 right-4 bg-slate-900/85 text-white text-xs font-mono font-bold px-3 py-1.5 rounded-sm border border-white/15 backdrop-blur-sm shadow-md">
-              Photo {gallerySlideIdx + 1} of {tournamentSlides.length}
+            {/* Slide Index Badge & Mobile Swipe hint */}
+            <div className="absolute top-4 right-4 bg-slate-900/85 text-white text-xs font-mono font-bold px-3 py-1.5 rounded-sm border border-white/15 backdrop-blur-sm shadow-md flex items-center gap-1.5">
+              <span className="sm:hidden text-[10px] text-gdfa-gold font-sans font-bold">Swipe ⇄</span>
+              <span>Photo {gallerySlideIdx + 1} of {tournamentSlides.length}</span>
             </div>
 
             {/* Category Tag Badge */}
@@ -911,9 +1065,9 @@ export const Home = () => {
           </div>
 
           {/* Caption & Metadata Bar */}
-          <div className="p-5 sm:p-6 bg-white border-t border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="p-4 sm:p-6 bg-white border-t border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
             <div className="space-y-1">
-              <h3 className="font-heading font-black text-slate-900 text-lg sm:text-xl">
+              <h3 className="font-heading font-black text-slate-900 text-base sm:text-xl">
                 {tournamentSlides[gallerySlideIdx].title}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
@@ -925,18 +1079,19 @@ export const Home = () => {
             </div>
           </div>
 
-          {/* 8-Photo Thumbnail Carousel Bar */}
-          <div className="p-4 sm:p-5 bg-slate-50 border-t border-slate-200">
-            <div className="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-3 flex items-center justify-between">
-              <span>Select any photo to preview (8 Official Ceremony Photos):</span>
+          {/* 8-Photo Thumbnail Carousel Bar (Touch horizontal snap scroll on mobile) */}
+          <div className="p-3 sm:p-5 bg-slate-50 border-t border-slate-200">
+            <div className="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-2 sm:mb-3 flex items-center justify-between">
+              <span>Select photo to preview (8 Official Ceremony Photos):</span>
               <span className="text-gdfa-red font-bold">Active: #{gallerySlideIdx + 1}</span>
             </div>
-            <div className="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
+            <div className="flex sm:grid sm:grid-cols-8 gap-2 sm:gap-2.5 overflow-x-auto pb-2 sm:pb-0 scrollbar-none snap-x">
               {tournamentSlides.map((thumb, tIdx) => (
                 <button
                   key={thumb.id}
+                  type="button"
                   onClick={() => setGallerySlideIdx(tIdx)}
-                  className={`relative aspect-[4/3] rounded-xl overflow-hidden border-2 transition transform hover:scale-103 ${
+                  className={`relative shrink-0 w-24 sm:w-auto aspect-[4/3] snap-start rounded-xl overflow-hidden border-2 transition active:scale-95 ${
                     tIdx === gallerySlideIdx
                       ? 'border-gdfa-red ring-2 ring-gdfa-red/30 shadow-md'
                       : 'border-slate-200 opacity-70 hover:opacity-100'

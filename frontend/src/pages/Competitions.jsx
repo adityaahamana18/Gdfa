@@ -227,11 +227,34 @@ export const Competitions = () => {
               {/* Tab 1: Standings */}
               {activeTab === 'standings' && (
                 <div className="space-y-2">
-                  <div className="sm:hidden flex items-center justify-between text-[11px] text-slate-400 font-semibold px-1">
-                    <span>Swipe horizontally for full standings table</span>
-                    <span className="text-gdfa-accent">⇄</span>
+                  {/* Mobile Standings Card List */}
+                  <div className="block sm:hidden divide-y divide-slate-100 rounded-xl border border-slate-200 overflow-hidden">
+                    <div className="bg-slate-900 text-white p-3 flex items-center justify-between text-[11px] font-heading font-black uppercase tracking-wider">
+                      <span>Club Ranking</span>
+                      <span className="text-gdfa-gold">P / GD / PTS</span>
+                    </div>
+                    {compOverview.standings?.map((row) => (
+                      <div key={row.id} className="p-3 bg-white flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className={`w-6 h-6 rounded-md text-[11px] font-black flex items-center justify-center shrink-0 ${
+                            row.position === 1 ? 'bg-gdfa-gold text-gdfa-navy' : 'bg-slate-100 text-slate-700'
+                          }`}>
+                            {row.position}
+                          </span>
+                          <img src={row.club_logo || '/placeholder-club.png'} alt="" className="w-6 h-6 rounded-full object-contain shrink-0" />
+                          <span className="font-bold text-xs text-slate-900 truncate">{row.club_name}</span>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0 text-xs">
+                          <span className="text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded text-[11px]">P:{row.played}</span>
+                          <span className="font-bold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded text-[11px]">{row.goal_difference}</span>
+                          <span className="font-black text-white bg-gdfa-navy px-2 py-0.5 rounded font-mono text-xs">{row.points} PTS</span>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                  <div className="overflow-x-auto rounded-xl border border-slate-200" style={{ WebkitOverflowScrolling: 'touch' }}>
+
+                  {/* Desktop Full Table */}
+                  <div className="hidden sm:block overflow-x-auto rounded-xl border border-slate-200" style={{ WebkitOverflowScrolling: 'touch' }}>
                     <table className="w-full text-left text-xs min-w-[540px]">
                       <thead className="bg-slate-900 text-white font-bold uppercase text-[10px]">
                         <tr>
@@ -285,20 +308,20 @@ export const Competitions = () => {
               {activeTab === 'fixtures' && (
                 <div className="space-y-3">
                   {compOverview.matches?.map((m) => (
-                    <div key={m.id} className="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-                      <div className="flex items-center space-x-3 w-full sm:w-auto justify-between sm:justify-start">
-                        <span className="font-bold text-slate-800 text-sm sm:w-40 text-right truncate">{m.home_team_name}</span>
-                        <span className="font-black text-sm px-3 py-1 bg-white rounded border border-slate-200 text-gdfa-navy">
-                          {m.status === 'UPCOMING' ? 'vs' : `${m.home_score} - ${m.away_score}`}
+                    <div key={m.id} className="bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-bold text-slate-800 text-xs sm:text-sm text-right truncate flex-1">{m.home_team_name}</span>
+                        <span className="font-black text-xs sm:text-sm px-3 py-1 bg-white rounded border border-slate-200 text-gdfa-navy shrink-0 shadow-2xs">
+                          {m.status === 'UPCOMING' ? 'VS' : `${m.home_score} - ${m.away_score}`}
                         </span>
-                        <span className="font-bold text-slate-800 text-sm sm:w-40 truncate">{m.away_team_name}</span>
+                        <span className="font-bold text-slate-800 text-xs sm:text-sm truncate flex-1">{m.away_team_name}</span>
                       </div>
-                      <div className="flex items-center gap-3 text-slate-500">
-                        <span className="flex items-center gap-1">
-                          <MapPin size={11} className="text-gdfa-red" />
-                          {m.venue_name}
+                      <div className="flex items-center justify-between sm:justify-end gap-3 text-slate-500 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200/60">
+                        <span className="flex items-center gap-1 truncate text-[11px]">
+                          <MapPin size={11} className="text-gdfa-red shrink-0" />
+                          <span className="truncate">{m.venue_name}</span>
                         </span>
-                        <span>{new Date(m.scheduled_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
+                        <span className="shrink-0 text-[11px] font-semibold">{new Date(m.scheduled_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
                         <Badge variant={m.status === 'FINALIZED' ? 'success' : m.status === 'LIVE' ? 'live' : 'default'} size="sm">
                           {m.status_display}
                         </Badge>
@@ -310,7 +333,7 @@ export const Competitions = () => {
 
               {/* Tab 3: Clubs */}
               {activeTab === 'clubs' && (
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3">
                   {compOverview.clubs?.map((entry) => (
                     <div key={entry.id} className="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center space-x-3">
                       <img src={entry.club_logo || '/placeholder-club.png'} alt="" className="w-8 h-8 rounded-full object-contain bg-white p-1" />

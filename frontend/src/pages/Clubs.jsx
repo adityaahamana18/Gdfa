@@ -48,7 +48,7 @@ export const Clubs = () => {
           </div>
           <Link
             to="/get-involved"
-            className="inline-flex items-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson text-white text-xs font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-sm shadow-md transition shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson active:scale-98 text-white text-xs font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-xl shadow-md transition shrink-0"
           >
             <span>Club Affiliation Enquiry</span>
           </Link>
@@ -61,7 +61,7 @@ export const Clubs = () => {
           <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
             <button
               onClick={() => setStatusFilter('ALL')}
-              className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
+              className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition active:scale-95 ${
                 statusFilter === 'ALL'
                   ? 'bg-gdfa-navy text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -71,7 +71,7 @@ export const Clubs = () => {
             </button>
             <button
               onClick={() => setStatusFilter('AFFILIATED')}
-              className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
+              className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition active:scale-95 ${
                 statusFilter === 'AFFILIATED'
                   ? 'bg-gdfa-navy text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -81,7 +81,7 @@ export const Clubs = () => {
             </button>
             <button
               onClick={() => setStatusFilter('PROVISIONAL')}
-              className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
+              className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition active:scale-95 ${
                 statusFilter === 'PROVISIONAL'
                   ? 'bg-gdfa-navy text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -97,7 +97,7 @@ export const Clubs = () => {
               placeholder="Search by club name or zone..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 text-xs sm:text-sm rounded-xl px-4 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
+              className="w-full bg-slate-50 border border-slate-200 text-base sm:text-sm rounded-xl px-4 py-3 sm:py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
             />
           </div>
         </div>

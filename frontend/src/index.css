@@ -28,6 +28,20 @@
   p {
     @apply leading-relaxed;
   }
+
+  /* Disable 300ms touch delay on mobile devices */
+  button, a, input, select, textarea {
+    touch-action: manipulation;
+  }
+}
+
+/* Hide scrollbar for touch carousel rails */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Custom Scrollbars */
