@@ -39,7 +39,7 @@ class Command(BaseCommand):
             ('editor@gwaliorfootball.org', 'rohit_editor', 'EditorPass@2026', User.Role.CONTENT_EDITOR, 'Media Bureau', True),
             ('competitions@gwaliorfootball.org', 'sunil_competitions', 'CompManager@2026', User.Role.COMPETITION_MANAGER, 'Competitions Dept', True),
             ('governance@gwaliorfootball.org', 'manoj_governance', 'GovManager@2026', User.Role.COMMITTEE_MANAGER, 'Governance Board', True),
-            ('inactive_staff@gwaliorfootball.org', 'former_staff', 'FormerPass@2026', User.Role.AUDITOR, 'Former Records', False), # Access Revoked initially
+            ('inactive_staff@gwaliorfootball.org', 'former_staff', 'FormerPass@2026', User.Role.AUDITOR, 'Former Records', False),
         ]
 
         for email, username, pwd, role, dept, is_act in sample_staff:
@@ -63,6 +63,7 @@ class Command(BaseCommand):
         setting.established_year = 1952
         setting.registration_no = '5591/06/2010'
         setting.affiliated_to = 'Madhya Pradesh Football Association (MPFA) & All India Football Federation (AIFF)'
+        setting.logo_url = '/logo.png'
         setting.email = 'contact@gwaliorfootball.org'
         setting.phone = '+91 751 244 8890'
         setting.emergency_contact = '+91 94251 88990'
@@ -72,7 +73,7 @@ class Command(BaseCommand):
         setting.twitter_url = 'https://twitter.com/gdfagwalior'
         setting.instagram_url = 'https://instagram.com/gdfagwalior'
         setting.youtube_url = 'https://youtube.com/@gdfagwalior'
-        setting.announcement_ticker = 'Official: GDFA Gwalior Senior District League 2026 fixtures released. Under-15 Talent Hunt trials scheduled at LNUPE ground this weekend.'
+        setting.announcement_ticker = 'Official: Gwalior Under-15 Football League 2026 underway at Captain Roop Singh Stadium. Congratulations to Galav FC, Birla Nagar FC, and MLB Boys FC on magnificent parade.'
         setting.ticker_active = True
         setting.president_message = 'On behalf of the Gwalior District Football Association, I warmly welcome all players, coaches, referees, club officials and supporters to our official portal. Our mission is clear: to establish a modern, transparent and merit-driven football ecosystem in Gwalior that empowers players from grassroots to state and national honours.'
         setting.secretary_message = 'GDFA is revitalizing district-wide football competitions with digital fixture management, certified coaching clinics, and structured school leagues. We invite all clubs, educational institutions, and football enthusiasts to actively participate in the football revolution in historic Gwalior.'
@@ -118,16 +119,23 @@ class Command(BaseCommand):
                 defaults={'title': title, 'subtitle': sub, 'content': content_html, 'meta_description': meta}
             )
 
-        # 4. Hero Slides
+        # 4. Hero Slides (Using authentic GDFA tournament photography)
+        HeroSlide.objects.all().delete()
         slides_data = [
-            ("GDFA Senior District Division League 2026", "Watch Gwalior's premier clubs battle for district supremacy and state qualification.", "View Fixtures & Standings", "/competitions", 1, True, "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1600&q=80"),
-            ("Sub-Junior (U-15) Talent Identification Trials", "Open trials for boys and girls born 2011–2013 at LNUPE Football Stadium.", "Register For Trials", "/get-involved", 2, True, "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1600&q=80"),
-            ("Club Accreditation & Affiliation Renewal 2026-27", "Formalize your club registration with GDFA under the AIFF Grassroots Charter.", "Submit Affiliation Enquiry", "/get-involved", 3, True, "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=80"),
+            ("Gwalior Under-15 Football League 2026", "Organized by District Football Association Gwalior & Sports and Youth Welfare Department Gwalior.", "Explore Competitions", "/competitions", 1, True, "/images/gdfa-u15-league-banner.jpg"),
+            ("GDFA Senior District Division League 2026", "Watch Gwalior's premier clubs battle for district supremacy and state championship qualification.", "View Fixtures & Standings", "/matches", 2, True, "/images/gdfa-stadium-opening-ceremony.jpg"),
+            ("Official GDFA March & District Club Parades", "Empowering youth football excellence across Galav FC, Birla Nagar FC, MLB Boys FC and affiliated academies.", "Meet The Clubs", "/clubs", 3, True, "/images/gdfa-flag-parade.jpg"),
+            ("Empowering Grassroots & Sub-Junior Football", "Comprehensive talent identification, state championship scouting trials, and certified coaching.", "Get Involved", "/get-involved", 4, True, "/images/gdfa-youth-action-player.jpg"),
         ]
         for title, sub, cta, url, order, act, img_url in slides_data:
-            HeroSlide.objects.update_or_create(
+            HeroSlide.objects.create(
                 title=title,
-                defaults={'subtitle': sub, 'cta_text': cta, 'cta_url': url, 'display_order': order, 'is_active': act, 'image_url': img_url}
+                subtitle=sub,
+                cta_text=cta,
+                cta_url=url,
+                display_order=order,
+                is_active=act,
+                image_url=img_url
             )
 
         # 5. Committee Categories and Members
@@ -136,7 +144,6 @@ class Command(BaseCommand):
         cat_ref, _ = CommitteeCategory.objects.get_or_create(name='Referees Board', defaults={'slug': 'referees-board', 'display_order': 3})
         cat_women, _ = CommitteeCategory.objects.get_or_create(name='Women Football Development Committee', defaults={'slug': 'women-football', 'display_order': 4})
 
-        # The elected association office bearers and members supplied by GDFA.
         members_data = [
             ("Mr. Jyoditya Bhadoriya", "President", cat_exec, "President of Gwalior District Football Association.", True, 1, ""),
             ("Mr. Vinay Kadam", "Secretary", cat_exec, "Secretary of Gwalior District Football Association.", True, 2, ""),
@@ -154,21 +161,18 @@ class Command(BaseCommand):
         ]
 
         CommitteeMember.objects.all().delete()
-
         for name, desig, cat, bio, exec_officer, order, photo in members_data:
-            CommitteeMember.objects.update_or_create(
+            CommitteeMember.objects.create(
                 name=name,
-                defaults={
-                    'designation': desig,
-                    'committee_category': cat,
-                    'bio': bio,
-                    'is_executive_officer': exec_officer,
-                    'display_order': order,
-                    'photo_url': photo,
-                    'term_start': '2024',
-                    'term_end': '2028',
-                    'is_active': True
-                }
+                designation=desig,
+                committee_category=cat,
+                bio=bio,
+                is_executive_officer=exec_officer,
+                display_order=order,
+                photo_url=photo,
+                term_start='2024',
+                term_end='2028',
+                is_active=True
             )
 
         # 6. Venues
@@ -177,30 +181,31 @@ class Command(BaseCommand):
         v_jiwaji, _ = Venue.objects.get_or_create(name='Jiwaji University Sports Complex', defaults={'city': 'Gwalior', 'capacity': 3500, 'surface_type': 'Natural Grass', 'address': 'Mahalgaon, Gwalior'})
         v_railway, _ = Venue.objects.get_or_create(name='North Central Railway Ground', defaults={'city': 'Gwalior', 'capacity': 2500, 'surface_type': 'Natural Grass', 'address': 'Padav, Gwalior'})
 
-        # 7. Clubs
+        # 7. Clubs (Featuring authentic GDFA affiliated clubs verified from tournament photos)
         clubs_data = [
-            ("Gwalior United FC", "Gwalior Utd", "GUFC", 2012, "Lashkar, Gwalior", "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=200&q=80", v_roop),
-            ("Scindia Football Academy", "Scindia FA", "SFA", 2008, "Fort Road, Gwalior", "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=200&q=80", v_lnupe),
-            ("Tansen Sporting Club", "Tansen SC", "TSC", 1998, "Hazira, Gwalior", "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=200&q=80", v_jiwaji),
-            ("Gwalior City FC", "Gwalior City", "GCFC", 2016, "Morar, Gwalior", "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=200&q=80", v_roop),
-            ("Chambal Tigers SC", "Chambal Tigers", "CTSC", 2014, "Thatipur, Gwalior", "https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=200&q=80", v_railway),
-            ("Fort Rovers FC", "Fort Rovers", "FRFC", 2005, "Gwalior Fort Belt", "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=200&q=80", v_lnupe),
+            ("Galav Football Club", "Galav FC", "GALAV", 2010, "Hazira & Fort Belt, Gwalior", "/images/galav-fc-parade.jpg", v_roop, "Official registered member club of GDFA with youth academies and senior division team."),
+            ("Birla Nagar Football Club", "Birla Nagar FC", "BNFC", 2008, "Birla Nagar, Gwalior", "/images/birla-nagar-fc-parade.jpg", v_railway, "Motto: 'Play Smart, Play Together'. Prominent district club with strong youth representation."),
+            ("MLB Boys Football Club", "MLB Boys FC", "MBFC", 2012, "Lashkar, Gwalior", "/images/mlb-boys-fc-parade.jpg", v_roop, "Strength in Unity. Dynamic youth and senior football squad in Gwalior district championships."),
+            ("Gwalior City Football Club", "Gwalior City FC", "GCFC", 2016, "Morar, Gwalior", "/images/gdfa-u15-league-podium.jpg", v_lnupe, "Premier district contender competing across senior league and U-15 youth championships."),
+            ("RKM Football Club", "RKM FC", "RKMFC", 2014, "Mahalgaon, Gwalior", "/images/gdfa-u15-league-podium.jpg", v_jiwaji, "Affiliated GDFA club renowned for grassroots talent development and attacking play."),
+            ("Scindia Football Academy", "Scindia FA", "SFA", 2005, "Fort Road, Gwalior", "/images/gdfa-youth-action-player.jpg", v_lnupe, "Pioneering youth academy nurturing state-level football prodigies in Gwalior."),
+            ("Gwalior United FC", "Gwalior United", "GUFC", 2002, "Lashkar, Gwalior", "/images/gdfa-stadium-opening-ceremony.jpg", v_roop, "Veteran district championship contender with multiple regional silverware."),
         ]
 
         clubs_dict = {}
-        for name, short, code, est, loc, logo_url, hvenue in clubs_data:
+        for name, short, code, est, loc, logo_url, hvenue, bio in clubs_data:
             c, _ = Club.objects.update_or_create(
-                name=name,
+                code=code,
                 defaults={
+                    'name': name,
                     'short_name': short,
-                    'code': code,
                     'established_year': est,
                     'location': loc,
                     'logo_url': logo_url,
                     'home_venue': hvenue,
                     'affiliation_status': Club.AffiliationStatus.AFFILIATED,
-                    'registration_no': f"GDFA/CLB/{code}/2025",
-                    'bio': f"Registered member club of Gwalior District Football Association competing in Senior Division.",
+                    'registration_no': f"GDFA/CLB/{code}/2026",
+                    'bio': bio,
                     'is_active': True
                 }
             )
@@ -220,36 +225,80 @@ class Command(BaseCommand):
             )
 
         # 9. Competitions
-        comp_senior, _ = Competition.objects.update_or_create(
-            name='GDFA Senior District Division League',
-            season='2025-26',
+        comp_u15, _ = Competition.objects.update_or_create(
+            name='Gwalior Under-15 Football League 2026',
+            season='2026',
             defaults={
-                'category': Competition.Category.SENIOR_MEN,
+                'category': Competition.Category.YOUTH_U15,
                 'status': Competition.Status.ONGOING,
-                'description': 'The premier district football league of Gwalior featuring 6 affiliated clubs in round-robin competition.',
+                'description': 'Official district youth tournament organized jointly by District Football Association Gwalior and Sports & Youth Welfare Department Gwalior from 3rd October to 25th December 2026.',
                 'points_for_win': 3,
                 'points_for_draw': 1,
                 'points_for_loss': 0,
                 'is_featured': True,
-                'banner_url': 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80'
+                'banner_url': '/images/gdfa-u15-league-banner.jpg'
+            }
+        )
+
+        comp_senior, _ = Competition.objects.update_or_create(
+            name='GDFA Senior District Division League 2025-26',
+            season='2025-26',
+            defaults={
+                'category': Competition.Category.SENIOR_MEN,
+                'status': Competition.Status.ONGOING,
+                'description': 'The premier district football championship of Gwalior featuring leading affiliated clubs in round-robin competition.',
+                'points_for_win': 3,
+                'points_for_draw': 1,
+                'points_for_loss': 0,
+                'is_featured': True,
+                'banner_url': '/images/gdfa-stadium-opening-ceremony.jpg'
             }
         )
 
         for code, club in clubs_dict.items():
+            CompetitionEntry.objects.get_or_create(competition=comp_u15, club=club)
             CompetitionEntry.objects.get_or_create(competition=comp_senior, club=club)
 
         # 10. Fixtures & Standings
         now = timezone.now()
-        matches_data = [
-            (clubs_dict['GUFC'], clubs_dict['TSC'], v_roop, now - timedelta(days=12), 3, 1, Match.Status.FINALIZED, True, 'Matchday 1: Gwalior United dominating midfield possession.'),
-            (clubs_dict['SFA'], clubs_dict['GCFC'], v_lnupe, now - timedelta(days=10), 2, 0, Match.Status.FINALIZED, True, 'Matchday 1: Clinical counter-attacking display by Scindia FA.'),
-            (clubs_dict['CTSC'], clubs_dict['FRFC'], v_railway, now - timedelta(days=7), 1, 1, Match.Status.FINALIZED, True, 'Matchday 1: Hard-fought draw at Padav grounds.'),
-            (clubs_dict['GUFC'], clubs_dict['SFA'], v_roop, now - timedelta(days=4), 2, 2, Match.Status.FINALIZED, True, 'Matchday 2: Thrilling top-of-the-table clash ending in a 2-2 deadlock.'),
-            (clubs_dict['TSC'], clubs_dict['CTSC'], v_jiwaji, now - timedelta(days=2), 2, 1, Match.Status.FINALIZED, True, 'Matchday 2: Tansen SC late winner.'),
-            (clubs_dict['GCFC'], clubs_dict['FRFC'], v_roop, now + timedelta(days=2, hours=4), 0, 0, Match.Status.UPCOMING, False, 'Matchday 2 upcoming fixture.'),
+        
+        # Matches for U-15 League
+        u15_matches = [
+            (clubs_dict['GALAV'], clubs_dict['BNFC'], v_roop, now - timedelta(days=5), 2, 1, Match.Status.FINALIZED, True, 'Opening Match: Galav FC edge Birla Nagar FC in a hard-fought 2-1 encounter.'),
+            (clubs_dict['MBFC'], clubs_dict['GCFC'], v_roop, now - timedelta(days=4), 3, 0, Match.Status.FINALIZED, True, 'MLB Boys FC deliver an emphatic 3-0 clean sheet performance.'),
+            (clubs_dict['RKMFC'], clubs_dict['SFA'], v_lnupe, now - timedelta(days=2), 1, 1, Match.Status.FINALIZED, True, 'End-to-end clash between RKM FC and Scindia FA ends in 1-1 draw.'),
+            (clubs_dict['BNFC'], clubs_dict['MBFC'], v_roop, now - timedelta(days=1), 2, 2, Match.Status.FINALIZED, True, 'Thrilling 4-goal derby between Birla Nagar FC and MLB Boys FC.'),
+            (clubs_dict['GALAV'], clubs_dict['RKMFC'], v_roop, now + timedelta(days=2, hours=3), 0, 0, Match.Status.UPCOMING, False, 'Matchday 3 upcoming high-stakes clash.'),
+            (clubs_dict['GCFC'], clubs_dict['SFA'], v_lnupe, now + timedelta(days=3, hours=5), 0, 0, Match.Status.UPCOMING, False, 'Matchday 3 upcoming fixture.'),
         ]
 
-        for home, away, ven, match_time, hscore, ascore, mstatus, verified, rpt in matches_data:
+        for home, away, ven, match_time, hscore, ascore, mstatus, verified, rpt in u15_matches:
+            Match.objects.update_or_create(
+                competition=comp_u15,
+                home_team=home,
+                away_team=away,
+                scheduled_at=match_time,
+                defaults={
+                    'venue': ven,
+                    'home_score': hscore,
+                    'away_score': ascore,
+                    'status': mstatus,
+                    'is_result_verified': verified,
+                    'match_report': rpt
+                }
+            )
+
+        # Matches for Senior League
+        senior_matches = [
+            (clubs_dict['GUFC'], clubs_dict['GALAV'], v_roop, now - timedelta(days=12), 3, 1, Match.Status.FINALIZED, True, 'Senior Matchday 1: Gwalior United dominating midfield possession.'),
+            (clubs_dict['SFA'], clubs_dict['GCFC'], v_lnupe, now - timedelta(days=10), 2, 0, Match.Status.FINALIZED, True, 'Senior Matchday 1: Clinical counter-attacking display by Scindia FA.'),
+            (clubs_dict['BNFC'], clubs_dict['MBFC'], v_railway, now - timedelta(days=7), 2, 1, Match.Status.FINALIZED, True, 'Senior Matchday 1: Birla Nagar FC snatch victory in dying minutes.'),
+            (clubs_dict['GUFC'], clubs_dict['SFA'], v_roop, now - timedelta(days=4), 2, 2, Match.Status.FINALIZED, True, 'Senior Matchday 2: Thrilling top-of-the-table clash ending in a 2-2 deadlock.'),
+            (clubs_dict['GALAV'], clubs_dict['BNFC'], v_jiwaji, now - timedelta(days=2), 2, 0, Match.Status.FINALIZED, True, 'Senior Matchday 2: Galav FC defensive resilience seals victory.'),
+            (clubs_dict['GCFC'], clubs_dict['MBFC'], v_roop, now + timedelta(days=4, hours=4), 0, 0, Match.Status.UPCOMING, False, 'Senior Matchday 3 upcoming fixture.'),
+        ]
+
+        for home, away, ven, match_time, hscore, ascore, mstatus, verified, rpt in senior_matches:
             Match.objects.update_or_create(
                 competition=comp_senior,
                 home_team=home,
@@ -265,20 +314,38 @@ class Command(BaseCommand):
                 }
             )
 
+        recalculate_competition_standings(comp_u15.id)
         recalculate_competition_standings(comp_senior.id)
 
-        # 11. News Articles
+        # 11. News Articles with authentic photography
         cat_tourn, _ = NewsCategory.objects.get_or_create(name='Tournament Updates', defaults={'slug': 'tournament-updates'})
         cat_grass, _ = NewsCategory.objects.get_or_create(name='Grassroots & Youth', defaults={'slug': 'grassroots-youth'})
 
         NewsArticle.objects.update_or_create(
-            title="Gwalior United and Scindia FA Share Spoils in Dramatic 2-2 Draw",
+            title="Gwalior Under-15 Football League 2026 Inaugurated in Grand Ceremony",
             defaults={
-                'summary': "A packed Captain Roop Singh Stadium witnessed four goals as league leaders Gwalior United and Scindia FA played out a thrilling encounter.",
-                'content': "<p>High octane football action under floodlights at Captain Roop Singh Stadium.</p>",
+                'summary': "The District Football Association Gwalior and Sports & Youth Welfare Department officially launched the U-15 championship spanning October to December 2026.",
+                'content': '''<p>In a historic step forward for district football, the <strong>Gwalior Under-15 Football League 2026</strong> was officially inaugurated today amidst great fanfare.</p>
+<p>Jointly organized by the District Football Association Gwalior (GDFA) and the Sports and Youth Welfare Department Gwalior, the tournament features the district's finest youth talent representing clubs including Galav FC, Birla Nagar FC, MLB Boys FC, RKM FC, Gwalior City FC, and Scindia FA.</p>
+<p>The tournament runs through December 25th, providing an official pathway toward the Madhya Pradesh Sub-Junior State Football Championship squad selection.</p>''',
                 'category': cat_tourn,
                 'is_featured': True,
-                'cover_image_url': "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80",
+                'cover_image_url': "/images/gdfa-u15-league-banner.jpg",
+                'status': NewsArticle.Status.PUBLISHED,
+                'published_at': now - timedelta(days=1),
+                'author_name': 'GDFA Media Bureau'
+            }
+        )
+
+        NewsArticle.objects.update_or_create(
+            title="Galav FC, Birla Nagar FC and MLB Boys FC Lead Spectacular Opening Day Parade",
+            defaults={
+                'summary': "Affiliated club squads march with team flags and official GDFA banners across Captain Roop Singh Stadium in an inspiring display of sportsmanship.",
+                'content': '''<p>Captain Roop Singh Stadium was vibrant with energy and passion as youth squads from affiliated GDFA clubs participated in the grand ceremonial parade.</p>
+<p>Dressed in pristine kit colours, Galav FC proudly marched behind their golden lion banner, followed by Birla Nagar FC bearing their 'Play Smart, Play Together' crest, and MLB Boys FC showcasing their united strength. Youth captains together held high the official Gwalior District Football Association flag to inaugurate the 2026 season.</p>''',
+                'category': cat_grass,
+                'is_featured': True,
+                'cover_image_url': "/images/gdfa-flag-parade.jpg",
                 'status': NewsArticle.Status.PUBLISHED,
                 'published_at': now - timedelta(days=2),
                 'author_name': 'GDFA Media Bureau'
@@ -286,45 +353,102 @@ class Command(BaseCommand):
         )
 
         NewsArticle.objects.update_or_create(
-            title="GDFA Announces Sub-Junior Under-15 Talent Hunt Trials at LNUPE",
+            title="GDFA Sub-Junior Talent Hunt & State Championship Trials Underway",
             defaults={
-                'summary': "Young footballers across Gwalior district are invited to register for comprehensive state championship scouting trials.",
-                'content': "<p>Open selection trials for boys and girls born 2011 to 2013 at LNUPE Stadium.</p>",
+                'summary': "Certified scouts and AIFF licensed coaches assess over 200 aspiring players for district squad spots and state competition training camps.",
+                'content': '''<p>Under the auspices of the Madhya Pradesh Football Association (MPFA), GDFA technical selectors have commenced intensive screening sessions for eligible boys and girls.</p>
+<p>With emphasis on tactical awareness, first touch, and match conditioning, the coaching panel reported high enthusiasm and outstanding grassroots technical quality among participating players.</p>''',
                 'category': cat_grass,
                 'is_featured': True,
-                'cover_image_url': "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=800&q=80",
+                'cover_image_url': "/images/gdfa-youth-action-player.jpg",
                 'status': NewsArticle.Status.PUBLISHED,
-                'published_at': now - timedelta(days=3),
-                'author_name': 'GDFA Media Bureau'
+                'published_at': now - timedelta(days=4),
+                'author_name': 'GDFA Technical Panel'
             }
         )
 
-        # 12. Documents & Circulars
+        # 12. Media Gallery Albums & Real Photo Assets
+        GalleryAlbum.objects.all().delete()
+        MediaAsset.objects.all().delete()
+
+        album_u15 = GalleryAlbum.objects.create(
+            title="Gwalior Under-15 Football League 2026 — Opening Ceremony & Parade",
+            slug="gwalior-u15-league-2026-opening-ceremony",
+            category=GalleryAlbum.Category.LEAGUES,
+            description="Spectacular moments from the official opening ceremony, club parade, trophy presentation, and march past.",
+            cover_image_url="/images/gdfa-u15-league-banner.jpg",
+            event_date=now.date() - timedelta(days=5)
+        )
+
+        album_action = GalleryAlbum.objects.create(
+            title="GDFA Youth Championship — Match Action & Training",
+            slug="gdfa-youth-championship-match-action",
+            category=GalleryAlbum.Category.TOURNAMENTS,
+            description="Action shots, skill drills, and matchday highlights from Captain Roop Singh Stadium.",
+            cover_image_url="/images/gdfa-youth-action-player.jpg",
+            event_date=now.date() - timedelta(days=2)
+        )
+
+        photos_data = [
+            (album_u15, "Gwalior U-15 Football League 2026 Official Stage Backdrop", "Organized by District Football Association Gwalior & Sports and Youth Welfare Department", "/images/gdfa-u15-league-banner.jpg", 1),
+            (album_u15, "GDFA Flag March Past by Youth Squad", "Footballers carrying the official Gwalior District Football Association flag across the pitch", "/images/gdfa-flag-parade.jpg", 2),
+            (album_u15, "Participating Teams Grand Assembly on Stadium Turf", "All affiliated club squads assembled during the national anthem and opening declarations", "/images/gdfa-stadium-opening-ceremony.jpg", 3),
+            (album_u15, "Official U-15 League Trophy and Match Ball Stand", "Featuring MPFA emblem, Gwalior City FC and RKM FC club crests", "/images/gdfa-u15-league-podium.jpg", 4),
+            (album_u15, "Galav FC Youth Squad Parade", "Galav Football Club marching with their club banner and proud squad members", "/images/galav-fc-parade.jpg", 5),
+            (album_u15, "Birla Nagar FC Parade — Play Smart, Play Together", "Birla Nagar Football Club contingent led by team captain bearing the golden eagle flag", "/images/birla-nagar-fc-parade.jpg", 6),
+            (album_u15, "MLB Boys FC March Past — Strength in Unity", "MLB Boys Football Club youth squad marching in disciplined team formation", "/images/mlb-boys-fc-parade.jpg", 7),
+            (album_action, "Youth Player In Action — Precision Ball Control", "Dynamic match moment capturing youth footballer #8 controlling play under pressure", "/images/gdfa-youth-action-player.jpg", 1),
+            (album_action, "Roop Singh Stadium Matchday Opening", "Participating teams lining up for official kick-off under sunny skies in Gwalior", "/images/gdfa-stadium-opening-ceremony.jpg", 2),
+        ]
+
+        for alb, title, cap, f_url, order in photos_data:
+            MediaAsset.objects.create(
+                album=alb,
+                title=title,
+                caption=cap,
+                asset_type=MediaAsset.AssetType.IMAGE,
+                file_url=f_url,
+                display_order=order
+            )
+
+        # 13. Documents & Circulars
         Document.objects.update_or_create(
-            title="GDFA Senior Division League Competition Regulations 2025-26",
+            title="Gwalior Under-15 Football League Regulations & Code of Conduct 2026",
             defaults={
                 'category': Document.Category.REGULATION,
-                'description': "Complete official handbook detailing competition rules and tie-breakers.",
-                'file_size': "1.8 MB",
-                'version': "2.1",
+                'description': "Official tournament rules, eligibility criteria, and fair play disciplinary handbook.",
+                'file_size': "2.4 MB",
+                'version': "1.0",
                 'issue_date': now.date() - timedelta(days=10),
                 'file_url': 'https://www.the-aiff.com/media/uploads/2023/07/AIFF-Constitution-2023.pdf'
             }
         )
 
-        # 13. Initial Master Audit Log
+        Document.objects.update_or_create(
+            title="GDFA Club Affiliation & Renewal Circular 2026",
+            defaults={
+                'category': Document.Category.CIRCULAR,
+                'description': "Guidelines for registration renewal, player transfers, and CRS verification.",
+                'file_size': "1.1 MB",
+                'version': "1.2",
+                'issue_date': now.date() - timedelta(days=15),
+                'file_url': 'https://www.the-aiff.com/media/uploads/2023/07/AIFF-Constitution-2023.pdf'
+            }
+        )
+
+        # 14. Initial Master Audit Log
         AuditLog.objects.create(
             actor_email='admin@gwaliorfootball.org',
             action=AuditLog.Action.LOGIN,
             model_name='User',
             object_repr='admin@gwaliorfootball.org',
-            changes={'note': 'Master Admin initial configuration with single admin access control'}
+            changes={'note': 'Master Admin initial configuration with single admin access control and genuine GDFA tournament photography'}
         )
 
-        self.stdout.write(self.style.SUCCESS('\nSUCCESS: Single Master Admin configured!'))
+        self.stdout.write(self.style.SUCCESS('\nSUCCESS: GDFA data seeded successfully with authentic tournament assets!'))
         self.stdout.write(self.style.NOTICE('''
 Primary Master Admin Credentials:
 - Email: admin@gwaliorfootball.org
 - Password: GdfaAdmin@2026
-- Scope: Full master access over all modules, and ability to grant/revoke admin access to any other user.
+- Scope: Full master control with user access delegation and authentic GDFA photography.
 '''))
