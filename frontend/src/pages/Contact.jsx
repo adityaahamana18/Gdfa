@@ -102,23 +102,11 @@ export const Contact = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <Phone size={18} className="text-gdfa-red shrink-0" />
+                <div className="flex items-start gap-3">
+                  <Shield size={18} className="text-gdfa-red shrink-0 mt-0.5" />
                   <div>
-                    <span className="block font-bold text-slate-900 mb-0.5">Association Helpline:</span>
-                    <a href={`tel:${settings?.phone}`} className="hover:text-gdfa-red transition font-medium">
-                      {settings?.phone || '+91 751 244 8890'}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <Mail size={18} className="text-gdfa-red shrink-0" />
-                  <div>
-                    <span className="block font-bold text-slate-900 mb-0.5">Official Inquiries:</span>
-                    <a href={`mailto:${settings?.email}`} className="hover:text-gdfa-red transition font-medium">
-                      {settings?.email || 'contact@gwaliorfootball.org'}
-                    </a>
+                    <span className="block font-bold text-slate-900 mb-0.5">Official Correspondence:</span>
+                    <span>Submit all club affiliation, competition entries, or general enquiries directly through the digital secretariat desk form on this page.</span>
                   </div>
                 </div>
 

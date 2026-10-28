@@ -83,9 +83,9 @@ class SiteSetting(models.Model):
     registration_no = models.CharField(max_length=100, default='5591/06/2010')
     affiliated_to = models.CharField(max_length=255, default='Madhya Pradesh Football Association (MPFA) & AIFF')
     
-    email = models.EmailField(default='contact@gwaliorfootball.org')
-    phone = models.CharField(max_length=30, default='+91 751 244 8890')
-    emergency_contact = models.CharField(max_length=30, blank=True, default='+91 94251 12345')
+    email = models.EmailField(blank=True, default='')
+    phone = models.CharField(max_length=30, blank=True, default='')
+    emergency_contact = models.CharField(max_length=30, blank=True, default='')
     office_address = models.TextField(default='GDFA Secretariat, Captain Roop Singh Stadium Complex, Gwalior, Madhya Pradesh - 474002')
     office_hours = models.CharField(max_length=150, default='Monday – Saturday: 10:00 AM – 06:00 PM IST')
     

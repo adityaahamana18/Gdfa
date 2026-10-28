@@ -92,17 +92,8 @@ export const Navbar = ({ settings }) => {
             </span>
           </div>
 
-          {/* Contact Helpline & Portal Sign-in */}
-          <div className="flex items-center space-x-4 text-[11px] sm:text-xs shrink-0">
-            <a
-              href={`tel:${settings?.phone || '+917512448890'}`}
-              className="hidden sm:inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition"
-              title="Official Secretariat Helpline"
-            >
-              <Phone size={12} className="text-gdfa-gold" />
-              <span>{settings?.phone || '+91 751 244 8890'}</span>
-            </a>
-
+          {/* Official Portal Sign-in */}
+          <div className="flex items-center space-x-3 text-[11px] sm:text-xs shrink-0">
             <Link
               to={isAuthenticated ? '/admin-portal' : '/admin-portal/login'}
               className="inline-flex items-center gap-1.5 bg-gdfa-red hover:bg-gdfa-crimson text-white px-3 py-0.5 rounded-sm font-extrabold transition text-[10px] sm:text-[11px] uppercase tracking-wider shadow-xs"
@@ -607,23 +598,15 @@ export const Navbar = ({ settings }) => {
                 }`}
               >
                 <span className="flex items-center gap-2">
-                  <Phone size={15} className="text-gdfa-red" />
+                  <Mail size={15} className="text-gdfa-red" />
                   <span>Contact Secretariat</span>
                 </span>
                 <ArrowRight size={14} className="text-slate-400" />
               </Link>
             </div>
 
-            {/* Bottom Helplines & Admin Access Bar */}
-            <div className="p-4 bg-slate-50 border-t border-slate-200 space-y-2.5 shrink-0">
-              <a
-                href={`tel:${settings?.phone || '+917512448890'}`}
-                className="w-full flex items-center justify-center gap-2 bg-white text-slate-700 hover:text-gdfa-navy border border-slate-200 text-xs font-extrabold uppercase tracking-wider py-3 rounded-xl transition shadow-2xs active:scale-98"
-              >
-                <Phone size={14} className="text-gdfa-red" />
-                <span>Call Helpline: {settings?.phone || '+91 751 244 8890'}</span>
-              </a>
-
+            {/* Bottom Admin Access Bar */}
+            <div className="p-4 bg-slate-50 border-t border-slate-200 shrink-0">
               <Link
                 to={isAuthenticated ? '/admin-portal' : '/admin-portal/login'}
                 onClick={() => setMobileMenuOpen(false)}

@@ -152,21 +152,15 @@ export const Footer = ({ settings }) => {
                 <MapPin size={15} className="text-gdfa-red shrink-0 mt-0.5" />
                 <span className="leading-snug">{settings?.office_address || 'Captain Roop Singh Stadium Complex, Station Road, Gwalior, MP - 474002'}</span>
               </div>
-              <div className="flex items-center gap-2.5">
-                <Phone size={15} className="text-gdfa-gold shrink-0" />
-                <a href={`tel:${settings?.phone}`} className="hover:text-white transition">
-                  {settings?.phone || '+91 751 244 8890'}
-                </a>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Mail size={15} className="text-gdfa-gold shrink-0" />
-                <a href={`mailto:${settings?.email}`} className="hover:text-white transition truncate">
-                  {settings?.email || 'contact@gwaliorfootball.org'}
-                </a>
-              </div>
               <div className="flex items-start gap-2.5 pt-1">
                 <Clock size={15} className="text-gdfa-gold shrink-0 mt-0.5" />
                 <span>{settings?.office_hours || 'Mon–Sat: 10:00 AM – 06:00 PM IST'}</span>
+              </div>
+              <div className="pt-2">
+                <Link to="/contact" className="inline-flex items-center gap-1.5 text-gdfa-gold hover:text-white font-bold transition">
+                  <span>Official Communication Desk</span>
+                  <ArrowRight size={12} />
+                </Link>
               </div>
             </div>
           </div>
