@@ -80,50 +80,52 @@ export const Contact = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Contact Information Cards */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-slate-900 text-white rounded-3xl p-8 border border-slate-800 shadow-lg space-y-6">
-              <div className="flex items-center space-x-3 pb-4 border-b border-slate-800">
-                <img src="/logo.png" alt="GDFA" className="w-12 h-12 object-contain" />
+            <div className="bg-white text-slate-800 rounded-3xl p-8 border border-slate-200 shadow-sm space-y-6">
+              <div className="flex items-center space-x-3.5 pb-4 border-b border-slate-100">
+                <div className="w-13 h-13 rounded-full bg-white p-1 shadow-xs border border-slate-200 flex items-center justify-center shrink-0">
+                  <img src="/logo.png" alt="GDFA" className="w-full h-full object-contain" />
+                </div>
                 <div>
-                  <h3 className="font-heading font-bold text-base uppercase text-white">
+                  <h3 className="font-heading font-black text-base uppercase text-gdfa-navy">
                     Secretariat Headquarters
                   </h3>
-                  <span className="text-xs text-gdfa-gold font-semibold">Gwalior District Football Association</span>
+                  <span className="text-xs text-gdfa-red font-bold">Gwalior District Football Association</span>
                 </div>
               </div>
 
-              <div className="space-y-4 text-xs text-slate-300">
+              <div className="space-y-4 text-xs text-slate-600">
                 <div className="flex items-start gap-3">
-                  <MapPin size={18} className="text-gdfa-gold shrink-0 mt-0.5" />
+                  <MapPin size={18} className="text-gdfa-red shrink-0 mt-0.5" />
                   <div>
-                    <span className="block font-bold text-white mb-0.5">Physical Office Address:</span>
+                    <span className="block font-bold text-slate-900 mb-0.5">Physical Office Address:</span>
                     <span>{settings?.office_address || 'Captain Roop Singh Stadium Complex, Station Road, Gwalior, MP - 474002'}</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <Phone size={18} className="text-gdfa-gold shrink-0" />
+                  <Phone size={18} className="text-gdfa-red shrink-0" />
                   <div>
-                    <span className="block font-bold text-white mb-0.5">Association Helpline:</span>
-                    <a href={`tel:${settings?.phone}`} className="hover:text-gdfa-gold transition">
+                    <span className="block font-bold text-slate-900 mb-0.5">Association Helpline:</span>
+                    <a href={`tel:${settings?.phone}`} className="hover:text-gdfa-red transition font-medium">
                       {settings?.phone || '+91 751 244 8890'}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <Mail size={18} className="text-gdfa-gold shrink-0" />
+                  <Mail size={18} className="text-gdfa-red shrink-0" />
                   <div>
-                    <span className="block font-bold text-white mb-0.5">Official Inquiries:</span>
-                    <a href={`mailto:${settings?.email}`} className="hover:text-gdfa-gold transition">
+                    <span className="block font-bold text-slate-900 mb-0.5">Official Inquiries:</span>
+                    <a href={`mailto:${settings?.email}`} className="hover:text-gdfa-red transition font-medium">
                       {settings?.email || 'contact@gwaliorfootball.org'}
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 pt-2 border-t border-slate-800">
-                  <Clock size={18} className="text-gdfa-gold shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3 pt-3 border-t border-slate-100">
+                  <Clock size={18} className="text-gdfa-navy shrink-0 mt-0.5" />
                   <div>
-                    <span className="block font-bold text-white mb-0.5">Operating Hours:</span>
+                    <span className="block font-bold text-slate-900 mb-0.5">Operating Hours:</span>
                     <span>{settings?.office_hours || 'Mon–Sat: 10:00 AM – 06:00 PM IST'}</span>
                   </div>
                 </div>

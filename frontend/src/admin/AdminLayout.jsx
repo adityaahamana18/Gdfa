@@ -46,7 +46,9 @@ export const AdminLayout = () => {
       <aside className="hidden md:flex flex-col w-64 bg-gdfa-navy text-slate-300 border-r border-slate-800 shrink-0 select-none">
         {/* Brand Header */}
         <div className="p-6 border-b border-white/10 flex items-center space-x-3">
-          <img src="/logo.png" alt="GDFA Crest" className="w-10 h-10 object-contain" />
+          <div className="w-10 h-10 rounded-full bg-white p-1 shadow-sm flex items-center justify-center shrink-0">
+            <img src="/logo.png" alt="GDFA Crest" className="w-full h-full object-contain" />
+          </div>
           <div>
             <h2 className="font-heading font-black text-white text-base tracking-wide uppercase leading-tight">
               GDFA Portal

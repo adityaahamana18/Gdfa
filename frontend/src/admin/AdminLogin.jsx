@@ -41,7 +41,9 @@ export const AdminLogin = () => {
         {/* Header */}
         <div className="bg-gradient-to-r from-gdfa-navy to-gdfa-blue p-8 text-center text-white space-y-3">
           <Link to="/" className="inline-block hover:scale-105 transition-transform">
-            <img src="/logo.png" alt="GDFA Crest" className="w-16 h-16 mx-auto object-contain" />
+            <div className="w-20 h-20 rounded-full bg-white p-2 shadow-xl mx-auto flex items-center justify-center border-2 border-white/40">
+              <img src="/logo.png" alt="GDFA Crest" className="w-full h-full object-contain" />
+            </div>
           </Link>
           <div>
             <h1 className="font-heading font-black text-2xl tracking-wide uppercase">

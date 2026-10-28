@@ -104,11 +104,13 @@ export const Navbar = ({ settings }) => {
           <div className="flex justify-between items-center h-18 sm:h-20 gap-4">
             {/* GDFA Crest & Identity */}
             <Link to="/" className="flex items-center gap-3 sm:gap-3.5 group shrink-0 min-w-0">
-              <img
-                src="/logo.png"
-                alt="GDFA Crest"
-                className="w-11 h-11 sm:w-13 sm:h-13 object-contain group-hover:scale-105 transition-transform shrink-0 drop-shadow-sm"
-              />
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-0.5 flex items-center justify-center shrink-0">
+                <img
+                  src="/logo.png"
+                  alt="GDFA Crest"
+                  className="w-full h-full object-contain group-hover:scale-105 transition-transform shrink-0"
+                />
+              </div>
               <div className="min-w-0 flex flex-col justify-center">
                 <span className="font-heading font-black text-gdfa-navy text-sm sm:text-base lg:text-lg leading-[1.08] tracking-tight uppercase group-hover:text-gdfa-blue transition-colors truncate">
                   Gwalior District Football Association

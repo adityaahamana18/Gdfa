@@ -5,17 +5,14 @@ import { MapPin, Phone, Mail, Clock, Award, Shield, ArrowUpRight, ArrowRight } f
 export const Footer = ({ settings }) => {
   return (
     <footer className="bg-gdfa-navy text-slate-300 mt-auto border-t-4 border-gdfa-red relative overflow-hidden">
-      {/* Subtle background federation watermarked crest pattern */}
-      <div className="absolute right-0 bottom-0 pointer-events-none opacity-5 translate-x-12 translate-y-12">
-        <img src="/logo.png" alt="" className="w-96 h-96 object-contain" />
-      </div>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
           {/* Col 1 & 2: Association Brand & Affiliation */}
           <div className="lg:col-span-2 space-y-5">
             <div className="flex items-center space-x-3.5">
-              <img src="/logo.png" alt="GDFA Crest" className="w-14 h-14 object-contain shrink-0 drop-shadow-sm" />
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white p-1.5 shadow-md flex items-center justify-center shrink-0 border border-white/20">
+                <img src="/logo.png" alt="GDFA Crest" className="w-full h-full object-contain" />
+              </div>
               <div>
                 <h3 className="font-heading font-black text-white text-lg tracking-wide uppercase leading-tight">
                   Gwalior District Football Association
