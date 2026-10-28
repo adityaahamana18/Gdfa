@@ -103,63 +103,84 @@ export const Home = () => {
   return (
     <div className="space-y-16 sm:space-y-24 pb-20 overflow-x-hidden">
       {/* ========================================================
-          1. CINEMATIC FOOTBALL HERO SECTION
+          1. CINEMATIC FOOTBALL HERO & OFFICIAL SHOWCASE
          ======================================================== */}
-      <section className="relative bg-gdfa-navy text-white overflow-hidden min-h-[520px] sm:min-h-[620px] lg:min-h-[700px] flex items-end sm:items-center">
-        {/* Full-bleed background with navy gradient overlays */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src={activeSlide.effective_image || activeSlide.image_url || defaultSlide.effective_image}
-            alt={activeSlide.title}
-            className="w-full h-full object-cover opacity-65 scale-102 transition-transform duration-[2000ms]"
-          />
-          {/* Multi-layered cinematic gradient: deep navy on left/bottom for guaranteed readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-gdfa-navy via-gdfa-navy/70 to-gdfa-navy/20 sm:bg-gradient-to-r sm:from-gdfa-navy sm:via-gdfa-navy/85 sm:to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-1.5 bg-gdfa-red" />
-        </div>
+      <section className="bg-gdfa-navy text-white py-10 sm:py-16 lg:py-20 border-b-4 border-gdfa-red relative overflow-hidden">
+        {/* Subtle dark texture background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-gdfa-navy via-slate-900 to-gdfa-navy opacity-95 pointer-events-none" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-24 w-full">
-          <div className="max-w-3xl space-y-5">
-            {/* Editorial overline tag */}
-            <div className="inline-flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-gdfa-red animate-pulse" />
-              <span className="text-white text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] border-l-2 border-gdfa-red pl-2.5">
-                Gwalior District Football Association • Estd. 1952
-              </span>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Narrative Column */}
+            <div className="lg:col-span-5 space-y-5">
+              <div className="inline-flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-gdfa-red animate-pulse" />
+                <span className="text-white text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] border-l-2 border-gdfa-red pl-2.5">
+                  Gwalior District Football Association • Estd. 1952
+                </span>
+              </div>
+
+              <h1 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.08]">
+                {activeSlide.title}
+              </h1>
+
+              <p className="text-xs sm:text-sm lg:text-base text-slate-300 leading-relaxed font-normal">
+                {activeSlide.subtitle}
+              </p>
+
+              {/* Action Buttons */}
+              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <Link
+                  to={activeSlide.cta_url || '/competitions'}
+                  className="inline-flex items-center justify-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-sm shadow-xl transition transform hover:-translate-y-0.5"
+                >
+                  <span>{activeSlide.cta_text || 'Explore Competitions'}</span>
+                  <ArrowRight size={16} />
+                </Link>
+                <Link
+                  to="/matches"
+                  className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-3.5 rounded-sm border border-white/20 transition"
+                >
+                  <span>Match Centre & Scores</span>
+                </Link>
+              </div>
+
+              <div className="pt-4 border-t border-white/10 flex items-center gap-3 text-[11px] text-slate-300">
+                <span className="flex items-center gap-1 text-gdfa-gold font-bold">
+                  <Award size={14} />
+                  <span>MPFA & AIFF Affiliated</span>
+                </span>
+                <span>•</span>
+                <span>Captain Roop Singh Stadium Arena</span>
+              </div>
             </div>
 
-            {/* Oversized headline */}
-            <h1 className="font-heading font-black text-[clamp(2.4rem,5.5vw,4.75rem)] text-white tracking-[-0.04em] leading-[1.04]">
-              {activeSlide.title}
-            </h1>
-
-            {/* Concise narrative */}
-            <p className="text-sm sm:text-base lg:text-lg text-slate-200 leading-relaxed font-normal max-w-2xl">
-              {activeSlide.subtitle}
-            </p>
-
-            {/* Primary & Secondary Call to Actions */}
-            <div className="pt-3 sm:pt-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-              <Link
-                to={activeSlide.cta_url || '/competitions'}
-                className="inline-flex items-center justify-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-7 py-3.5 rounded-sm shadow-xl transition transform hover:-translate-y-0.5"
-              >
-                <span>{activeSlide.cta_text || 'Explore Competitions'}</span>
-                <ArrowRight size={16} />
-              </Link>
-              <Link
-                to="/news"
-                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-sm border border-white/25 backdrop-blur-sm transition"
-              >
-                <span>Latest News & Circulars</span>
-              </Link>
+            {/* Right Showcase Column: Full, Clear, 100% Uncropped Image */}
+            <div className="lg:col-span-7">
+              <div className="bg-white/5 p-2 sm:p-3 rounded-2xl border border-white/15 shadow-2xl backdrop-blur-xs group">
+                <div className="rounded-xl overflow-hidden bg-slate-950 flex items-center justify-center">
+                  <img
+                    src={activeSlide.effective_image || activeSlide.image_url || defaultSlide.effective_image}
+                    alt={activeSlide.title}
+                    className="w-full h-auto max-h-[520px] object-contain transition-transform duration-500 group-hover:scale-101"
+                  />
+                </div>
+                <div className="p-3 pb-1 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-300 gap-1">
+                  <span className="font-semibold text-gdfa-gold truncate">
+                    Gwalior Under-15 Football League 2026 — Official Stage Backdrop
+                  </span>
+                  <span className="text-[11px] text-slate-400 font-mono shrink-0">
+                    GDFA & Sports Dept Gwalior
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Carousel Slide Indicators & Controls */}
+        {/* Carousel Slide Indicators & Controls (if multiple slides exist) */}
         {heroSlides.length > 1 && (
-          <div className="absolute bottom-6 right-6 sm:bottom-8 sm:right-10 z-20 flex items-center space-x-2 bg-slate-900/80 px-3 py-1.5 rounded-sm backdrop-blur-md border border-white/15">
+          <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-8 z-20 flex items-center space-x-2 bg-slate-900/90 px-3 py-1.5 rounded-sm backdrop-blur-md border border-white/15">
             <button
               onClick={prevSlide}
               className="w-8 h-8 rounded-sm hover:bg-gdfa-red text-white flex items-center justify-center transition"
@@ -462,21 +483,15 @@ export const Home = () => {
             {/* Spotlight Featured Article */}
             <article className={`${supportingNews.length > 0 ? 'lg:col-span-7' : 'w-full'} group bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-xs card-hover flex flex-col justify-between`}>
               <div>
-                <Link to={`/news/${featuredNews.slug}`} className="block relative aspect-[16/9] overflow-hidden bg-gdfa-navy">
+                <Link to={`/news/${featuredNews.slug}`} className="block relative bg-slate-950 overflow-hidden flex items-center justify-center">
                   <img
                     src={featuredNews.effective_cover || featuredNews.cover_image_url}
                     alt={featuredNews.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-104"
+                    className="w-full h-auto max-h-[460px] object-contain transition-transform duration-500 group-hover:scale-101"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-gdfa-navy/90 via-gdfa-navy/20 to-transparent" />
                   <div className="absolute top-4 left-4">
                     <span className="bg-gdfa-red text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-sm shadow-xs">
                       Official Press Release
-                    </span>
-                  </div>
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <span className="text-gdfa-gold text-[11px] font-bold uppercase tracking-wider block">
-                      {featuredNews.category_name || 'GDFA News'}
                     </span>
                   </div>
                 </Link>
@@ -672,31 +687,45 @@ export const Home = () => {
             </Link>
           </div>
 
-          <div className={`grid gap-4 ${clubs.length <= 3 ? 'grid-cols-1 sm:grid-cols-3 max-w-4xl mx-auto' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6'}`}>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {clubs.map((c) => (
               <div
                 key={c.id}
-                className="bg-white rounded-2xl p-5 text-center border border-slate-200 card-hover flex flex-col items-center justify-between shadow-xs"
+                className="bg-white rounded-2xl overflow-hidden border border-slate-200 card-hover flex flex-col justify-between shadow-xs group"
               >
-                <div className="w-16 h-16 rounded-full bg-slate-50 border border-slate-200 p-1 mb-3 flex items-center justify-center shrink-0 overflow-hidden shadow-2xs">
+                {/* Real Team Parade Photo Shown Clearly & Fully */}
+                <div className="relative aspect-[16/11] bg-slate-900 overflow-hidden">
                   <img
                     src={c.effective_logo || c.logo_url}
                     alt={c.name}
-                    className="w-full h-full object-cover rounded-full"
+                    className="w-full h-full object-cover group-hover:scale-103 transition duration-500"
                   />
+                  <div className="absolute top-3 right-3">
+                    <Badge variant="success" size="sm">
+                      {c.affiliation_status_display || 'Affiliated'}
+                    </Badge>
+                  </div>
                 </div>
-                <div className="w-full">
-                  <h4 className="font-bold text-slate-900 text-xs sm:text-sm line-clamp-1">
-                    {c.name}
-                  </h4>
-                  <span className="text-[10px] text-slate-400 font-semibold block mt-0.5">
-                    Code: {c.code}
-                  </span>
-                </div>
-                <div className="mt-3">
-                  <Badge variant="success" size="sm">
-                    {c.affiliation_status_display || 'Affiliated'}
-                  </Badge>
+
+                <div className="p-5 space-y-2 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h4 className="font-heading font-black text-slate-900 text-base leading-tight group-hover:text-gdfa-red transition">
+                      {c.name}
+                    </h4>
+                    <span className="text-[11px] text-gdfa-red font-bold uppercase tracking-wider block mt-1">
+                      Code: {c.code} • Estd. {c.established_year}
+                    </span>
+                    <p className="text-xs text-slate-600 line-clamp-2 mt-2 leading-relaxed">
+                      {c.bio}
+                    </p>
+                  </div>
+                  <div className="pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+                    <span>{c.location}</span>
+                    <Link to="/clubs" className="font-bold text-gdfa-navy hover:text-gdfa-red inline-flex items-center gap-1">
+                      <span>Club Details</span>
+                      <ArrowRight size={12} />
+                    </Link>
+                  </div>
                 </div>
               </div>
             ))}
@@ -727,35 +756,38 @@ export const Home = () => {
             </Link>
           </div>
 
-          <div className={`grid gap-6 ${gallery.length === 1 ? 'grid-cols-1 max-w-2xl mx-auto' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'}`}>
-            {gallery.map((album) => (
+          {/* Clean, Full, Unobstructed Matchday Photo Highlights */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {(gallery[0]?.assets && gallery[0].assets.length > 0 ? gallery[0].assets.slice(0, 8) : [
+              { file_url: '/images/gdfa-flag-parade.jpg', title: 'GDFA Flag March-Past', caption: 'Youth squad carrying association crest' },
+              { file_url: '/images/galav-fc-parade.jpg', title: 'Galav FC Squad Parade', caption: 'Marching with club standard' },
+              { file_url: '/images/birla-nagar-fc-parade.jpg', title: 'Birla Nagar FC Parade', caption: 'Play Smart, Play Together' },
+              { file_url: '/images/mlb-boys-fc-parade.jpg', title: 'MLB Boys FC March Past', caption: 'Strength in Unity contingent' },
+              { file_url: '/images/gdfa-stadium-opening-ceremony.jpg', title: 'Grand Stadium Lineup', caption: 'Opening ceremony at Roop Singh Stadium' },
+              { file_url: '/images/gdfa-u15-league-podium.jpg', title: 'U-15 League Trophy Podium', caption: 'Official match ball & trophy stand' },
+              { file_url: '/images/gdfa-youth-action-player.jpg', title: 'Youth Match Action Shot', caption: 'Precision ball control under pressure' },
+              { file_url: '/images/gdfa-u15-league-banner.jpg', title: 'Official League Stage Backdrop', caption: 'GDFA & Sports Dept Gwalior' },
+            ]).map((photo, pIdx) => (
               <Link
-                key={album.id}
+                key={photo.id || pIdx}
                 to="/gallery"
                 className="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs card-hover flex flex-col justify-between"
               >
-                <div>
-                  <div className="relative aspect-[4/3] bg-gdfa-navy overflow-hidden">
-                    <img
-                      src={album.cover_image_url || '/images/gdfa-flag-parade.jpg'}
-                      alt={album.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-                    <div className="absolute top-3 left-3">
-                      <Badge variant="primary" size="sm">
-                        {album.category}
-                      </Badge>
-                    </div>
-                  </div>
-                  <div className="p-4 space-y-1">
-                    <h4 className="font-heading font-black text-slate-900 text-sm group-hover:text-gdfa-red transition line-clamp-1">
-                      {album.title}
-                    </h4>
-                    <p className="text-[11px] text-slate-500 font-semibold">
-                      {new Date(album.event_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
-                    </p>
-                  </div>
+                {/* 100% Bright & Clear, No Dark Overlays */}
+                <div className="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+                  <img
+                    src={photo.file_url || photo.file}
+                    alt={photo.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-104"
+                  />
+                </div>
+                <div className="p-3.5 bg-white space-y-0.5">
+                  <h4 className="font-heading font-black text-slate-900 text-xs truncate group-hover:text-gdfa-red transition">
+                    {photo.title}
+                  </h4>
+                  <p className="text-[10px] text-slate-500 font-semibold truncate">
+                    {photo.caption || 'Captain Roop Singh Stadium'}
+                  </p>
                 </div>
               </Link>
             ))}
