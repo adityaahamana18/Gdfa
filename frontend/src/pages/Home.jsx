@@ -175,42 +175,9 @@ export const Home = () => {
   const activeHeroSlides = heroSlides.length >= 8 ? heroSlides : fallbackTournamentSlides;
 
   const [heroSlideIdx, setHeroSlideIdx] = useState(0);
-  const [heroDirection, setHeroDirection] = useState(1);
-  const [isHeroPlaying, setIsHeroPlaying] = useState(true);
-  const [isHeroHovered, setIsHeroHovered] = useState(false);
   const [gallerySlideIdx, setGallerySlideIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [expandedClubId, setExpandedClubId] = useState(null);
-
-  const nextHeroSlide = () => {
-    setHeroDirection(1);
-    setHeroSlideIdx((prev) => (prev + 1) % activeHeroSlides.length);
-  };
-
-  const prevHeroSlide = () => {
-    setHeroDirection(-1);
-    setHeroSlideIdx((prev) => (prev - 1 + activeHeroSlides.length) % activeHeroSlides.length);
-  };
-
-  const goToHeroSlide = (idx) => {
-    setHeroDirection(idx > (heroSlideIdx % activeHeroSlides.length) ? 1 : -1);
-    setHeroSlideIdx(idx);
-  };
-
-  // Mobile Touch Swipe support for Hero slideshow
-  const [heroTouchStart, setHeroTouchStart] = useState(null);
-  const handleHeroTouchStart = (e) => setHeroTouchStart(e.targetTouches[0].clientX);
-  const handleHeroTouchEnd = (e) => {
-    if (heroTouchStart === null) return;
-    const touchEnd = e.changedTouches[0].clientX;
-    const diff = heroTouchStart - touchEnd;
-    if (diff > 35) {
-      nextHeroSlide();
-    } else if (diff < -35) {
-      prevHeroSlide();
-    }
-    setHeroTouchStart(null);
-  };
 
   // Mobile Touch Swipe support for Gallery Theater slideshow
   const [galleryTouchStart, setGalleryTouchStart] = useState(null);
@@ -229,15 +196,22 @@ export const Home = () => {
     setGalleryTouchStart(null);
   };
 
-  // Auto-advance for Hero slideshow (every 4.8 seconds, pauses on hover or when toggled)
+  // Continuous auto-sliding for Hero section every 3.8s (animating way without manual options)
   useEffect(() => {
-    if (!isHeroPlaying || isHeroHovered) return;
     const timer = setInterval(() => {
-      setHeroDirection(1);
       setHeroSlideIdx((prev) => (prev + 1) % activeHeroSlides.length);
-    }, 4800);
+    }, 3800);
     return () => clearInterval(timer);
-  }, [isHeroPlaying, isHeroHovered, activeHeroSlides.length]);
+  }, [activeHeroSlides.length]);
+
+  // Auto-advance for Gallery Theater slideshow (every 5 seconds, pausable)
+  useEffect(() => {
+    if (!isPlaying) return;
+    const timer = setInterval(() => {
+      setGallerySlideIdx((prev) => (prev + 1) % activeGalleryAssets.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [isPlaying, activeGalleryAssets.length]);
 
   // Auto-advance for Gallery Theater slideshow (every 5 seconds, pausable)
   useEffect(() => {
@@ -258,17 +232,17 @@ export const Home = () => {
   return (
     <div className="space-y-16 sm:space-y-24 pb-20 overflow-x-hidden">
       {/* ========================================================
-          1. CINEMATIC FOOTBALL HERO & OFFICIAL 8-PHOTO SHOWCASE
+          1. CINEMATIC FOOTBALL HERO (SCREEN FIT & AUTO-SLIDING)
          ======================================================== */}
-      <section className="bg-gdfa-navy text-white py-10 sm:py-16 lg:py-20 border-b-4 border-gdfa-red relative overflow-hidden">
+      <section className="bg-gdfa-navy text-white min-h-[calc(100vh-4.5rem)] lg:h-[calc(100vh-4.5rem)] max-h-[880px] flex items-center justify-center border-b-4 border-gdfa-red relative overflow-hidden py-6 lg:py-0">
         {/* Subtle dark texture background with Stadium Floodlight radial beam */}
         <div className="absolute inset-0 bg-gradient-to-br from-gdfa-navy via-slate-900 to-gdfa-navy opacity-95 pointer-events-none" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_65%_25%,rgba(214,40,57,0.22)_0%,rgba(16,29,53,0.92)_55%,rgba(16,29,53,1)_100%)] pointer-events-none" />
         <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Narrative Column (Data-Driven from activeHeroSlide) */}
+            {/* Left Narrative Column (Data-Driven & Synced to Active Slide) */}
             <motion.div 
               initial={{ opacity: 0, x: -25 }}
               animate={{ opacity: 1, x: 0 }}
@@ -292,9 +266,9 @@ export const Home = () => {
                   transition={{ duration: 0.45, ease: MOTION_EASE }}
                   className="space-y-3.5"
                 >
-                  <div className="inline-flex items-center gap-1.5 bg-white/10 text-gdfa-gold text-[10px] sm:text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full border border-white/15">
-                    <Sparkles size={12} className="text-gdfa-red" />
-                    <span>Photo 0{(heroSlideIdx % activeHeroSlides.length) + 1} of 0{activeHeroSlides.length} — {currentHeroSlide?.tag || 'Official Tournament Showcase'}</span>
+                  <div className="inline-flex items-center gap-2 bg-white/10 text-gdfa-gold text-[10px] sm:text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full border border-white/15">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gdfa-red animate-ping" />
+                    <span>0{(heroSlideIdx % activeHeroSlides.length) + 1} / 0{activeHeroSlides.length} — {currentHeroSlide?.tag || 'Official Tournament Showcase'}</span>
                   </div>
 
                   <h1 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.08]">
@@ -346,194 +320,60 @@ export const Home = () => {
               </div>
             </motion.div>
 
-            {/* Right Showcase Column: Best Animating 8-Photo Slideshow */}
+            {/* Right Showcase Column: Screen-Fit Animating Auto-Slider (Zero Clutter Buttons) */}
             <motion.div 
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.15, ease: MOTION_EASE }}
-              className="lg:col-span-7"
+              className="lg:col-span-7 flex items-center justify-center"
             >
-              <div 
-                onMouseEnter={() => setIsHeroHovered(true)}
-                onMouseLeave={() => setIsHeroHovered(false)}
-                className="bg-white/5 p-2 sm:p-3.5 rounded-3xl border border-white/15 shadow-2xl backdrop-blur-md group relative overflow-hidden"
-              >
-                {/* 1. Main Photo Showcase Frame with Ambient Lighting Glow */}
-                <div 
-                  className="rounded-2xl overflow-hidden bg-slate-950 flex items-center justify-center relative min-h-[280px] sm:min-h-[420px] lg:min-h-[460px] touch-pan-y select-none"
-                  onTouchStart={handleHeroTouchStart}
-                  onTouchEnd={handleHeroTouchEnd}
-                >
-                  {/* Atmospheric Ambient Lighting Glow (matches current slide colors) */}
-                  <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-40">
-                    <AnimatePresence mode="wait">
-                      <motion.img
-                        key={`ambient-${currentHeroSlide?.image || currentHeroSlide?.effective_image || currentHeroSlide?.image_url}`}
-                        src={currentHeroSlide?.image || currentHeroSlide?.effective_image || currentHeroSlide?.image_url}
-                        alt=""
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 0.5 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.6 }}
-                        className="w-full h-full object-cover scale-150 blur-3xl select-none"
-                      />
-                    </AnimatePresence>
-                  </div>
-
-                  {/* Foreground Animated Slide Image */}
-                  <AnimatePresence mode="wait" custom={heroDirection}>
+              <div className="w-full h-[46vh] sm:h-[56vh] lg:h-[66vh] max-h-[580px] rounded-3xl overflow-hidden relative shadow-2xl bg-slate-950/70 border border-white/15 flex items-center justify-center select-none">
+                {/* Ambient Color Lighting Blur (matches current photo colors seamlessly) */}
+                <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-40">
+                  <AnimatePresence initial={false}>
                     <motion.img
-                      key={currentHeroSlide?.image || currentHeroSlide?.effective_image || currentHeroSlide?.image_url}
+                      key={`ambient-${currentHeroSlide?.image || currentHeroSlide?.effective_image || currentHeroSlide?.image_url}`}
                       src={currentHeroSlide?.image || currentHeroSlide?.effective_image || currentHeroSlide?.image_url}
-                      alt={currentHeroSlide?.title}
-                      custom={heroDirection}
-                      initial={{ opacity: 0, x: heroDirection > 0 ? 50 : -50, scale: 1.04 }}
-                      animate={{ opacity: 1, x: 0, scale: 1 }}
-                      exit={{ opacity: 0, x: heroDirection > 0 ? -50 : 50, scale: 0.96 }}
-                      transition={{ 
-                        x: { type: 'spring', stiffness: 260, damping: 26 },
-                        opacity: { duration: 0.45 },
-                        scale: { duration: 0.65, ease: MOTION_EASE }
-                      }}
-                      className="w-full h-auto max-h-[480px] object-contain relative z-10 pointer-events-none"
+                      alt=""
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 0.5 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.7 }}
+                      className="w-full h-full object-cover scale-150 blur-3xl select-none"
                     />
                   </AnimatePresence>
-
-                  {/* Top-Left: Play / Pause Control Pill */}
-                  <div className="absolute top-3 left-3 z-20 flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setIsHeroPlaying(!isHeroPlaying)}
-                      className="bg-slate-900/85 hover:bg-gdfa-red text-white text-[11px] font-bold px-3 py-1.5 rounded-full border border-white/20 backdrop-blur-md shadow-md flex items-center gap-1.5 transition active:scale-95"
-                      title={isHeroPlaying ? 'Pause Slideshow Autoplay' : 'Resume Slideshow Autoplay'}
-                    >
-                      {isHeroPlaying ? (
-                        <>
-                          <Pause size={12} className="text-gdfa-gold" />
-                          <span className="hidden sm:inline">Playing</span>
-                        </>
-                      ) : (
-                        <>
-                          <Play size={12} className="text-emerald-400" />
-                          <span className="hidden sm:inline">Paused</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  {/* Top-Right: Category Tag & Counter */}
-                  <div className="absolute top-3 right-3 z-20 flex items-center gap-2">
-                    <span className="bg-gdfa-red text-white text-[10px] sm:text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-sm shadow-md">
-                      {currentHeroSlide?.tag || 'GDFA Showcase'}
-                    </span>
-                    <span className="bg-slate-900/85 text-white text-[11px] font-mono font-bold px-2.5 py-1 rounded-sm border border-white/15 backdrop-blur-md shadow-md">
-                      0{(heroSlideIdx % activeHeroSlides.length) + 1}/0{activeHeroSlides.length}
-                    </span>
-                  </div>
-
-                  {/* Previous / Next Arrow Buttons (Thumb-friendly 44px tap targets) */}
-                  <button
-                    type="button"
-                    onClick={prevHeroSlide}
-                    className="absolute left-2.5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-gdfa-red active:scale-90 text-white flex items-center justify-center backdrop-blur-md transition border border-white/20 shadow-xl opacity-90 hover:opacity-100 z-20"
-                    aria-label="Previous Photo"
-                  >
-                    <ChevronLeft size={24} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={nextHeroSlide}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-gdfa-red active:scale-90 text-white flex items-center justify-center backdrop-blur-md transition border border-white/20 shadow-xl opacity-90 hover:opacity-100 z-20"
-                    aria-label="Next Photo"
-                  >
-                    <ChevronRight size={24} />
-                  </button>
-
-                  {/* Bottom Mobile Swipe hint */}
-                  <div className="sm:hidden absolute bottom-3 right-3 z-20 bg-slate-900/85 text-gdfa-gold text-[10px] font-bold px-2 py-0.5 rounded-sm border border-white/15 backdrop-blur-sm">
-                    Swipe ⇄
-                  </div>
                 </div>
 
-                {/* 2. Interactive 8-Thumbnail Strip & Progress Controls */}
-                <div className="pt-3 px-1 space-y-2.5">
-                  {/* Photo Title & Slide Progress Bar */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-300 gap-2">
-                    <div className="min-w-0">
-                      <span className="font-bold text-white block truncate text-xs sm:text-sm">
-                        {currentHeroSlide?.title}
-                      </span>
-                      <span className="text-[11px] text-slate-400 truncate block">
-                        {currentHeroSlide?.subtitle}
-                      </span>
-                    </div>
+                {/* Animated Horizontal Slide of the 8 Photos */}
+                <AnimatePresence initial={false}>
+                  <motion.div
+                    key={currentHeroSlide?.image || currentHeroSlide?.effective_image || currentHeroSlide?.image_url}
+                    initial={{ x: '100%', opacity: 0.6 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    exit={{ x: '-100%', opacity: 0.6 }}
+                    transition={{
+                      x: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+                      opacity: { duration: 0.4 },
+                    }}
+                    className="absolute inset-0 flex items-center justify-center p-2 sm:p-4"
+                  >
+                    <img
+                      src={currentHeroSlide?.image || currentHeroSlide?.effective_image || currentHeroSlide?.image_url}
+                      alt={currentHeroSlide?.title}
+                      className="w-full h-full object-contain pointer-events-none drop-shadow-2xl select-none"
+                    />
+                  </motion.div>
+                </AnimatePresence>
 
-                    {/* Animated Progress Indicators across all 8 slides */}
-                    <div className="flex items-center space-x-1.5 shrink-0 pt-1 sm:pt-0">
-                      {activeHeroSlides.map((slide, dotIdx) => {
-                        const isCurrent = dotIdx === (heroSlideIdx % activeHeroSlides.length);
-                        return (
-                          <button
-                            key={dotIdx}
-                            onClick={() => goToHeroSlide(dotIdx)}
-                            className={`relative h-2 rounded-full overflow-hidden transition-all duration-300 ${
-                              isCurrent ? 'w-8 sm:w-10 bg-white/25' : 'w-2 bg-white/30 hover:bg-white/60'
-                            }`}
-                            aria-label={`Go to slide ${dotIdx + 1}: ${slide.title}`}
-                            title={`Slide ${dotIdx + 1}: ${slide.title}`}
-                          >
-                            {isCurrent && (
-                              <motion.div
-                                key={heroSlideIdx}
-                                initial={{ width: '0%' }}
-                                animate={{ width: isHeroPlaying && !isHeroHovered ? '100%' : '100%' }}
-                                transition={{ duration: isHeroPlaying && !isHeroHovered ? 4.8 : 0.3, ease: 'linear' }}
-                                className="absolute inset-0 bg-gdfa-red"
-                              />
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* All 8 Ceremony Photo Mini-Thumbnails Strip */}
-                  <div className="pt-1 border-t border-white/10">
-                    <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5 flex items-center justify-between">
-                      <span>Ceremony Highlights (All 8 Photos):</span>
-                      <span className="text-gdfa-gold font-bold">Photo 0{(heroSlideIdx % activeHeroSlides.length) + 1} of 0{activeHeroSlides.length}</span>
-                    </div>
-                    <div className="grid grid-cols-8 gap-1.5">
-                      {activeHeroSlides.map((thumb, tIdx) => {
-                        const isCurrent = tIdx === (heroSlideIdx % activeHeroSlides.length);
-                        return (
-                          <motion.button
-                            key={thumb.id || tIdx}
-                            type="button"
-                            whileHover={{ scale: 1.08 }}
-                            whileTap={{ scale: 0.94 }}
-                            onClick={() => goToHeroSlide(tIdx)}
-                            className={`relative aspect-[4/3] rounded-lg overflow-hidden border-2 transition-all ${
-                              isCurrent 
-                                ? 'border-gdfa-red ring-2 ring-gdfa-red/40 shadow-lg scale-103' 
-                                : 'border-white/20 opacity-60 hover:opacity-100'
-                            }`}
-                            aria-label={`Jump to ${thumb.title}`}
-                            title={`${tIdx + 1}. ${thumb.title}`}
-                          >
-                            <img
-                              src={thumb.image || thumb.effective_image || thumb.image_url}
-                              alt=""
-                              className="w-full h-full object-cover"
-                            />
-                            <div className="absolute bottom-0.5 right-0.5 bg-slate-950/85 text-white font-mono text-[8px] font-bold px-1 rounded-xs">
-                              0{tIdx + 1}
-                            </div>
-                          </motion.button>
-                        );
-                      })}
-                    </div>
-                  </div>
+                {/* Minimalist 2px Red Progress Laser Line at Bottom (Zero Clutter) */}
+                <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/10 z-20 overflow-hidden">
+                  <motion.div
+                    key={heroSlideIdx}
+                    initial={{ width: '0%' }}
+                    animate={{ width: '100%' }}
+                    transition={{ duration: 3.8, ease: 'linear' }}
+                    className="h-full bg-gdfa-red"
+                  />
                 </div>
               </div>
             </motion.div>
