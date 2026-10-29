@@ -125,16 +125,6 @@ export const Footer = ({ settings }) => {
                 </Link>
               </li>
               <li>
-                <Link to="/documents" className="text-slate-300 hover:text-white transition">
-                  Official Documents & Circulars
-                </Link>
-              </li>
-              <li>
-                <Link to="/news" className="text-slate-300 hover:text-white transition">
-                  Press Releases & Bulletins
-                </Link>
-              </li>
-              <li>
                 <Link to="/admin-portal/login" className="text-slate-400 hover:text-gdfa-gold transition">
                   Administrative Portal Login →
                 </Link>
@@ -149,8 +139,8 @@ export const Footer = ({ settings }) => {
             </h4>
             <div className="space-y-2.5 text-xs text-slate-300">
               <div className="flex items-start gap-2.5">
-                <MapPin size={15} className="text-gdfa-red shrink-0 mt-0.5" />
-                <span className="leading-snug">{settings?.office_address || 'Captain Roop Singh Stadium Complex, Station Road, Gwalior, MP - 474002'}</span>
+                <Shield size={15} className="text-gdfa-red shrink-0 mt-0.5" />
+                <span className="leading-snug">Gwalior District Football Association (GDFA)</span>
               </div>
               <div className="flex items-start gap-2.5 pt-1">
                 <Clock size={15} className="text-gdfa-gold shrink-0 mt-0.5" />

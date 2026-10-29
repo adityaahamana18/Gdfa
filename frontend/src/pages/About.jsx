@@ -159,8 +159,8 @@ export const About = () => {
                   <span className="text-gdfa-gold font-mono">{settings?.registration_no || 'MP-GWL/SOC/1952/GDFA-04'}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block font-semibold text-[11px]">Secretariat Headquarters:</span>
-                  <span className="text-white">{settings?.office_address || 'Captain Roop Singh Stadium, Gwalior'}</span>
+                  <span className="text-slate-400 block font-semibold text-[11px]">Affiliated District Jurisdiction:</span>
+                  <span className="text-white">Gwalior District, Madhya Pradesh</span>
                 </div>
               </div>
 

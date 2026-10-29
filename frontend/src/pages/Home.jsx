@@ -283,7 +283,7 @@ export const Home = () => {
                     className="h-1 bg-gdfa-red rounded-full" 
                   />
 
-                  <p className="text-xs sm:text-sm lg:text-base text-slate-300 leading-relaxed font-normal">
+                  <p className="text-xs sm:text-sm lg:text-base text-slate-100 leading-relaxed font-medium drop-shadow-sm">
                     {currentHeroSlide?.subtitle}
                   </p>
                 </motion.div>
@@ -303,20 +303,20 @@ export const Home = () => {
                 <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                   <Link
                     to="/matches"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-3.5 rounded-sm border border-white/20 transition"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-3.5 rounded-sm border border-white/25 transition shadow-sm"
                   >
                     <span>Match Centre & Scores</span>
                   </Link>
                 </motion.div>
               </div>
 
-              <div className="pt-4 border-t border-white/10 flex items-center gap-3 text-[11px] text-slate-300">
+              <div className="pt-4 border-t border-white/15 flex items-center gap-3 text-xs text-slate-200">
                 <span className="flex items-center gap-1 text-gdfa-gold font-bold">
                   <Award size={14} />
                   <span>{settings?.affiliated_to || 'MPFA & AIFF Affiliated'}</span>
                 </span>
                 <span>•</span>
-                <span>Captain Roop Singh Stadium Arena</span>
+                <span className="text-slate-200">Captain Roop Singh Stadium Arena</span>
               </div>
             </motion.div>
 
@@ -780,12 +780,12 @@ export const Home = () => {
               <Reveal direction="up">
                 <article className="group bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
                   <div>
-                    <Link to={`/news/${featuredNews.slug}`} className="block relative bg-slate-950 overflow-hidden flex items-center justify-center">
+                    <Link to={`/news/${featuredNews.slug}`} className="block relative bg-slate-900 overflow-hidden aspect-16/10 sm:aspect-16/9">
                       <ImageReveal>
                         <img
                           src={featuredNews.effective_cover || featuredNews.cover_image_url}
                           alt={featuredNews.title}
-                          className="w-full h-auto max-h-[460px] object-contain transition-transform duration-500 group-hover:scale-103"
+                          className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-103"
                         />
                       </ImageReveal>
                       <div className="absolute top-4 left-4 z-10">
@@ -1088,6 +1088,15 @@ export const Home = () => {
               onTouchStart={handleGalleryTouchStart}
               onTouchEnd={handleGalleryTouchEnd}
             >
+              {/* Ambient blurred backdrop for seamless edge matching */}
+              <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-25">
+                <img
+                  src={currentGalleryItem?.image}
+                  alt=""
+                  className="w-full h-full object-cover scale-125 blur-3xl"
+                />
+              </div>
+
               <AnimatePresence mode="wait">
                 <motion.img
                   key={currentGalleryItem?.image}
@@ -1097,7 +1106,7 @@ export const Home = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0.35 }}
                   transition={{ duration: 0.45, ease: MOTION_EASE }}
-                  className="w-full h-auto max-h-[560px] object-contain pointer-events-none"
+                  className="w-full h-auto max-h-[560px] object-contain object-center pointer-events-none relative z-10"
                 />
               </AnimatePresence>
 

@@ -257,60 +257,17 @@ export const Navbar = ({ settings }) => {
                 Clubs
               </Link>
 
-              {/* Media & Press Dropdown */}
-              <div 
-                className="relative"
-                onMouseEnter={() => setActiveDropdown('media')}
-                onMouseLeave={() => setActiveDropdown(null)}
+              {/* Direct Gallery Link */}
+              <Link
+                to="/gallery"
+                className={`px-3 py-2 text-xs font-extrabold uppercase tracking-wider rounded-md transition ${
+                  isActive('/gallery') 
+                    ? 'text-gdfa-red bg-red-50/80' 
+                    : 'text-slate-700 hover:text-gdfa-navy hover:bg-slate-50'
+                }`}
               >
-                <button
-                  type="button"
-                  onClick={() => setActiveDropdown(activeDropdown === 'media' ? null : 'media')}
-                  aria-expanded={activeDropdown === 'media'}
-                  className={`flex items-center gap-1 px-3 py-2 text-xs font-extrabold uppercase tracking-wider rounded-md transition ${
-                    isDropdownActive(['/news', '/gallery', '/documents'])
-                      ? 'text-gdfa-red bg-red-50/80' 
-                      : 'text-slate-700 hover:text-gdfa-navy hover:bg-slate-50'
-                  }`}
-                >
-                  <span>Media & Press</span>
-                  <ChevronDown size={13} className={`transition-transform duration-200 ${activeDropdown === 'media' ? 'rotate-180' : ''}`} />
-                </button>
-
-                <AnimatePresence>
-                  {activeDropdown === 'media' && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 6, scale: 0.98 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                      transition={{ duration: 0.16, ease: MOTION_EASE }}
-                      className="absolute left-0 mt-1 w-60 bg-white rounded-xl shadow-xl border border-slate-100 py-2 z-50"
-                    >
-                      <Link
-                        to="/news"
-                        className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition"
-                      >
-                        <span className="block font-extrabold">Press Releases & News</span>
-                        <span className="block text-[10px] text-slate-400 font-normal">Official association updates</span>
-                      </Link>
-                      <Link
-                        to="/gallery"
-                        className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                      >
-                        <span className="block font-extrabold">Photo & Video Gallery</span>
-                        <span className="block text-[10px] text-slate-400 font-normal">Action moments & album archives</span>
-                      </Link>
-                      <Link
-                        to="/documents"
-                        className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                      >
-                        <span className="block font-extrabold">Official Documents</span>
-                        <span className="block text-[10px] text-slate-400 font-normal">Download circulars & forms</span>
-                      </Link>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+                Gallery
+              </Link>
 
               {/* Contact */}
               <Link
@@ -539,53 +496,22 @@ export const Navbar = ({ settings }) => {
                 <ArrowRight size={14} className="text-slate-400" />
               </Link>
 
-              {/* Accordion 3: Media & Press */}
-              <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
-                <button
-                  type="button"
-                  onClick={() => setMobileAccordion(mobileAccordion === 'media' ? null : 'media')}
-                  className="w-full flex items-center justify-between p-3.5 text-xs font-heading font-black uppercase tracking-wider text-slate-900 bg-slate-50/70 hover:bg-slate-100 transition"
-                >
-                  <span className="flex items-center gap-2">
-                    <FileText size={15} className="text-gdfa-red" />
-                    <span>Media & Documents</span>
-                  </span>
-                  <ChevronDown
-                    size={16}
-                    className={`transition-transform duration-200 text-slate-500 ${
-                      mobileAccordion === 'media' ? 'rotate-180 text-gdfa-red' : ''
-                    }`}
-                  />
-                </button>
-                {mobileAccordion === 'media' && (
-                  <div className="p-2 space-y-1 bg-white border-t border-slate-100 animate-in fade-in duration-150">
-                    <Link
-                      to="/news"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition"
-                    >
-                      <span className="block text-slate-900">Press Releases & News</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">Official association updates</span>
-                    </Link>
-                    <Link
-                      to="/gallery"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                    >
-                      <span className="block text-slate-900">Photo & Video Gallery</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">8-photo ceremony showcase archives</span>
-                    </Link>
-                    <Link
-                      to="/documents"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                    >
-                      <span className="block text-slate-900">Official Circulars</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">Download guidelines & entry forms</span>
-                    </Link>
-                  </div>
-                )}
-              </div>
+              {/* Direct Gallery Link (Mobile) */}
+              <Link
+                to="/gallery"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center justify-between p-3.5 rounded-xl font-heading font-black text-xs uppercase tracking-wider transition ${
+                  isActive('/gallery')
+                    ? 'bg-red-50 text-gdfa-red border border-red-200'
+                    : 'text-slate-800 hover:bg-slate-50 border border-slate-200'
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  <Award size={15} className="text-gdfa-red" />
+                  <span>Gallery</span>
+                </span>
+                <ArrowRight size={14} className="text-slate-400" />
+              </Link>
 
               {/* Contact Link */}
               <Link

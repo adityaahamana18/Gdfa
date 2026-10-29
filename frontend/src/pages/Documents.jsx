@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { contentService } from '../api/client';
 import { FileText, Download, Calendar, Search, Shield, ArrowDownToLine } from 'lucide-react';
 import { Badge } from '../components/common/Badge';

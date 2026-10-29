@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { footballService } from '../api/client';
 import { Trophy, Calendar, Users, ArrowRight, Shield, Award, CheckCircle, MapPin } from 'lucide-react';
 import { Badge } from '../components/common/Badge';
