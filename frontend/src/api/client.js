@@ -202,6 +202,7 @@ export const enquiryService = {
   submitEnquiry: (data) => api.post('/enquiries/', data),
   getEnquiries: (params) => api.get('/enquiries/', params),
   updateEnquiry: (id, data) => api.patch(`/enquiries/${id}/`, data),
+  deleteEnquiry: (id) => api.delete(`/enquiries/${id}/`),
 };
 
 export const adminUserService = {

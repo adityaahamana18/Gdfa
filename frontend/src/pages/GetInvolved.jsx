@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { enquiryService } from '../api/client';
-import { 
-  Shield, Trophy, Users, Award, HeartHandshake, CheckCircle2, 
-  Send, AlertCircle, ArrowRight 
-} from 'lucide-react';
+import { Shield, Send, CheckCircle2, AlertCircle, ArrowRight } from 'lucide-react';
 
 export const GetInvolved = () => {
-  const [activeFormType, setActiveFormType] = useState('CLUB_AFFILIATION');
   const [formData, setFormData] = useState({
+    enquiry_type: 'TRIALS_REGISTRATION',
     full_name: '',
     email: '',
     phone: '',
@@ -21,44 +19,14 @@ export const GetInvolved = () => {
   const [submittedRef, setSubmittedRef] = useState(null);
   const [error, setError] = useState('');
 
-  const formTabs = [
-    {
-      id: 'CLUB_AFFILIATION',
-      title: 'Club Affiliation',
-      subtitle: 'Apply for annual GDFA club recognition & charter',
-      icon: Shield,
-    },
-    {
-      id: 'TOURNAMENT_ENTRY',
-      title: 'Tournament Entry',
-      subtitle: 'Register your club into district leagues and cups',
-      icon: Trophy,
-    },
-    {
-      id: 'TRIALS_REGISTRATION',
-      title: 'Youth Trials',
-      subtitle: 'Apply for Sub-Junior & Youth district scouting',
-      icon: Users,
-    },
-    {
-      id: 'COACH_REFEREE',
-      title: 'Coaching & Referees',
-      subtitle: 'Register for AIFF licensing courses & clinics',
-      icon: Award,
-    },
-    {
-      id: 'VOLUNTEER',
-      title: 'Volunteer',
-      subtitle: 'Support match-day operations & grassroots events',
-      icon: HeartHandshake,
-    },
+  const programOptions = [
+    { value: 'TRIALS_REGISTRATION', label: 'Youth Trials & Talent Hunt' },
+    { value: 'CLUB_AFFILIATION', label: 'Club Affiliation & Charter' },
+    { value: 'TOURNAMENT_ENTRY', label: 'Tournament & League Entry' },
+    { value: 'COACH_REFEREE', label: 'Coaching & Referee Clinics' },
+    { value: 'VOLUNTEER', label: 'Volunteer & Match-Day Support' },
+    { value: 'GENERAL_CONTACT', label: 'General Football Inquiry' },
   ];
-
-  const handleTabChange = (type) => {
-    setActiveFormType(type);
-    setSubmittedRef(null);
-    setError('');
-  };
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -70,15 +38,16 @@ export const GetInvolved = () => {
     setError('');
 
     try {
+      const selectedProgramLabel = programOptions.find((p) => p.value === formData.enquiry_type)?.label || 'Application';
       const payload = {
         ...formData,
-        enquiry_type: activeFormType,
-        subject: formData.subject || `${formTabs.find(t => t.id === activeFormType)?.title} Submission`,
+        subject: formData.subject.trim() || `${selectedProgramLabel} Application`,
       };
 
       const res = await enquiryService.submitEnquiry(payload);
-      setSubmittedRef(`GDFA-ENQ-${res.id || Math.floor(1000 + Math.random() * 9000)}`);
+      setSubmittedRef(`GDFA-ENQ-${res?.id || Math.floor(1000 + Math.random() * 9000)}`);
       setFormData({
+        enquiry_type: 'TRIALS_REGISTRATION',
         full_name: '',
         email: '',
         phone: '',
@@ -88,20 +57,28 @@ export const GetInvolved = () => {
         honeypot: '',
       });
     } catch (err) {
-      setError(err.message || 'Failed to submit application. Please check all fields.');
+      setError(err?.message || 'Failed to submit application. Please verify all fields.');
     } finally {
       setSubmitting(false);
     }
   };
 
-  const currentTab = formTabs.find((t) => t.id === activeFormType);
-
   return (
     <div className="space-y-8 sm:space-y-12 pb-16">
       {/* Header Banner */}
       <section className="bg-gdfa-navy text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
-        <div className="max-w-7xl mx-auto space-y-3 relative z-10">
-          <div className="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+        {/* Subtle background photo with high-contrast overlay */}
+        <div className="absolute inset-0 pointer-events-none opacity-20">
+          <img
+            src="/images/gdfa-flag-parade.jpg"
+            alt=""
+            className="w-full h-full object-cover object-center filter blur-xs"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-gdfa-navy via-slate-900/95 to-gdfa-navy/95 pointer-events-none" />
+
+        <div className="max-w-5xl mx-auto space-y-3 relative z-10 text-center sm:text-left">
+          <div className="flex items-center justify-center sm:justify-start space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
             <Link to="/" className="hover:text-white transition">Home</Link>
             <span>/</span>
             <span className="text-white">Get Involved</span>
@@ -109,219 +86,207 @@ export const GetInvolved = () => {
           <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
             Get Involved in Gwalior Football
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed font-normal">
-            Register your club, enter district competitions, enrol for state youth trials, or qualify as an accredited match official.
+          <p className="text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed font-normal">
+            Register your club, apply for youth scouting trials, enrol in referee courses, or join official district football programs.
           </p>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-          {/* Left Column: Form Selector Tabs */}
-          <div className="lg:col-span-4 space-y-2 sm:space-y-3">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">
-              Select Registration Program
-            </span>
-            {/* Mobile horizontal snap chip container, vertical stack on desktop */}
-            <div className="flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0 scrollbar-none snap-x">
-              {formTabs.map((tab) => {
-                const Icon = tab.icon;
-                const isSelected = activeFormType === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => handleTabChange(tab.id)}
-                    className={`text-left p-3 sm:p-4 rounded-2xl border transition flex items-center lg:items-start space-x-3 shrink-0 lg:shrink w-auto lg:w-full snap-start active:scale-95 ${
-                      isSelected
-                        ? 'bg-gdfa-navy text-white border-gdfa-navy shadow-md ring-2 ring-gdfa-red'
-                        : 'bg-white text-slate-700 hover:bg-slate-50 border-slate-200 shadow-2xs'
-                    }`}
-                  >
-                    <div
-                      className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                        isSelected ? 'bg-white/10 text-gdfa-gold' : 'bg-slate-100 text-gdfa-navy'
-                      }`}
-                    >
-                      <Icon size={18} />
-                    </div>
-                    <div className="truncate">
-                      <h3 className="font-heading font-bold text-xs sm:text-sm leading-tight truncate">{tab.title}</h3>
-                      <p className={`text-[11px] mt-0.5 leading-snug hidden lg:block ${isSelected ? 'text-slate-300' : 'text-slate-500'}`}>
-                        {tab.subtitle}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
+      {/* Main Content Area */}
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm">
+          <div className="pb-5 border-b border-slate-100 mb-6">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-gdfa-red uppercase tracking-wider mb-1">
+              <Shield size={14} />
+              <span>Official Registration Form</span>
             </div>
+            <h2 className="font-heading font-black text-2xl text-gdfa-navy">
+              Application & Participation Form
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 mt-1">
+              Please enter your details below. All submissions are directly recorded in the GDFA administrative registry.
+            </p>
           </div>
 
-          {/* Right Column: Form Container */}
-          <div className="lg:col-span-8 bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-10 border border-slate-200 shadow-xs">
-            <div className="pb-4 sm:pb-6 border-b border-slate-100 mb-6">
-              <span className="text-xs font-bold text-gdfa-red uppercase tracking-wider block">
-                Official Submission Form
-              </span>
-              <h2 className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy mt-1">
-                {currentTab?.title}
-              </h2>
-              <p className="text-xs text-slate-500 mt-1">{currentTab?.subtitle}</p>
-            </div>
-
-            {submittedRef ? (
-              <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 sm:p-10 text-center space-y-4">
-                <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
-                  <CheckCircle2 size={32} />
-                </div>
-                <h3 className="font-heading font-black text-xl sm:text-2xl text-emerald-900">
-                  Application Submitted Successfully
-                </h3>
-                <p className="text-xs sm:text-sm text-emerald-700 max-w-md mx-auto leading-relaxed">
-                  Your registration enquiry has been recorded in the GDFA administrative registry. Our secretariat team will review your application and contact you.
-                </p>
-                <div className="inline-block bg-white border border-emerald-300 rounded-xl px-4 py-2 font-mono text-xs font-bold text-emerald-800 shadow-2xs">
-                  Application Ref: {submittedRef}
-                </div>
-                <div className="pt-2">
-                  <button
-                    onClick={() => setSubmittedRef(null)}
-                    className="text-xs font-bold text-gdfa-navy hover:text-gdfa-red underline"
-                  >
-                    Submit another application
-                  </button>
-                </div>
+          {submittedRef ? (
+            <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 sm:p-10 text-center space-y-4">
+              <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center shadow-xs">
+                <CheckCircle2 size={36} />
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-                {error && (
-                  <div className="bg-rose-50 border border-rose-200 text-gdfa-red p-3.5 rounded-xl text-xs flex items-center gap-2">
-                    <AlertCircle size={16} className="shrink-0" />
-                    <span>{error}</span>
-                  </div>
-                )}
+              <h3 className="font-heading font-black text-2xl text-emerald-950">
+                Application Submitted Successfully
+              </h3>
+              <p className="text-xs sm:text-sm text-emerald-800 max-w-md mx-auto leading-relaxed">
+                Your application has been received by the secretariat. Our administrative desk will review your details and connect with you.
+              </p>
+              <div className="inline-block bg-white border border-emerald-300 rounded-xl px-5 py-2.5 font-mono text-xs sm:text-sm font-bold text-emerald-900 shadow-xs">
+                Application Ref: {submittedRef}
+              </div>
+              <div className="pt-3">
+                <button
+                  type="button"
+                  onClick={() => setSubmittedRef(null)}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-gdfa-navy hover:text-gdfa-red transition underline"
+                >
+                  <span>Submit another application</span>
+                  <ArrowRight size={13} />
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-5">
+              {error && (
+                <div className="bg-rose-50 border border-rose-200 text-gdfa-red p-4 rounded-xl text-xs flex items-center gap-2.5">
+                  <AlertCircle size={16} className="shrink-0" />
+                  <span>{error}</span>
+                </div>
+              )}
 
-                {/* Honeypot field */}
-                <input
-                  type="text"
-                  name="honeypot"
-                  value={formData.honeypot}
+              {/* Honeypot field (anti-spam) */}
+              <input
+                type="text"
+                name="honeypot"
+                value={formData.honeypot}
+                onChange={handleChange}
+                className="hidden"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+
+              {/* Program Category Selector */}
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  Select Program / Category *
+                </label>
+                <select
+                  name="enquiry_type"
+                  value={formData.enquiry_type}
                   onChange={handleChange}
-                  className="hidden"
-                  tabIndex={-1}
-                  autoComplete="off"
-                />
+                  required
+                  className="w-full bg-slate-50 border border-slate-300 text-sm font-semibold text-slate-900 rounded-xl px-4 py-3.5 outline-hidden focus:border-gdfa-navy focus:bg-white focus:ring-2 focus:ring-gdfa-navy/20 transition cursor-pointer"
+                >
+                  {programOptions.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      name="full_name"
-                      required
-                      autoComplete="name"
-                      value={formData.full_name}
-                      onChange={handleChange}
-                      placeholder="e.g. Ramesh Chandra Sharma"
-                      className="w-full bg-slate-50 border border-slate-200 text-base sm:text-sm rounded-xl px-4 py-3.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
-                      Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      required
-                      inputMode="email"
-                      autoComplete="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="e.g. ramesh@example.com"
-                      className="w-full bg-slate-50 border border-slate-200 text-base sm:text-sm rounded-xl px-4 py-3.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
-                      Contact Phone Number *
-                    </label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      required
-                      inputMode="tel"
-                      autoComplete="tel"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="e.g. +91 94251 23456"
-                      className="w-full bg-slate-50 border border-slate-200 text-base sm:text-sm rounded-xl px-4 py-3.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
-                      Club / School / Academy
-                    </label>
-                    <input
-                      type="text"
-                      name="club_or_organization"
-                      value={formData.club_or_organization}
-                      onChange={handleChange}
-                      placeholder="e.g. Scindia School / Morar FC"
-                      className="w-full bg-slate-50 border border-slate-200 text-base sm:text-sm rounded-xl px-4 py-3.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
-                    />
-                  </div>
-                </div>
-
+              {/* Full Name & Email */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
-                    Subject / Application Specifics
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-800 mb-1.5">
+                    Full Name *
                   </label>
                   <input
                     type="text"
-                    name="subject"
-                    value={formData.subject}
+                    name="full_name"
+                    required
+                    autoComplete="name"
+                    value={formData.full_name}
                     onChange={handleChange}
-                    placeholder={`e.g. ${currentTab?.title} Application`}
-                    className="w-full bg-slate-50 border border-slate-200 text-base sm:text-sm rounded-xl px-4 py-3.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
+                    placeholder="Enter your full name"
+                    className="w-full bg-slate-50 border border-slate-300 text-slate-900 placeholder:text-slate-400 font-medium text-base sm:text-sm rounded-xl px-4 py-3.5 outline-hidden focus:bg-white focus:border-gdfa-navy focus:ring-2 focus:ring-gdfa-navy/20 transition"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
-                    Detailed Notes / Player DOB / Experience *
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-800 mb-1.5">
+                    Email Address *
                   </label>
-                  <textarea
-                    name="message"
-                    rows={4}
+                  <input
+                    type="email"
+                    name="email"
                     required
-                    value={formData.message}
+                    inputMode="email"
+                    autoComplete="email"
+                    value={formData.email}
                     onChange={handleChange}
-                    placeholder="Provide relevant information (e.g. player date of birth, coaching experience, or club registration history)..."
-                    className="w-full bg-slate-50 border border-slate-200 text-base sm:text-sm rounded-xl px-4 py-3.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
+                    placeholder="name@example.com"
+                    className="w-full bg-slate-50 border border-slate-300 text-slate-900 placeholder:text-slate-400 font-medium text-base sm:text-sm rounded-xl px-4 py-3.5 outline-hidden focus:bg-white focus:border-gdfa-navy focus:ring-2 focus:ring-gdfa-navy/20 transition"
+                  />
+                </div>
+              </div>
+
+              {/* Phone & Club/Academy */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-800 mb-1.5">
+                    Contact Phone Number *
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    required
+                    inputMode="tel"
+                    autoComplete="tel"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="+91 00000 00000"
+                    className="w-full bg-slate-50 border border-slate-300 text-slate-900 placeholder:text-slate-400 font-medium text-base sm:text-sm rounded-xl px-4 py-3.5 outline-hidden focus:bg-white focus:border-gdfa-navy focus:ring-2 focus:ring-gdfa-navy/20 transition"
                   />
                 </div>
 
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson active:scale-98 text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-3.5 rounded-xl shadow-md transition disabled:opacity-50"
-                  >
-                    <Send size={15} />
-                    <span>{submitting ? 'Submitting Application...' : 'Submit Official Application'}</span>
-                  </button>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-800 mb-1.5">
+                    Club / School / Academy <span className="text-slate-400 font-normal lowercase">(optional)</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="club_or_organization"
+                    value={formData.club_or_organization}
+                    onChange={handleChange}
+                    placeholder="Enter affiliated organization name"
+                    className="w-full bg-slate-50 border border-slate-300 text-slate-900 placeholder:text-slate-400 font-medium text-base sm:text-sm rounded-xl px-4 py-3.5 outline-hidden focus:bg-white focus:border-gdfa-navy focus:ring-2 focus:ring-gdfa-navy/20 transition"
+                  />
                 </div>
-              </form>
-            )}
-          </div>
+              </div>
+
+              {/* Subject */}
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-800 mb-1.5">
+                  Subject / Application Title <span className="text-slate-400 font-normal lowercase">(optional)</span>
+                </label>
+                <input
+                  type="text"
+                  name="subject"
+                  value={formData.subject}
+                  onChange={handleChange}
+                  placeholder="e.g. Under-15 Trials Registration / Club Affiliation"
+                  className="w-full bg-slate-50 border border-slate-300 text-slate-900 placeholder:text-slate-400 font-medium text-base sm:text-sm rounded-xl px-4 py-3.5 outline-hidden focus:bg-white focus:border-gdfa-navy focus:ring-2 focus:ring-gdfa-navy/20 transition"
+                />
+              </div>
+
+              {/* Detailed Message */}
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-800 mb-1.5">
+                  Application Details / Message *
+                </label>
+                <textarea
+                  name="message"
+                  rows={4}
+                  required
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="Please enter your player date of birth, previous playing experience, club background, or any specific questions..."
+                  className="w-full bg-slate-50 border border-slate-300 text-slate-900 placeholder:text-slate-400 font-medium text-base sm:text-sm rounded-xl px-4 py-3.5 outline-hidden focus:bg-white focus:border-gdfa-navy focus:ring-2 focus:ring-gdfa-navy/20 transition"
+                />
+              </div>
+
+              {/* Submit CTA */}
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson active:scale-98 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-8 py-3.5 rounded-xl shadow-md transition disabled:opacity-50"
+                >
+                  <Send size={15} />
+                  <span>{submitting ? 'Submitting Application...' : 'Submit Application'}</span>
+                </button>
+              </div>
+            </form>
+          )}
         </div>
       </div>
     </div>

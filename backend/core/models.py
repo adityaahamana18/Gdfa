@@ -86,7 +86,7 @@ class SiteSetting(models.Model):
     email = models.EmailField(blank=True, default='')
     phone = models.CharField(max_length=30, blank=True, default='')
     emergency_contact = models.CharField(max_length=30, blank=True, default='')
-    office_address = models.TextField(default='GDFA Secretariat, Captain Roop Singh Stadium Complex, Gwalior, Madhya Pradesh - 474002')
+    office_address = models.TextField(blank=True, default='')
     office_hours = models.CharField(max_length=150, default='Monday – Saturday: 10:00 AM – 06:00 PM IST')
     
     facebook_url = models.URLField(blank=True, default='https://facebook.com/gdfagwalior')
