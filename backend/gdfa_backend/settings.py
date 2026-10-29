@@ -10,7 +10,10 @@ load_dotenv(BASE_DIR / '.env')
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'django-insecure-gdfa-official-portal-gwalior-secret-key-2026')
 DEBUG = os.getenv('DJANGO_DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = os.getenv('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,testserver').split(',')
+ALLOWED_HOSTS = [h.strip() for h in os.getenv('DJANGO_ALLOWED_HOSTS', '*').split(',') if h.strip()]
+CSRF_TRUSTED_ORIGINS = [
+    o.strip() for o in os.getenv('DJANGO_CSRF_TRUSTED_ORIGINS', 'http://localhost:5173,http://127.0.0.1:5173,https://*.vercel.app,https://*.onrender.com').split(',') if o.strip()
+]
 
 AUTH_USER_MODEL = 'core.User'
 
@@ -68,9 +71,51 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'gdfa_backend.wsgi.application'
 
-# Database Configuration with PostgreSQL and SQLite fallback
-DB_ENGINE = os.getenv('DB_ENGINE', 'sqlite')
-if DB_ENGINE == 'postgres':
+# Database Configuration with PostgreSQL, DATABASE_URL, and SQLite fallback
+from urllib.parse import urlparse, unquote
+
+DATABASE_URL = os.getenv('DATABASE_URL')
+if DATABASE_URL:
+    url = urlparse(DATABASE_URL)
+    
+    # Resolve hostaddr if local DNS cannot resolve it (e.g. on restricted local router)
+    host_addr = None
+    try:
+        import socket
+        socket.gethostbyname(url.hostname)
+    except Exception:
+        try:
+            import urllib.request, json
+            req = urllib.request.Request(
+                f"https://dns.google/resolve?name={url.hostname}&type=A",
+                headers={'User-Agent': 'Mozilla/5.0'}
+            )
+            with urllib.request.urlopen(req, timeout=3) as resp:
+                data = json.loads(resp.read().decode('utf-8'))
+                for ans in data.get('Answer', []):
+                    if ans.get('type') == 1:
+                        host_addr = ans.get('data')
+                        break
+        except Exception:
+            host_addr = '13.251.17.193'
+
+    db_options = {'sslmode': 'require'}
+    if host_addr:
+        db_options['hostaddr'] = host_addr
+
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': url.path[1:],
+            'USER': url.username,
+            'PASSWORD': unquote(url.password or ''),
+            'HOST': url.hostname,
+            'PORT': url.port or 5432,
+            'CONN_MAX_AGE': 600,
+            'OPTIONS': db_options,
+        }
+    }
+elif os.getenv('DB_ENGINE') == 'postgres':
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
@@ -79,6 +124,7 @@ if DB_ENGINE == 'postgres':
             'PASSWORD': os.getenv('DB_PASSWORD', 'postgres'),
             'HOST': os.getenv('DB_HOST', 'localhost'),
             'PORT': os.getenv('DB_PORT', '5432'),
+            'CONN_MAX_AGE': 600,
         }
     }
 else:
