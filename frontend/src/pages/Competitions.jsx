@@ -115,16 +115,16 @@ export const Competitions = () => {
           {filteredComps.map((comp) => (
             <div
               key={comp.id}
-              className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs card-hover flex flex-col justify-between"
+              className="glass-card-interactive rounded-3xl overflow-hidden flex flex-col justify-between group"
             >
               <div>
-                <div className="relative h-48 overflow-hidden bg-slate-900">
+                <div className="relative h-52 overflow-hidden bg-slate-900">
                   <img
                     src={comp.banner_url || '/images/gdfa-u15-league-banner.jpg'}
                     alt={comp.name}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent" />
                   <div className="absolute top-4 left-4">
                     <Badge
                       variant={comp.status === 'ONGOING' ? 'live' : comp.status === 'COMPLETED' ? 'dark' : 'warning'}
@@ -137,7 +137,7 @@ export const Competitions = () => {
                     <span className="text-[11px] font-bold text-gdfa-gold uppercase tracking-wider block">
                       Season {comp.season} • {comp.category_display}
                     </span>
-                    <h3 className="font-heading font-black text-white text-xl leading-tight mt-0.5">
+                    <h3 className="font-heading font-black text-white text-xl leading-tight mt-0.5 group-hover:text-gdfa-gold transition-colors">
                       {comp.name}
                     </h3>
                   </div>
@@ -149,15 +149,15 @@ export const Competitions = () => {
                   </p>
 
                   <div className="grid grid-cols-3 gap-2 py-3 border-y border-slate-100 text-center">
-                    <div className="bg-slate-50 p-2 rounded-lg">
+                    <div className="bg-slate-50 p-2 rounded-xl border border-slate-100">
                       <span className="block text-xs font-bold text-gdfa-navy">Win</span>
                       <span className="text-[11px] text-slate-500 font-semibold">{comp.points_for_win} Pts</span>
                     </div>
-                    <div className="bg-slate-50 p-2 rounded-lg">
+                    <div className="bg-slate-50 p-2 rounded-xl border border-slate-100">
                       <span className="block text-xs font-bold text-gdfa-navy">Draw</span>
                       <span className="text-[11px] text-slate-500 font-semibold">{comp.points_for_draw} Pt</span>
                     </div>
-                    <div className="bg-slate-50 p-2 rounded-lg">
+                    <div className="bg-slate-50 p-2 rounded-xl border border-slate-100">
                       <span className="block text-xs font-bold text-gdfa-navy">Loss</span>
                       <span className="text-[11px] text-slate-500 font-semibold">{comp.points_for_loss} Pts</span>
                     </div>
@@ -168,7 +168,7 @@ export const Competitions = () => {
               <div className="p-6 pt-0">
                 <button
                   onClick={() => openCompetitionModal(comp)}
-                  className="w-full flex items-center justify-center gap-2 bg-gdfa-navy hover:bg-gdfa-blue text-white text-xs font-bold uppercase tracking-wider py-3 rounded-lg shadow-xs transition"
+                  className="w-full flex items-center justify-center gap-2 bg-gdfa-navy hover:bg-gdfa-red text-white text-xs font-extrabold uppercase tracking-wider py-3 rounded-xl shadow-xs transition duration-300"
                 >
                   <Trophy size={14} className="text-gdfa-gold" />
                   <span>Open Competition Hub</span>

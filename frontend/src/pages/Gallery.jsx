@@ -45,34 +45,34 @@ export const Gallery = () => {
           {albums.map((album) => (
             <div
               key={album.id}
-              className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs card-hover flex flex-col justify-between"
+              className="glass-card-interactive rounded-3xl overflow-hidden flex flex-col justify-between group"
             >
               <div>
-                <div className="relative h-56 bg-slate-900 overflow-hidden group">
+                <div className="relative h-60 bg-slate-900 overflow-hidden">
                   <img
                     src={album.cover_image_url || '/images/gdfa-flag-parade.jpg'}
                     alt={album.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-106 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
                   <div className="absolute top-3 left-3">
                     <Badge variant="primary" size="sm">
                       {album.category}
                     </Badge>
                   </div>
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-xs">
-                    <span className="flex items-center gap-1 font-semibold">
-                      <Image size={13} />
-                      <span>{album.assets_count || album.assets?.length || 0} Assets</span>
+                    <span className="flex items-center gap-1.5 font-bold">
+                      <Image size={14} className="text-gdfa-gold" />
+                      <span>{album.assets_count || album.assets?.length || 0} Photos</span>
                     </span>
-                    <span className="text-slate-300 text-[11px]">
+                    <span className="text-slate-300 text-[11px] font-mono">
                       {new Date(album.event_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                     </span>
                   </div>
                 </div>
 
                 <div className="p-6 space-y-2">
-                  <h3 className="font-heading font-black text-slate-900 text-base leading-snug">
+                  <h3 className="font-heading font-black text-slate-900 text-base sm:text-lg leading-snug group-hover:text-gdfa-red transition-colors">
                     {album.title}
                   </h3>
                   <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
@@ -84,7 +84,7 @@ export const Gallery = () => {
               <div className="p-6 pt-0">
                 <button
                   onClick={() => setSelectedAlbum(album)}
-                  className="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-gdfa-navy hover:text-white text-slate-800 text-xs font-bold uppercase tracking-wider py-2.5 rounded-lg transition"
+                  className="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-gdfa-red hover:text-white text-slate-800 text-xs font-extrabold uppercase tracking-wider py-3 rounded-xl transition duration-300 shadow-xs"
                 >
                   <Eye size={14} />
                   <span>View Photos</span>

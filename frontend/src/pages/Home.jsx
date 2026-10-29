@@ -291,32 +291,50 @@ export const Home = () => {
 
               {/* Action Buttons with Refined Hover States */}
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
                   <Link
                     to={currentHeroSlide?.cta_url || '/competitions'}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-sm shadow-xl transition"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 shimmer-button text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-lg shadow-xl shadow-red-950/40 transition hover:shadow-red-900/60"
                   >
                     <span>{currentHeroSlide?.cta_text || 'Explore Competitions'}</span>
                     <ArrowRight size={16} />
                   </Link>
                 </motion.div>
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
                   <Link
-                    to="/matches"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-3.5 rounded-sm border border-white/25 transition shadow-sm"
+                    to="/get-involved"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-3.5 rounded-lg border border-white/25 backdrop-blur-md transition shadow-sm"
                   >
-                    <span>Match Centre & Scores</span>
+                    <Sparkles size={15} className="text-gdfa-gold" />
+                    <span>Join GDFA / Trials</span>
                   </Link>
                 </motion.div>
               </div>
 
-              <div className="pt-4 border-t border-white/15 flex items-center gap-3 text-xs text-slate-200">
-                <span className="flex items-center gap-1 text-gdfa-gold font-bold">
-                  <Award size={14} />
-                  <span>{settings?.affiliated_to || 'MPFA & AIFF Affiliated'}</span>
-                </span>
-                <span>•</span>
-                <span className="text-slate-200">Captain Roop Singh Stadium Arena</span>
+              {/* Interactive Hero Slide Indicator Pills */}
+              <div className="pt-3 flex items-center justify-between border-t border-white/15">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="text-[10px] font-mono text-slate-300 uppercase tracking-widest mr-1.5 font-bold">Slides:</span>
+                  {activeHeroSlides.map((s, idx) => (
+                    <button
+                      key={s.id || idx}
+                      type="button"
+                      onClick={() => setHeroSlideIdx(idx)}
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        idx === (heroSlideIdx % activeHeroSlides.length)
+                          ? 'w-7 bg-gdfa-red shadow-sm shadow-red-500/80'
+                          : 'w-2 bg-white/35 hover:bg-white/70'
+                      }`}
+                      aria-label={`Go to slide ${idx + 1}`}
+                      title={s.title}
+                    />
+                  ))}
+                </div>
+
+                <div className="hidden sm:flex items-center gap-1.5 text-[11px] text-gdfa-gold font-bold">
+                  <Award size={13} />
+                  <span>AIFF & MPFA</span>
+                </div>
               </div>
             </motion.div>
 
@@ -382,9 +400,87 @@ export const Home = () => {
       </section>
 
       {/* ========================================================
+          1.5 FEDERATION IMPACT METRICS & QUICK ACTION HUB
+         ======================================================== */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-12 relative z-30">
+        <Reveal direction="up" delay={0.05}>
+          {/* Animated 4-Metric Stats Bar */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+            <motion.div 
+              whileHover={{ y: -4 }}
+              className="bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-lg hover:shadow-xl hover:border-gdfa-red/40 transition-all flex items-center gap-3.5"
+            >
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-red-50 text-gdfa-red flex items-center justify-center shrink-0 border border-red-100">
+                <Shield size={22} className="stroke-[2.2]" />
+              </div>
+              <div className="min-w-0">
+                <span className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy block tracking-tight leading-none">
+                  {settings?.established_year || '1952'}
+                </span>
+                <span className="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider block mt-1 truncate">
+                  Estd. Legacy (74+ Yrs)
+                </span>
+              </div>
+            </motion.div>
+
+            <motion.div 
+              whileHover={{ y: -4 }}
+              className="bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-lg hover:shadow-xl hover:border-gdfa-red/40 transition-all flex items-center gap-3.5"
+            >
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-50 text-gdfa-gold flex items-center justify-center shrink-0 border border-amber-100">
+                <Users size={22} className="stroke-[2.2]" />
+              </div>
+              <div className="min-w-0">
+                <span className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy block tracking-tight leading-none">
+                  1,200+
+                </span>
+                <span className="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider block mt-1 truncate">
+                  Registered Athletes
+                </span>
+              </div>
+            </motion.div>
+
+            <motion.div 
+              whileHover={{ y: -4 }}
+              className="bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-lg hover:shadow-xl hover:border-gdfa-red/40 transition-all flex items-center gap-3.5"
+            >
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-blue-50 text-gdfa-blue flex items-center justify-center shrink-0 border border-blue-100">
+                <Trophy size={22} className="stroke-[2.2]" />
+              </div>
+              <div className="min-w-0">
+                <span className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy block tracking-tight leading-none">
+                  30+
+                </span>
+                <span className="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider block mt-1 truncate">
+                  Affiliated Clubs
+                </span>
+              </div>
+            </motion.div>
+
+            <motion.div 
+              whileHover={{ y: -4 }}
+              className="bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-lg hover:shadow-xl hover:border-gdfa-red/40 transition-all flex items-center gap-3.5"
+            >
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100">
+                <CheckCircle2 size={22} className="stroke-[2.2]" />
+              </div>
+              <div className="min-w-0">
+                <span className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy block tracking-tight leading-none">
+                  AIFF & MPFA
+                </span>
+                <span className="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider block mt-1 truncate">
+                  Sanctioned Body
+                </span>
+              </div>
+            </motion.div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ========================================================
           2. OFFICIAL MATCH CENTRE (Scoreboard Cards)
          ======================================================== */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-14 relative z-20">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
         <Reveal direction="up" delay={0.1}>
           <div className="bg-white rounded-xl shadow-xl border border-gdfa-border p-5 sm:p-7">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-4 border-b border-slate-100 gap-2">
@@ -1199,34 +1295,109 @@ export const Home = () => {
          ======================================================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal direction="up">
-          <div className="bg-gdfa-navy text-white rounded-3xl p-8 sm:p-14 relative overflow-hidden border-t-4 border-gdfa-red shadow-2xl">
-            {/* Subtle stadium floodlight glow */}
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(214,40,57,0.2)_0%,rgba(16,29,53,0.9)_60%,rgba(16,29,53,1)_100%)] pointer-events-none" />
+          <div className="bg-gdfa-navy text-white rounded-3xl p-6 sm:p-12 lg:p-14 relative overflow-hidden border-t-4 border-gdfa-red shadow-2xl">
+            {/* Ambient floodlight & pattern */}
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(214,40,57,0.25)_0%,rgba(16,29,53,0.92)_60%,rgba(16,29,53,1)_100%)] pointer-events-none" />
+            <div className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-red-600/10 blur-3xl pointer-events-none" />
             
-            <div className="relative z-10 max-w-2xl space-y-4">
-              <span className="inline-block bg-gdfa-red text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-sm shadow-xs">
-                District Player & Club Pathways
-              </span>
-              <h2 className="font-heading font-black text-2xl sm:text-4xl text-white tracking-tight leading-tight">
-                Get Involved with Gwalior District Football
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-                Whether you are an aspiring youth footballer aiming for state trials, an academy seeking official GDFA accreditation, or a certified referee looking to officiate district tournaments, our secretariat invites your participation.
-              </p>
-              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+            <div className="relative z-10 space-y-8">
+              <div className="max-w-2xl space-y-3">
+                <span className="inline-flex items-center gap-2 bg-gdfa-red text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-xs">
+                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
+                  <span>District Player & Club Pathways 2026</span>
+                </span>
+                <h2 className="font-heading font-black text-2xl sm:text-4xl text-white tracking-tight leading-tight">
+                  Get Involved with Gwalior District Football
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+                  Whether you are an aspiring youth footballer aiming for state trials, an academy seeking official GDFA accreditation, or a referee looking to officiate tournaments, our secretariat invites your participation.
+                </p>
+              </div>
+
+              {/* 3 Interactive Pathway Cards */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <motion.div 
+                  whileHover={{ y: -4, borderColor: 'rgba(214,40,57,0.6)' }}
+                  className="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/15 space-y-3 flex flex-col justify-between transition-all"
+                >
+                  <div className="space-y-2">
+                    <div className="w-10 h-10 rounded-xl bg-gdfa-red/20 text-gdfa-red flex items-center justify-center font-bold">
+                      <Users size={20} className="text-red-400" />
+                    </div>
+                    <h3 className="font-heading font-bold text-white text-base">For Players & Athletes</h3>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      Register for district league trials, scout camps, and AIFF CRS digital football credentials.
+                    </p>
+                  </div>
                   <Link
                     to="/get-involved"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-sm shadow-md transition"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-gdfa-gold hover:text-white transition group pt-2"
+                  >
+                    <span>Player Registration</span>
+                    <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </motion.div>
+
+                <motion.div 
+                  whileHover={{ y: -4, borderColor: 'rgba(214,40,57,0.6)' }}
+                  className="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/15 space-y-3 flex flex-col justify-between transition-all"
+                >
+                  <div className="space-y-2">
+                    <div className="w-10 h-10 rounded-xl bg-gdfa-gold/20 text-gdfa-gold flex items-center justify-center font-bold">
+                      <Shield size={20} className="text-amber-400" />
+                    </div>
+                    <h3 className="font-heading font-bold text-white text-base">For Clubs & Academies</h3>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      Affiliate your football club, register academy rosters, and participate in sanctioned leagues.
+                    </p>
+                  </div>
+                  <Link
+                    to="/get-involved"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-gdfa-gold hover:text-white transition group pt-2"
+                  >
+                    <span>Club Affiliation</span>
+                    <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </motion.div>
+
+                <motion.div 
+                  whileHover={{ y: -4, borderColor: 'rgba(214,40,57,0.6)' }}
+                  className="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/15 space-y-3 flex flex-col justify-between transition-all"
+                >
+                  <div className="space-y-2">
+                    <div className="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold">
+                      <Award size={20} className="text-blue-400" />
+                    </div>
+                    <h3 className="font-heading font-bold text-white text-base">For Referees & Coaches</h3>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      Enroll in AIFF D-License clinics, Cat-5 referee workshops, and technical seminars.
+                    </p>
+                  </div>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-gdfa-gold hover:text-white transition group pt-2"
+                  >
+                    <span>Technical Desk</span>
+                    <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </motion.div>
+              </div>
+
+              {/* Main CTA Buttons */}
+              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+                  <Link
+                    to="/get-involved"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 shimmer-button text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-7 py-3.5 rounded-lg shadow-xl shadow-red-950/40 transition hover:shadow-red-900/60"
                   >
                     <span>Register for Trials & Affiliation</span>
                     <ArrowRight size={15} />
                   </Link>
                 </motion.div>
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
                   <Link
                     to="/contact"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-3.5 rounded-sm border border-white/20 transition"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-lg border border-white/20 backdrop-blur-md transition"
                   >
                     <span>Contact Secretariat</span>
                   </Link>
