@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { governanceService, siteService } from '../api/client';
 import { 
-  Users, Award, Shield, Mail, Phone, Calendar, CheckCircle2, 
+  Users, Award, Shield, Mail, Phone, CheckCircle2, 
   Crown, Star, Briefcase, FileCheck, ArrowRight, Sparkles 
 } from 'lucide-react';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
@@ -97,7 +97,7 @@ export const Governance = () => {
                 Committee & Governance Roster
               </h1>
               <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed font-normal mt-2">
-                Official governing council, elected executive officers, and statutory office bearers of Gwalior District Football Association (Mandate 2024–2028).
+                Official governing council, executive officers, and statutory office bearers of Gwalior District Football Association.
               </p>
             </div>
 
@@ -199,7 +199,7 @@ export const Governance = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
 
         {/* ========================================================
-            SECTION A: OFFICE OF THE PRESIDENT
+            SECTION 1: OFFICE OF THE PRESIDENT
            ======================================================== */}
         {showPresident && president && (
           <section className="space-y-6">
@@ -251,12 +251,7 @@ export const Governance = () => {
                       <h3 className="font-heading font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
                         {president.name}
                       </h3>
-                      <div className="flex items-center gap-3 text-xs text-slate-500 font-semibold pt-1">
-                        <span className="flex items-center gap-1 text-gdfa-red">
-                          <Calendar size={13} />
-                          <span>Elected Mandate: {president.term_start} – {president.term_end}</span>
-                        </span>
-                        <span>•</span>
+                      <div className="flex items-center gap-2 text-xs text-slate-600 font-semibold pt-1">
                         <span className="flex items-center gap-1 text-emerald-700">
                           <CheckCircle2 size={13} />
                           <span>AIFF & MPFA Accredited Council</span>
@@ -269,7 +264,7 @@ export const Governance = () => {
                     </p>
 
                     <div className="pt-2 flex items-center gap-3">
-                      <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Credentials:</span>
+                      <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Designation:</span>
                       <span className="text-xs font-bold text-slate-800 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-2xs">
                         Official Signatory
                       </span>
@@ -285,7 +280,68 @@ export const Governance = () => {
         )}
 
         {/* ========================================================
-            SECTION B: GENERAL SECRETARY & TREASURER (Core Officers)
+            SECTION 2: VICE PRESIDENTS (Right below President)
+           ======================================================== */}
+        {showVicePresidents && vicePresidents.length > 0 && (
+          <section className="space-y-6">
+            <Reveal direction="up">
+              <div className="flex items-center gap-2.5 pb-2 border-b border-slate-200">
+                <Star size={22} className="text-gdfa-gold" />
+                <h2 className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy tracking-tight uppercase">
+                  Vice Presidents
+                </h2>
+                <span className="text-[10px] font-mono font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200 uppercase">
+                  Executive Council ({vicePresidents.length})
+                </span>
+              </div>
+            </Reveal>
+
+            <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {vicePresidents.map((vp) => (
+                <StaggerItem key={vp.id}>
+                  <div className="glass-card-interactive rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-xl transition-all h-full flex flex-col justify-between">
+                    <div className="flex items-start gap-4">
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-gradient-to-br from-gdfa-dark to-gdfa-navy shrink-0 ring-2 ring-slate-200 shadow-md flex items-center justify-center">
+                        {vp.photo_url ? (
+                          <img src={vp.photo_url} alt={vp.name} className="w-full h-full object-cover" />
+                        ) : (
+                          <Shield size={30} className="text-slate-400" />
+                        )}
+                      </div>
+
+                      <div className="space-y-1 min-w-0">
+                        <span className="inline-block bg-slate-100 text-gdfa-navy text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-slate-200">
+                          {vp.designation}
+                        </span>
+                        <h4 className="font-heading font-black text-slate-900 text-lg sm:text-xl truncate">
+                          {vp.name}
+                        </h4>
+                        <span className="text-xs text-gdfa-gold font-bold block">
+                          Executive Leadership Council
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="text-xs text-slate-600 leading-relaxed mt-4 pt-3 border-t border-slate-100">
+                      {vp.bio || 'Assisting in strategic council directives, district tournament supervision, and institutional relations.'}
+                    </p>
+
+                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                      <span className="flex items-center gap-1 font-bold text-emerald-700">
+                        <CheckCircle2 size={13} />
+                        <span>Accredited Officer</span>
+                      </span>
+                      <span className="font-mono text-slate-400">GDFA Council</span>
+                    </div>
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+          </section>
+        )}
+
+        {/* ========================================================
+            SECTION 3: GENERAL SECRETARY & TREASURER (Principal Officers)
            ======================================================== */}
         {((showSecretaries && secretaries.length > 0) || (showTreasurers && treasurers.length > 0)) && (
           <section className="space-y-6">
@@ -323,7 +379,7 @@ export const Governance = () => {
                           {sec.name}
                         </h4>
                         <span className="text-xs text-slate-500 font-semibold block">
-                          Term: {sec.term_start} – {sec.term_end}
+                          District Secretariat Head
                         </span>
                       </div>
                     </div>
@@ -366,7 +422,7 @@ export const Governance = () => {
                           {tr.name}
                         </h4>
                         <span className="text-xs text-slate-500 font-semibold block">
-                          Term: {tr.term_start} – {tr.term_end}
+                          Finance & Accounts Office
                         </span>
                       </div>
                     </div>
@@ -392,68 +448,7 @@ export const Governance = () => {
         )}
 
         {/* ========================================================
-            SECTION C: VICE PRESIDENTS
-           ======================================================== */}
-        {showVicePresidents && vicePresidents.length > 0 && (
-          <section className="space-y-6">
-            <Reveal direction="up">
-              <div className="flex items-center gap-2.5 pb-2 border-b border-slate-200">
-                <Star size={22} className="text-gdfa-gold" />
-                <h2 className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy tracking-tight uppercase">
-                  Vice Presidents
-                </h2>
-                <span className="text-[10px] font-mono font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200 uppercase">
-                  Executive Council ({vicePresidents.length})
-                </span>
-              </div>
-            </Reveal>
-
-            <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {vicePresidents.map((vp) => (
-                <StaggerItem key={vp.id}>
-                  <div className="glass-card-interactive rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-xl transition-all h-full flex flex-col justify-between">
-                    <div className="flex items-start gap-4">
-                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-gradient-to-br from-gdfa-dark to-gdfa-navy shrink-0 ring-2 ring-slate-200 shadow-md flex items-center justify-center">
-                        {vp.photo_url ? (
-                          <img src={vp.photo_url} alt={vp.name} className="w-full h-full object-cover" />
-                        ) : (
-                          <Shield size={30} className="text-slate-400" />
-                        )}
-                      </div>
-
-                      <div className="space-y-1 min-w-0">
-                        <span className="inline-block bg-slate-100 text-gdfa-navy text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-slate-200">
-                          {vp.designation}
-                        </span>
-                        <h4 className="font-heading font-black text-slate-900 text-lg sm:text-xl truncate">
-                          {vp.name}
-                        </h4>
-                        <span className="text-xs text-slate-500 font-semibold block">
-                          Term: {vp.term_start} – {vp.term_end}
-                        </span>
-                      </div>
-                    </div>
-
-                    <p className="text-xs text-slate-600 leading-relaxed mt-4 pt-3 border-t border-slate-100">
-                      {vp.bio || 'Assisting in strategic council directives, district tournament supervision, and institutional relations.'}
-                    </p>
-
-                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                      <span className="flex items-center gap-1 font-bold text-emerald-700">
-                        <CheckCircle2 size={13} />
-                        <span>Verified Mandate</span>
-                      </span>
-                      <span className="font-mono text-slate-400">GDFA/VP/2024</span>
-                    </div>
-                  </div>
-                </StaggerItem>
-              ))}
-            </StaggerContainer>
-          </section>
-        )}
-
-        {/* ========================================================
-            SECTION D: EXECUTIVE COMMITTEE MEMBERS (Working Council)
+            SECTION 4: EXECUTIVE COMMITTEE MEMBERS (Working Council)
            ======================================================== */}
         {showExecutiveMembers && executiveMembers.length > 0 && (
           <section className="space-y-6">
@@ -498,7 +493,7 @@ export const Governance = () => {
                     </div>
 
                     <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
-                      <span>Mandate: {m.term_start}–{m.term_end}</span>
+                      <span>Executive Council</span>
                       <span className="text-emerald-600 font-bold">Active</span>
                     </div>
                   </div>
