@@ -88,7 +88,7 @@ export const AdminLogin = () => {
                   required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="e.g. vinaykadam"
+                  placeholder="Enter your username"
                   className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl pl-10 pr-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-red transition"
                 />
               </div>
@@ -105,7 +105,7 @@ export const AdminLogin = () => {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
+                  placeholder="Enter your password"
                   className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl pl-10 pr-10 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-red transition"
                 />
                 <button

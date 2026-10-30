@@ -71,8 +71,8 @@ export const UsersManager = () => {
 
   // One-click Grant or Revoke Admin Access
   const handleToggleAdminAccess = async (user) => {
-    if (user.id === currentAdmin?.id) {
-      alert("You cannot revoke your own Primary Admin access!");
+    if (user.id === currentAdmin?.id || user.username === 'vinaykadam' || user.username === 'adityaahamana') {
+      alert("You cannot revoke Master Admin access!");
       return;
     }
 
@@ -96,8 +96,8 @@ export const UsersManager = () => {
   };
 
   const handleDeleteUser = async (user) => {
-    if (user.id === currentAdmin?.id) {
-      alert("You cannot delete the active Primary Admin account!");
+    if (user.id === currentAdmin?.id || user.username === 'vinaykadam' || user.username === 'adityaahamana') {
+      alert("You cannot delete a Master Admin account!");
       return;
     }
 
@@ -227,7 +227,7 @@ export const UsersManager = () => {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {users.map((u) => {
-                const isPrimary = u.username === 'vinaykadam' || u.id === currentAdmin?.id;
+                const isPrimary = u.username === 'vinaykadam' || u.username === 'adityaahamana' || u.id === currentAdmin?.id;
                 return (
                   <tr key={u.id} className="hover:bg-slate-50 transition">
                     <td className="py-3.5 px-4">
