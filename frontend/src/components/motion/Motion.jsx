@@ -224,15 +224,15 @@ export const CinematicIntro = ({ onComplete }) => {
                 {/* Dynamic Impact Typography Blast */}
                 <motion.div
                   initial={{ scale: 0.7, opacity: 0, y: 30 }}
-                  animate={{ scale: 1.1, opacity: [0, 1, 0], y: 0 }}
+                  animate={{ scale: 1.05, opacity: [0, 1, 0.9], y: 0 }}
                   transition={{ duration: 0.65, ease: 'easeOut' }}
-                  className="absolute text-center z-40 pointer-events-none"
+                  className="absolute text-center z-40 pointer-events-none px-4"
                 >
-                  <span className="block text-2xl sm:text-4xl font-heading font-black tracking-widest text-white uppercase drop-shadow-[0_10px_20px_rgba(0,0,0,0.9)]">
-                    GWALIOR FOOTBALL
+                  <span className="block text-2xl sm:text-4xl lg:text-5xl font-heading font-black tracking-wider text-white uppercase drop-shadow-[0_10px_25px_rgba(0,0,0,0.95)]">
+                    WHERE PASSION MEETS THE PITCH
                   </span>
-                  <span className="block text-xs sm:text-sm font-mono font-black text-gdfa-gold tracking-[0.3em] uppercase mt-1">
-                    ESTD. 1952 • MATCHDAY EXPERIENCE
+                  <span className="block text-xs sm:text-sm font-mono font-black text-gdfa-gold tracking-[0.3em] uppercase mt-2 drop-shadow-md">
+                    GWALIOR DISTRICT FOOTBALL ASSOCIATION • ESTD. 1952
                   </span>
                 </motion.div>
               </>
