@@ -398,12 +398,13 @@ export const CrazyOrbitalRings = ({ size = 'w-48 h-48', className = '' }) => {
 
 /**
  * 6. SCROLL REVEAL WRAPPER
+ * Ultra-snappy, pre-triggered reveal with zero perceptual delay.
  */
 export const Reveal = ({ 
   children, 
   direction = 'up', 
   delay = 0, 
-  duration = 0.55, 
+  duration = 0.28, 
   className = '',
 }) => {
   const prefersReduced = useReducedMotion();
@@ -413,10 +414,10 @@ export const Reveal = ({
   }
 
   const directions = {
-    up: { y: 24, x: 0 },
-    down: { y: -24, x: 0 },
-    left: { x: 28, y: 0 },
-    right: { x: -28, y: 0 },
+    up: { y: 10, x: 0 },
+    down: { y: -10, x: 0 },
+    left: { x: 12, y: 0 },
+    right: { x: -12, y: 0 },
     none: { x: 0, y: 0 },
   };
 
@@ -424,9 +425,9 @@ export const Reveal = ({
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: offset.x, y: offset.y }}
+      initial={{ opacity: 0.4, x: offset.x, y: offset.y }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
+      viewport={{ once: true, margin: '60px' }}
       transition={{ duration, delay, ease: MOTION_EASE }}
       className={className}
     >
@@ -437,11 +438,12 @@ export const Reveal = ({
 
 /**
  * 7. STAGGER CONTAINER & ITEM
+ * Ultra-fast micro-stagger for cards with zero delay.
  */
 export const StaggerContainer = ({ 
   children, 
-  stagger = 0.08, 
-  delayChildren = 0.1, 
+  stagger = 0.03, 
+  delayChildren = 0, 
   className = '' 
 }) => {
   const prefersReduced = useReducedMotion();
@@ -454,7 +456,7 @@ export const StaggerContainer = ({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: '-40px' }}
+      viewport={{ once: true, margin: '60px' }}
       variants={{
         hidden: {},
         visible: {
@@ -481,8 +483,8 @@ export const StaggerItem = ({ children, className = '' }) => {
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 20 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: MOTION_EASE } },
+        hidden: { opacity: 0.5, y: 8 },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.22, ease: MOTION_EASE } },
       }}
       className={className}
     >

@@ -415,81 +415,79 @@ export const Home = () => {
       </section>
 
       {/* ========================================================
-          1.5 FEDERATION IMPACT METRICS (VIBRANT & ANIMATED)
+          1.5 FEDERATION IMPACT METRICS (VIBRANT & INSTANT)
          ======================================================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-10 relative z-30">
-        <Reveal direction="up" delay={0.05}>
-          {/* Animated 4-Metric Stats Bar with Glowing Hover Accents */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
-            <motion.div 
-              whileHover={{ y: -5, scale: 1.02 }}
-              className="bg-gradient-to-br from-white via-red-50/30 to-white backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-red-200/80 shadow-lg hover:shadow-xl hover:shadow-red-500/10 hover:border-gdfa-red transition-all flex items-center gap-3.5"
-            >
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-red-500 to-rose-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-red-500/30">
-                <Shield size={22} className="stroke-[2.2]" />
-              </div>
-              <div className="min-w-0">
-                <span className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy block tracking-tight leading-none">
-                  {settings?.established_year || '1952'}
-                </span>
-                <span className="text-[10px] sm:text-[11px] font-extrabold text-red-700/80 uppercase tracking-wider block mt-1 truncate">
-                  Estd. Legacy (74+ Yrs)
-                </span>
-              </div>
-            </motion.div>
+        {/* Animated 4-Metric Stats Bar with Glowing Hover Accents */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+          <motion.div 
+            whileHover={{ y: -5, scale: 1.02 }}
+            className="bg-gradient-to-br from-white via-red-50/30 to-white backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-red-200/80 shadow-lg hover:shadow-xl hover:shadow-red-500/10 hover:border-gdfa-red transition-all flex items-center gap-3.5"
+          >
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-red-500 to-rose-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-red-500/30">
+              <Shield size={22} className="stroke-[2.2]" />
+            </div>
+            <div className="min-w-0">
+              <span className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy block tracking-tight leading-none">
+                {settings?.established_year || '1952'}
+              </span>
+              <span className="text-[10px] sm:text-[11px] font-extrabold text-red-700/80 uppercase tracking-wider block mt-1 truncate">
+                Estd. Legacy (74+ Yrs)
+              </span>
+            </div>
+          </motion.div>
 
-            <motion.div 
-              whileHover={{ y: -5, scale: 1.02 }}
-              className="bg-gradient-to-br from-white via-amber-50/30 to-white backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-lg hover:shadow-xl hover:shadow-amber-500/10 hover:border-amber-500 transition-all flex items-center gap-3.5"
-            >
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-amber-500/30">
-                <Users size={22} className="stroke-[2.2]" />
-              </div>
-              <div className="min-w-0">
-                <span className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy block tracking-tight leading-none">
-                  1,200+
-                </span>
-                <span className="text-[10px] sm:text-[11px] font-extrabold text-amber-700/80 uppercase tracking-wider block mt-1 truncate">
-                  Registered Athletes
-                </span>
-              </div>
-            </motion.div>
+          <motion.div 
+            whileHover={{ y: -5, scale: 1.02 }}
+            className="bg-gradient-to-br from-white via-amber-50/30 to-white backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-lg hover:shadow-xl hover:shadow-amber-500/10 hover:border-amber-500 transition-all flex items-center gap-3.5"
+          >
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-amber-500/30">
+              <Users size={22} className="stroke-[2.2]" />
+            </div>
+            <div className="min-w-0">
+              <span className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy block tracking-tight leading-none">
+                1,200+
+              </span>
+              <span className="text-[10px] sm:text-[11px] font-extrabold text-amber-700/80 uppercase tracking-wider block mt-1 truncate">
+                Registered Athletes
+              </span>
+            </div>
+          </motion.div>
 
-            <motion.div 
-              whileHover={{ y: -5, scale: 1.02 }}
-              className="bg-gradient-to-br from-white via-blue-50/30 to-white backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-blue-200/80 shadow-lg hover:shadow-xl hover:shadow-blue-500/10 hover:border-gdfa-blue transition-all flex items-center gap-3.5"
-            >
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-500/30">
-                <Trophy size={22} className="stroke-[2.2]" />
-              </div>
-              <div className="min-w-0">
-                <span className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy block tracking-tight leading-none">
-                  30+
-                </span>
-                <span className="text-[10px] sm:text-[11px] font-extrabold text-blue-700/80 uppercase tracking-wider block mt-1 truncate">
-                  Affiliated Clubs
-                </span>
-              </div>
-            </motion.div>
+          <motion.div 
+            whileHover={{ y: -5, scale: 1.02 }}
+            className="bg-gradient-to-br from-white via-blue-50/30 to-white backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-blue-200/80 shadow-lg hover:shadow-xl hover:shadow-blue-500/10 hover:border-gdfa-blue transition-all flex items-center gap-3.5"
+          >
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-500/30">
+              <Trophy size={22} className="stroke-[2.2]" />
+            </div>
+            <div className="min-w-0">
+              <span className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy block tracking-tight leading-none">
+                30+
+              </span>
+              <span className="text-[10px] sm:text-[11px] font-extrabold text-blue-700/80 uppercase tracking-wider block mt-1 truncate">
+                Affiliated Clubs
+              </span>
+            </div>
+          </motion.div>
 
-            <motion.div 
-              whileHover={{ y: -5, scale: 1.02 }}
-              className="bg-gradient-to-br from-white via-emerald-50/30 to-white backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-emerald-200/80 shadow-lg hover:shadow-xl hover:shadow-emerald-500/10 hover:border-emerald-500 transition-all flex items-center gap-3.5"
-            >
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/30">
-                <CheckCircle2 size={22} className="stroke-[2.2]" />
-              </div>
-              <div className="min-w-0">
-                <span className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy block tracking-tight leading-none">
-                  AIFF & MPFA
-                </span>
-                <span className="text-[10px] sm:text-[11px] font-extrabold text-emerald-700/80 uppercase tracking-wider block mt-1 truncate">
-                  Sanctioned Body
-                </span>
-              </div>
-            </motion.div>
-          </div>
-        </Reveal>
+          <motion.div 
+            whileHover={{ y: -5, scale: 1.02 }}
+            className="bg-gradient-to-br from-white via-emerald-50/30 to-white backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-emerald-200/80 shadow-lg hover:shadow-xl hover:shadow-emerald-500/10 hover:border-emerald-500 transition-all flex items-center gap-3.5"
+          >
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/30">
+              <CheckCircle2 size={22} className="stroke-[2.2]" />
+            </div>
+            <div className="min-w-0">
+              <span className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy block tracking-tight leading-none">
+                AIFF & MPFA
+              </span>
+              <span className="text-[10px] sm:text-[11px] font-extrabold text-emerald-700/80 uppercase tracking-wider block mt-1 truncate">
+                Sanctioned Body
+              </span>
+            </div>
+          </motion.div>
+        </div>
       </section>
 
       {/* Infinite Editorial Text Marquee Ribbon */}
@@ -499,7 +497,7 @@ export const Home = () => {
           2. OFFICIAL MATCH CENTRE (Scoreboard Cards)
          ======================================================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
-        <Reveal direction="up" delay={0.1}>
+        <Reveal direction="up">
           <div className="bg-white rounded-xl shadow-xl border border-gdfa-border p-5 sm:p-7">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-4 border-b border-slate-100 gap-2">
               <div className="flex items-center gap-2.5">
@@ -658,7 +656,7 @@ export const Home = () => {
 
             {/* Right: Official Standings Table */}
             <div className="lg:col-span-8">
-              <Reveal direction="right" delay={0.15}>
+              <Reveal direction="right">
                 <div className="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
                   <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                     <div>
