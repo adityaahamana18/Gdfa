@@ -22,26 +22,26 @@ export const Gallery = () => {
   if (loading) return <LoadingSpinner fullPage text="Loading GDFA Photo Gallery..." />;
 
   return (
-    <div className="space-y-12 pb-20">
+    <div className="space-y-8 sm:space-y-12 pb-20">
       {/* Header Banner */}
-      <section className="bg-gdfa-navy text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
+      <section className="bg-gdfa-navy text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
         <div className="max-w-7xl mx-auto space-y-3 relative z-10">
-          <div className="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+          <div className="flex items-center space-x-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
             <Link to="/" className="hover:text-white transition">Home</Link>
             <span>/</span>
             <span className="text-white">Media Gallery</span>
           </div>
-          <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+          <h1 className="font-heading font-black text-2xl xs:text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
             Visual Highlights & Archives
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed font-normal">
+          <p className="text-slate-300 text-xs sm:text-base max-w-3xl leading-relaxed font-normal">
             Capturing the passion, matchday moments, grassroots festivals, and trophy celebrations across Gwalior football.
           </p>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className={`grid gap-8 ${albums.length === 1 ? 'grid-cols-1 max-w-xl mx-auto' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'}`}>
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+        <div className={`grid gap-6 sm:gap-8 ${albums.length === 1 ? 'grid-cols-1 max-w-xl mx-auto' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'}`}>
           {albums.map((album) => (
             <div
               key={album.id}

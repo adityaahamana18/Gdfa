@@ -21,10 +21,10 @@ export const NewsDetail = () => {
   if (!article) return <div className="text-center py-20 text-slate-500">Article not found.</div>;
 
   return (
-    <article className="space-y-10 pb-20">
+    <article className="space-y-6 sm:space-y-10 pb-20">
       {/* Banner */}
-      <section className="bg-gdfa-navy text-white py-14 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
-        <div className="max-w-4xl mx-auto space-y-4">
+      <section className="bg-gdfa-navy text-white py-10 sm:py-14 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
+        <div className="max-w-4xl mx-auto space-y-3 sm:space-y-4">
           <Link
             to="/news"
             className="inline-flex items-center gap-1.5 text-xs font-bold text-gdfa-gold hover:text-white transition"
@@ -33,11 +33,11 @@ export const NewsDetail = () => {
             <span>Back to All Press Releases</span>
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <Badge variant="primary" size="sm">
               {article.category_name || 'News'}
             </Badge>
-            <span className="text-xs text-slate-400 font-semibold">
+            <span className="text-[11px] sm:text-xs text-slate-400 font-semibold">
               {new Date(article.published_at || article.created_at).toLocaleDateString('en-IN', {
                 day: 'numeric',
                 month: 'long',
@@ -46,11 +46,11 @@ export const NewsDetail = () => {
             </span>
           </div>
 
-          <h1 className="font-heading font-black text-3xl sm:text-4xl text-white tracking-tight leading-tight">
+          <h1 className="font-heading font-black text-2xl xs:text-3xl sm:text-4xl text-white tracking-tight leading-tight">
             {article.title}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-6 pt-2 text-xs text-slate-300 border-t border-slate-800">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-2 text-[11px] sm:text-xs text-slate-300 border-t border-slate-800">
             <span className="flex items-center gap-1.5">
               <User size={13} className="text-gdfa-gold" />
               <span>{article.author_name}</span>
@@ -64,10 +64,10 @@ export const NewsDetail = () => {
       </section>
 
       {/* Main Content */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-3xl p-5 sm:p-10 border border-slate-200 shadow-sm space-y-6 sm:space-y-8">
+      <div className="max-w-4xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div className="bg-white rounded-3xl p-4 sm:p-10 border border-slate-200 shadow-sm space-y-4 sm:space-y-8">
           {/* Cover image */}
-          <div className="rounded-2xl overflow-hidden bg-slate-900 h-60 sm:h-96 shadow-xs">
+          <div className="rounded-2xl overflow-hidden bg-slate-900 h-52 sm:h-96 shadow-xs">
             <img
               src={article.effective_cover || article.cover_image_url}
               alt={article.title}
@@ -76,18 +76,18 @@ export const NewsDetail = () => {
           </div>
 
           {/* Excerpt Lead */}
-          <p className="text-sm sm:text-base text-slate-700 font-medium leading-relaxed italic border-l-4 border-gdfa-red pl-4 py-1 bg-slate-50 rounded-r-xl">
+          <p className="text-xs sm:text-base text-slate-700 font-medium leading-relaxed italic border-l-4 border-gdfa-red pl-3 sm:pl-4 py-1 bg-slate-50 rounded-r-xl">
             {article.summary}
           </p>
 
           {/* HTML Content */}
           <div
-            className="prose prose-slate max-w-none text-slate-800 leading-relaxed space-y-4 text-xs sm:text-sm font-sans"
+            className="prose prose-slate max-w-none text-slate-800 leading-relaxed space-y-3 sm:space-y-4 text-xs sm:text-sm font-sans"
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
 
           {/* Footer Metadata */}
-          <div className="pt-6 sm:pt-8 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-slate-500">
+          <div className="pt-4 sm:pt-8 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 text-xs text-slate-500">
             <div className="flex items-center gap-2">
               <Shield size={14} className="text-gdfa-blue" />
               <span>Official Release by GDFA Media Bureau</span>

@@ -29,39 +29,39 @@ export const Clubs = () => {
   });
 
   return (
-    <div className="space-y-12 pb-20">
+    <div className="space-y-8 sm:space-y-12 pb-20">
       {/* Header Banner */}
-      <section className="bg-gdfa-navy text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-6 relative z-10">
+      <section className="bg-gdfa-navy text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-5 sm:gap-6 relative z-10">
           <div className="space-y-3">
-            <div className="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+            <div className="flex items-center space-x-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
               <Link to="/" className="hover:text-white transition">Home</Link>
               <span>/</span>
               <span className="text-white">Clubs & Academies</span>
             </div>
-            <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+            <h1 className="font-heading font-black text-2xl xs:text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
               Clubs & Academies Directory
             </h1>
-            <p className="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed font-normal">
+            <p className="text-slate-300 text-xs sm:text-base max-w-2xl leading-relaxed font-normal">
               Official roster of accredited football clubs and developmental academies competing under GDFA district jurisdiction.
             </p>
           </div>
           <Link
             to="/get-involved"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson active:scale-98 text-white text-xs font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-xl shadow-md transition shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson active:scale-98 text-white text-xs font-extrabold uppercase tracking-wider px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl shadow-md transition shrink-0"
           >
             <span>Club Affiliation Enquiry</span>
           </Link>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
         {/* Search & Filter Bar */}
-        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+        <div className="bg-white rounded-2xl p-3 sm:p-5 border border-slate-200 shadow-xs flex flex-col md:flex-row justify-between items-stretch md:items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
             <button
               onClick={() => setStatusFilter('ALL')}
-              className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition active:scale-95 ${
+              className={`shrink-0 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition active:scale-95 ${
                 statusFilter === 'ALL'
                   ? 'bg-gdfa-navy text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -71,7 +71,7 @@ export const Clubs = () => {
             </button>
             <button
               onClick={() => setStatusFilter('AFFILIATED')}
-              className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition active:scale-95 ${
+              className={`shrink-0 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition active:scale-95 ${
                 statusFilter === 'AFFILIATED'
                   ? 'bg-gdfa-navy text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -81,7 +81,7 @@ export const Clubs = () => {
             </button>
             <button
               onClick={() => setStatusFilter('PROVISIONAL')}
-              className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition active:scale-95 ${
+              className={`shrink-0 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition active:scale-95 ${
                 statusFilter === 'PROVISIONAL'
                   ? 'bg-gdfa-navy text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -97,7 +97,7 @@ export const Clubs = () => {
               placeholder="Search by club name or zone..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 text-base sm:text-sm rounded-xl px-4 py-3 sm:py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
+              className="w-full bg-slate-50 border border-slate-200 text-xs sm:text-sm rounded-xl px-3 sm:px-4 py-2.5 sm:py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent transition"
             />
           </div>
         </div>

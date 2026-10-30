@@ -37,41 +37,41 @@ export const News = () => {
   const otherArticles = filteredArticles.filter((a) => a.id !== featured?.id);
 
   return (
-    <div className="space-y-12 pb-20">
+    <div className="space-y-8 sm:space-y-12 pb-20">
       {/* Header Banner */}
-      <section className="bg-gdfa-navy text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
+      <section className="bg-gdfa-navy text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
         <div className="max-w-7xl mx-auto space-y-3 relative z-10">
-          <div className="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+          <div className="flex items-center space-x-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
             <Link to="/" className="hover:text-white transition">Home</Link>
             <span>/</span>
             <span className="text-white">Press & Media</span>
           </div>
-          <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+          <h1 className="font-heading font-black text-2xl xs:text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
             News & Press Releases
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed font-normal">
+          <p className="text-slate-300 text-xs sm:text-base max-w-3xl leading-relaxed font-normal">
             Official announcements, tournament match reports, trial notices, and administrative circulars released by the GDFA media bureau.
           </p>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
         {/* Featured Story Hero */}
         {featured && (
           <div className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-0 card-hover">
-            <div className="lg:col-span-7 relative h-72 sm:h-96 bg-slate-900 overflow-hidden">
+            <div className="lg:col-span-7 relative h-56 sm:h-96 bg-slate-900 overflow-hidden">
               <img
                 src={featured.effective_cover || featured.cover_image_url}
                 alt={featured.title}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute top-4 left-4">
-                <span className="bg-gdfa-red text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded shadow-xs">
+              <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
+                <span className="bg-gdfa-red text-white text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-2.5 sm:px-3 py-1 rounded shadow-xs">
                   Spotlight Story
                 </span>
               </div>
             </div>
-            <div className="lg:col-span-5 p-8 flex flex-col justify-between">
+            <div className="lg:col-span-5 p-4 sm:p-8 flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="flex items-center gap-2 text-xs text-slate-400 font-semibold">
                   <span>{new Date(featured.published_at || featured.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>

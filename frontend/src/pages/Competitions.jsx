@@ -47,30 +47,30 @@ export const Competitions = () => {
     : competitions.filter((c) => c.status === statusFilter);
 
   return (
-    <div className="space-y-12 pb-20">
+    <div className="space-y-8 sm:space-y-12 pb-20">
       {/* Header Banner */}
-      <section className="bg-gdfa-navy text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
+      <section className="bg-gdfa-navy text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
         <div className="max-w-7xl mx-auto space-y-3 relative z-10">
-          <div className="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+          <div className="flex items-center space-x-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
             <Link to="/" className="hover:text-white transition">Home</Link>
             <span>/</span>
             <span className="text-white">Competitions</span>
           </div>
-          <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+          <h1 className="font-heading font-black text-2xl xs:text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
             Official Competitions & Leagues
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed font-normal">
+          <p className="text-slate-300 text-xs sm:text-base max-w-3xl leading-relaxed font-normal">
             Sanctioned district leagues, knockout trophy cups, and youth development tournaments conducted across Gwalior District.
           </p>
         </div>
       </section>
 
       {/* Filter Tabs */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-2 border-b border-slate-200 pb-4 overflow-x-auto scrollbar-none">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-1.5 sm:gap-2 border-b border-slate-200 pb-3 sm:pb-4 overflow-x-auto scrollbar-none">
           <button
             onClick={() => setStatusFilter('ALL')}
-            className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
+            className={`shrink-0 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition ${
               statusFilter === 'ALL'
                 ? 'bg-gdfa-navy text-white shadow-xs'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -80,7 +80,7 @@ export const Competitions = () => {
           </button>
           <button
             onClick={() => setStatusFilter('ONGOING')}
-            className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
+            className={`shrink-0 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition ${
               statusFilter === 'ONGOING'
                 ? 'bg-gdfa-navy text-white shadow-xs'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -90,7 +90,7 @@ export const Competitions = () => {
           </button>
           <button
             onClick={() => setStatusFilter('UPCOMING')}
-            className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
+            className={`shrink-0 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition ${
               statusFilter === 'UPCOMING'
                 ? 'bg-gdfa-navy text-white shadow-xs'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -100,7 +100,7 @@ export const Competitions = () => {
           </button>
           <button
             onClick={() => setStatusFilter('COMPLETED')}
-            className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
+            className={`shrink-0 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition ${
               statusFilter === 'COMPLETED'
                 ? 'bg-gdfa-navy text-white shadow-xs'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'

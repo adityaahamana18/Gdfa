@@ -59,9 +59,9 @@ export const Contact = () => {
   if (loading) return <LoadingSpinner fullPage text="Loading Secretariat Contact Details..." />;
 
   return (
-    <div className="space-y-10 sm:space-y-14 pb-20">
+    <div className="space-y-8 sm:space-y-14 pb-20">
       {/* Header Banner with Rich Stadium Contrast */}
-      <section className="bg-gdfa-navy text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
+      <section className="bg-gdfa-navy text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
         {/* Subtle background photo with high-contrast overlay */}
         <div className="absolute inset-0 pointer-events-none opacity-20">
           <img
@@ -73,22 +73,22 @@ export const Contact = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-gdfa-navy via-slate-900/95 to-gdfa-navy/95 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto space-y-3 relative z-10">
-          <div className="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+          <div className="flex items-center space-x-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
             <Link to="/" className="hover:text-white transition">Home</Link>
             <span>/</span>
             <span className="text-white">Contact Secretariat</span>
           </div>
-          <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+          <h1 className="font-heading font-black text-2xl xs:text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
             Contact GDFA Secretariat
           </h1>
-          <p className="text-slate-200 text-sm sm:text-base max-w-3xl leading-relaxed font-normal">
+          <p className="text-slate-200 text-xs sm:text-base max-w-3xl leading-relaxed font-normal">
             Direct communications desk for affiliated clubs, player registrations, referee clinics, tournament inquiries, and official administrative correspondence.
           </p>
         </div>
       </section>
 
       {/* Main Grid: Visual Media Showcase & Interactive Form */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           
           {/* Left Column: Official Association Photos & Information Cards */}

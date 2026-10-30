@@ -64,9 +64,9 @@ export const GetInvolved = () => {
   };
 
   return (
-    <div className="space-y-8 sm:space-y-12 pb-16">
+    <div className="space-y-6 sm:space-y-12 pb-16">
       {/* Header Banner */}
-      <section className="bg-gdfa-navy text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
+      <section className="bg-gdfa-navy text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
         {/* Subtle background photo with high-contrast overlay */}
         <div className="absolute inset-0 pointer-events-none opacity-20">
           <img
@@ -78,23 +78,23 @@ export const GetInvolved = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-gdfa-navy via-slate-900/95 to-gdfa-navy/95 pointer-events-none" />
 
         <div className="max-w-5xl mx-auto space-y-3 relative z-10 text-center sm:text-left">
-          <div className="flex items-center justify-center sm:justify-start space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+          <div className="flex items-center justify-center sm:justify-start space-x-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
             <Link to="/" className="hover:text-white transition">Home</Link>
             <span>/</span>
             <span className="text-white">Get Involved</span>
           </div>
-          <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+          <h1 className="font-heading font-black text-2xl xs:text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
             Get Involved in Gwalior Football
           </h1>
-          <p className="text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed font-normal">
+          <p className="text-slate-200 text-xs sm:text-base max-w-2xl leading-relaxed font-normal">
             Register your club, apply for youth scouting trials, enrol in referee courses, or join official district football programs.
           </p>
         </div>
       </section>
 
       {/* Main Content Area */}
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm">
+      <div className="max-w-3xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-10 border border-slate-200 shadow-sm">
           <div className="pb-5 border-b border-slate-100 mb-6">
             <div className="inline-flex items-center gap-2 text-xs font-bold text-gdfa-red uppercase tracking-wider mb-1">
               <Shield size={14} />

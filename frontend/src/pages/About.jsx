@@ -59,9 +59,9 @@ export const About = () => {
   ];
 
   return (
-    <div className="space-y-12 pb-20">
+    <div className="space-y-8 sm:space-y-12 pb-20">
       {/* Editorial Header Banner with 2D Tactical Field Overlay */}
-      <section className="bg-gdfa-dark text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 relative overflow-hidden">
+      <section className="bg-gdfa-dark text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b border-white/10 relative overflow-hidden">
         {/* Subtle dark stadium gradients */}
         <div className="absolute inset-0 bg-gradient-to-br from-gdfa-dark via-gdfa-navy to-gdfa-dark opacity-98 pointer-events-none" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_65%_25%,rgba(230,57,70,0.2)_0%,rgba(10,17,40,0.92)_55%,#060B1A_100%)] pointer-events-none" />
@@ -70,15 +70,15 @@ export const About = () => {
         <TacticalPitchGraphics className="opacity-15 text-white/50" />
 
         <div className="max-w-7xl mx-auto relative z-10 space-y-3">
-          <div className="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+          <div className="flex items-center space-x-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
             <Link to="/" className="hover:text-white transition">Home</Link>
             <span>/</span>
             <span className="text-white">About GDFA</span>
           </div>
-          <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+          <h1 className="font-heading font-black text-2xl xs:text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
             About the Association
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed font-normal">
+          <p className="text-slate-300 text-xs sm:text-base max-w-3xl leading-relaxed font-normal">
             Governing, developing, and inspiring football excellence across Gwalior district under the charter of MPFA and AIFF since 1952.
           </p>
         </div>
@@ -88,20 +88,20 @@ export const About = () => {
       <InfiniteMarquee speed={22} variant="dark" />
 
       {/* Main Content Area */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
           {/* Main Body */}
-          <div className="lg:col-span-8 space-y-8">
+          <div className="lg:col-span-8 space-y-6 sm:space-y-8">
             <Reveal direction="up">
-              <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xs space-y-6">
+              <div className="bg-white rounded-3xl p-4 sm:p-10 border border-slate-200 shadow-xs space-y-4 sm:space-y-6">
                 {page?.content ? (
                   <div
                     className="prose prose-slate max-w-none text-slate-800 leading-relaxed space-y-4 text-xs sm:text-sm font-sans"
                     dangerouslySetInnerHTML={{ __html: page.content }}
                   />
                 ) : (
-                  <div className="space-y-4 text-slate-700 leading-relaxed text-xs sm:text-sm">
-                    <h2 className="text-xl sm:text-2xl font-heading font-black text-gdfa-navy">
+                  <div className="space-y-3 sm:space-y-4 text-slate-700 leading-relaxed text-xs sm:text-sm">
+                    <h2 className="text-lg sm:text-2xl font-heading font-black text-gdfa-navy">
                       Historical Overview & Mandate
                     </h2>
                     <p>
@@ -110,7 +110,7 @@ export const About = () => {
                     <p>
                       Over seven decades, GDFA has organized premier tournaments including the historic Captain Roop Singh Gold Cup, the Scindia Memorial Trophy, and the annual District Senior Division League, fostering generations of talented footballers who have represented Madhya Pradesh and national teams.
                     </p>
-                    <blockquote className="border-l-4 border-gdfa-red pl-4 py-2 italic bg-slate-50 rounded-r-xl text-slate-700 font-medium">
+                    <blockquote className="border-l-4 border-gdfa-red pl-3 sm:pl-4 py-2 italic bg-slate-50 rounded-r-xl text-slate-700 font-medium text-xs sm:text-sm">
                       "Our foundational mission is to ensure every aspiring boy and girl across Gwalior district has access to structured football tournaments, certified coaching, and transparent merit-based pathways."
                     </blockquote>
                   </div>
@@ -128,64 +128,65 @@ export const About = () => {
                     className="w-full h-full object-cover group-hover:scale-104 transition duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
-                  <div className="absolute bottom-4 left-5 right-5 text-white">
-                    <span className="text-[11px] font-mono text-gdfa-gold font-bold uppercase tracking-wider block">
-                      Gwalior District Football Association • Official March-Past
+                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-5 sm:right-5 text-white">
+                    <span className="text-[10px] sm:text-[11px] font-mono text-gdfa-gold font-bold uppercase tracking-wider block">
+                      GDFA • Official March-Past
                     </span>
-                    <h4 className="font-heading font-black text-lg sm:text-xl text-white">
+                    <h4 className="font-heading font-black text-sm sm:text-xl text-white">
                       Youth Footballers Carrying the GDFA Crest Flag
                     </h4>
                   </div>
                 </div>
-                <div className="p-4 sm:p-5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
-                  <span>Ceremonial opening march at Captain Roop Singh Stadium, Gwalior</span>
+                <div className="p-3.5 sm:p-5 bg-slate-50 border-t border-slate-100 flex flex-col xs:flex-row xs:items-center justify-between text-[11px] sm:text-xs text-slate-600 gap-1">
+                  <span>Ceremonial opening march at Captain Roop Singh Stadium</span>
                   <span className="font-bold text-gdfa-navy">Estd. 1952</span>
                 </div>
               </div>
             </Reveal>
 
             {/* 3. INTERACTIVE SCROLL-REVEALING TIMELINE */}
-            <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xs space-y-8 relative overflow-hidden">
-              <div className="border-b border-slate-100 pb-4">
+            <div className="bg-white rounded-3xl p-4 sm:p-10 border border-slate-200 shadow-xs space-y-6 sm:space-y-8 relative overflow-hidden">
+              <div className="border-b border-slate-100 pb-3 sm:pb-4">
                 <div className="flex items-center gap-2 mb-1">
                   <span className="w-2 h-2 rounded-full bg-gdfa-red animate-pulse" />
-                  <span className="text-xs font-black text-gdfa-red uppercase tracking-widest block">
+                  <span className="text-[10px] sm:text-xs font-black text-gdfa-red uppercase tracking-widest block">
                     Interactive Historical Timeline
                   </span>
                 </div>
-                <h3 className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy">
+                <h3 className="font-heading font-black text-lg sm:text-2xl text-gdfa-navy">
                   Chronicle of Association Milestones (1952 – 2026)
                 </h3>
               </div>
 
               {/* Timeline Container with Animated Laser Path */}
-              <div className="relative pl-6 sm:pl-10 space-y-8 before:absolute before:left-3 sm:before:left-5 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-gdfa-red before:via-gdfa-gold before:to-gdfa-red">
+              <div className="relative pl-5 sm:pl-10 space-y-6 sm:space-y-8 before:absolute before:left-2.5 sm:before:left-5 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-gdfa-red before:via-gdfa-gold before:to-gdfa-red">
                 {milestones.map((m, idx) => {
                   const Icon = m.icon;
                   return (
                     <Reveal key={m.year} direction="up" delay={idx * 0.12} className="relative">
                       {/* Glowing Node Dot on Timeline */}
-                      <div className="absolute -left-6 sm:-left-10 top-1 w-6 h-6 sm:w-10 sm:h-10 rounded-full bg-white border-2 border-gdfa-red shadow-md flex items-center justify-center -translate-x-1/2 group">
-                        <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-gdfa-red animate-ping absolute opacity-50" />
-                        <Icon size={14} className="text-gdfa-red shrink-0 relative z-10" />
+                      <div className="absolute -left-5 sm:-left-10 top-1 w-5 h-5 sm:w-10 sm:h-10 rounded-full bg-white border-2 border-gdfa-red shadow-md flex items-center justify-center -translate-x-1/2 group">
+                        <span className="w-1.5 h-1.5 sm:w-3 sm:h-3 rounded-full bg-gdfa-red animate-ping absolute opacity-50" />
+                        <Icon size={12} className="text-gdfa-red shrink-0 relative z-10 sm:hidden" />
+                        <Icon size={16} className="text-gdfa-red shrink-0 relative z-10 hidden sm:block" />
                       </div>
 
                       {/* Milestone Card with Hover Lift */}
                       <motion.div
-                        whileHover={{ x: 6 }}
+                        whileHover={{ x: 4 }}
                         transition={{ duration: 0.2 }}
-                        className="bg-slate-50/80 hover:bg-white rounded-2xl p-5 border border-slate-200 hover:border-gdfa-red/40 hover:shadow-md transition-all space-y-2"
+                        className="bg-slate-50/80 hover:bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200 hover:border-gdfa-red/40 hover:shadow-md transition-all space-y-1.5 sm:space-y-2"
                       >
-                        <div className="flex items-center justify-between flex-wrap gap-2">
-                          <span className="bg-gdfa-navy text-gdfa-gold font-mono font-black text-xs sm:text-sm px-3 py-1 rounded-lg shadow-2xs">
+                        <div className="flex items-center justify-between flex-wrap gap-1.5">
+                          <span className="bg-gdfa-navy text-gdfa-gold font-mono font-black text-[11px] sm:text-sm px-2.5 py-0.5 rounded-lg shadow-2xs">
                             {m.year}
                           </span>
-                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-white px-2.5 py-0.5 rounded-full border border-slate-200">
+                          <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-white px-2 py-0.5 rounded-full border border-slate-200">
                             {m.tag}
                           </span>
                         </div>
 
-                        <h4 className="font-heading font-black text-slate-900 text-base sm:text-lg">
+                        <h4 className="font-heading font-black text-slate-900 text-sm sm:text-lg">
                           {m.title}
                         </h4>
 
@@ -203,34 +204,34 @@ export const About = () => {
           {/* Sidebar Affiliation Card & Strategic Pillars */}
           <div className="lg:col-span-4 space-y-6">
             <Reveal direction="right">
-              <div className="bg-gdfa-dark text-white rounded-3xl p-6 sm:p-8 shadow-xl border-t-4 border-gdfa-red space-y-4 relative overflow-hidden">
+              <div className="bg-gdfa-dark text-white rounded-3xl p-4 sm:p-8 shadow-xl border-t-4 border-gdfa-red space-y-4 relative overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(230,57,70,0.18)_0%,transparent_60%)] pointer-events-none" />
 
                 <div className="flex items-center space-x-3 relative z-10">
-                  <Shield size={28} className="text-gdfa-gold" />
+                  <Shield size={24} className="text-gdfa-gold shrink-0" />
                   <div>
-                    <h3 className="font-heading font-black text-base uppercase text-white">
+                    <h3 className="font-heading font-black text-sm sm:text-base uppercase text-white">
                       Affiliation Credentials
                     </h3>
-                    <span className="text-[11px] text-slate-400">Verified District Charter</span>
+                    <span className="text-[10px] sm:text-[11px] text-slate-400">Verified District Charter</span>
                   </div>
                 </div>
 
-                <div className="space-y-3.5 text-xs pt-3 border-t border-white/10 text-slate-300 relative z-10">
+                <div className="space-y-3 text-xs pt-3 border-t border-white/10 text-slate-300 relative z-10">
                   <div>
-                    <span className="text-slate-400 block font-semibold text-[11px]">State Governing Body:</span>
+                    <span className="text-slate-400 block font-semibold text-[10px] sm:text-[11px]">State Governing Body:</span>
                     <span className="text-white font-bold">Madhya Pradesh Football Association (MPFA)</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 block font-semibold text-[11px]">National Governing Body:</span>
+                    <span className="text-slate-400 block font-semibold text-[10px] sm:text-[11px]">National Governing Body:</span>
                     <span className="text-white font-bold">All India Football Federation (AIFF)</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 block font-semibold text-[11px]">Registration Certificate:</span>
+                    <span className="text-slate-400 block font-semibold text-[10px] sm:text-[11px]">Registration Certificate:</span>
                     <span className="text-gdfa-gold font-mono">{settings?.registration_no || 'MP-GWL/SOC/1952/GDFA-04'}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 block font-semibold text-[11px]">Affiliated District Jurisdiction:</span>
+                    <span className="text-slate-400 block font-semibold text-[10px] sm:text-[11px]">Affiliated District Jurisdiction:</span>
                     <span className="text-white">Gwalior District, Madhya Pradesh</span>
                   </div>
                 </div>
@@ -249,29 +250,29 @@ export const About = () => {
 
             {/* Core Pillars */}
             <Reveal direction="right" delay={0.15}>
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-4">
-                <h3 className="font-heading font-black text-base text-gdfa-navy uppercase tracking-wide border-b border-slate-100 pb-3">
+              <div className="bg-white rounded-3xl p-4 sm:p-8 border border-slate-200 shadow-xs space-y-4">
+                <h3 className="font-heading font-black text-sm sm:text-base text-gdfa-navy uppercase tracking-wide border-b border-slate-100 pb-3">
                   GDFA Strategic Pillars
                 </h3>
-                <div className="space-y-4 text-xs">
+                <div className="space-y-3.5 text-xs">
                   <div className="flex items-start gap-3">
                     <Target size={18} className="text-gdfa-red shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="font-bold text-slate-900 text-sm">Grassroots Pipelines</h4>
+                      <h4 className="font-bold text-slate-900 text-xs sm:text-sm">Grassroots Pipelines</h4>
                       <p className="text-slate-500 mt-0.5">School and municipal scouting tournaments from ages 6 to 19.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <Award size={18} className="text-gdfa-red shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="font-bold text-slate-900 text-sm">Technical Education</h4>
+                      <h4 className="font-bold text-slate-900 text-xs sm:text-sm">Technical Education</h4>
                       <p className="text-slate-500 mt-0.5">Accredited AIFF coaching badges and referee clinics.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <Users size={18} className="text-gdfa-red shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="font-bold text-slate-900 text-sm">Inclusive Football</h4>
+                      <h4 className="font-bold text-slate-900 text-xs sm:text-sm">Inclusive Football</h4>
                       <p className="text-slate-500 mt-0.5">Expanding girls' district leagues and rural academy outreach.</p>
                     </div>
                   </div>

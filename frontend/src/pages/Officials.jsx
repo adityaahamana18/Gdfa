@@ -24,40 +24,40 @@ export const Officials = () => {
     : officials.filter((o) => o.role === roleFilter);
 
   return (
-    <div className="space-y-12 pb-20">
+    <div className="space-y-8 sm:space-y-12 pb-20">
       {/* Header Banner */}
-      <section className="bg-gdfa-navy text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-6 relative z-10">
+      <section className="bg-gdfa-navy text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-5 sm:gap-6 relative z-10">
           <div className="space-y-3">
-            <div className="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+            <div className="flex items-center space-x-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
               <Link to="/" className="hover:text-white transition">Home</Link>
               <span>/</span>
               <span className="text-white">Technical & Officials</span>
             </div>
-            <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+            <h1 className="font-heading font-black text-2xl xs:text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
               Coaches, Referees & Scouting Trials
             </h1>
-            <p className="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed font-normal">
+            <p className="text-slate-300 text-xs sm:text-base max-w-2xl leading-relaxed font-normal">
               Official roster of accredited AIFF coaches, certified match referees, and district talent scouting programs.
             </p>
           </div>
           <Link
             to="/get-involved"
-            className="inline-flex items-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson text-white text-xs font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-sm shadow-md transition shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gdfa-red hover:bg-gdfa-crimson text-white text-xs font-extrabold uppercase tracking-wider px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl shadow-md transition shrink-0"
           >
             <span>Register for Trials</span>
           </Link>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
         {/* Talent Hunt Trials Spotlight Banner */}
-        <div className="bg-gradient-to-r from-gdfa-dark to-gdfa-blue rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-6 border-l-8 border-gdfa-gold">
-          <div className="space-y-3">
-            <span className="inline-block bg-gdfa-red text-white text-[10px] sm:text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-md shadow-xs">
+        <div className="bg-gradient-to-r from-gdfa-dark to-gdfa-blue rounded-3xl p-4 sm:p-10 text-white shadow-xl flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-5 sm:gap-6 border-l-8 border-gdfa-gold">
+          <div className="space-y-2.5 sm:space-y-3">
+            <span className="inline-block bg-gdfa-red text-white text-[9px] sm:text-[11px] font-black uppercase tracking-wider px-2.5 sm:px-3 py-1 rounded-md shadow-xs">
               State Championship Scouting
             </span>
-            <h2 className="font-heading font-black text-2xl sm:text-3xl text-white tracking-tight leading-snug">
+            <h2 className="font-heading font-black text-xl sm:text-3xl text-white tracking-tight leading-snug">
               GDFA Sub-Junior (Under-15) District Trials 2026
             </h2>
             <p className="text-slate-300 text-xs sm:text-sm max-w-2xl leading-relaxed">
@@ -66,7 +66,7 @@ export const Officials = () => {
           </div>
           <Link
             to="/get-involved"
-            className="w-full sm:w-auto text-center shrink-0 bg-gdfa-gold hover:bg-amber-400 text-gdfa-dark text-xs font-black uppercase tracking-wider px-6 py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2"
+            className="w-full sm:w-auto text-center shrink-0 bg-gdfa-gold hover:bg-amber-400 text-gdfa-dark text-xs font-black uppercase tracking-wider px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2"
           >
             <span>Apply For Trial Slot</span>
             <ArrowRight size={16} />

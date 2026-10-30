@@ -52,34 +52,34 @@ export const Matches = () => {
   const selectedComp = competitions.find(c => String(c.id) === String(selectedCompId));
 
   return (
-    <div className="space-y-10 sm:space-y-12 pb-20">
+    <div className="space-y-8 sm:space-y-12 pb-20">
       {/* Editorial Header Banner */}
-      <section className="bg-gdfa-navy text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
+      <section className="bg-gdfa-navy text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
         <div className="max-w-7xl mx-auto space-y-3 relative z-10">
-          <div className="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
+          <div className="flex items-center space-x-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">
             <Link to="/" className="hover:text-white transition">Home</Link>
             <span>/</span>
             <Link to="/competitions" className="hover:text-white transition">Competitions</Link>
             <span>/</span>
             <span className="text-white">Match Center</span>
           </div>
-          <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+          <h1 className="font-heading font-black text-2xl xs:text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
             Fixtures, Results & Standings
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed font-normal">
+          <p className="text-slate-300 text-xs sm:text-base max-w-3xl leading-relaxed font-normal">
             Real-time district schedules, verified referee scorecards, and live league rankings across all GDFA divisions.
           </p>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
         {/* Controls & Filter Bar */}
-        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
+        <div className="bg-white rounded-2xl p-3 sm:p-5 border border-slate-200 shadow-xs flex flex-col md:flex-row justify-between items-stretch md:items-center gap-3 sm:gap-4">
           {/* Status Tabs */}
           <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
             <button
               onClick={() => setStatusFilter('ALL')}
-              className={`shrink-0 px-4 py-2.5 rounded-sm text-xs font-extrabold uppercase tracking-wider transition ${
+              className={`shrink-0 px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg text-[11px] sm:text-xs font-extrabold uppercase tracking-wider transition ${
                 statusFilter === 'ALL'
                   ? 'bg-gdfa-navy text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -89,7 +89,7 @@ export const Matches = () => {
             </button>
             <button
               onClick={() => setStatusFilter('UPCOMING')}
-              className={`shrink-0 px-4 py-2.5 rounded-sm text-xs font-extrabold uppercase tracking-wider transition ${
+              className={`shrink-0 px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg text-[11px] sm:text-xs font-extrabold uppercase tracking-wider transition ${
                 statusFilter === 'UPCOMING'
                   ? 'bg-gdfa-navy text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -99,7 +99,7 @@ export const Matches = () => {
             </button>
             <button
               onClick={() => setStatusFilter('LIVE')}
-              className={`shrink-0 px-4 py-2.5 rounded-sm text-xs font-extrabold uppercase tracking-wider transition ${
+              className={`shrink-0 px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg text-[11px] sm:text-xs font-extrabold uppercase tracking-wider transition ${
                 statusFilter === 'LIVE'
                   ? 'bg-gdfa-red text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -109,7 +109,7 @@ export const Matches = () => {
             </button>
             <button
               onClick={() => setStatusFilter('FINALIZED')}
-              className={`shrink-0 px-4 py-2.5 rounded-sm text-xs font-extrabold uppercase tracking-wider transition ${
+              className={`shrink-0 px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg text-[11px] sm:text-xs font-extrabold uppercase tracking-wider transition ${
                 statusFilter === 'FINALIZED'
                   ? 'bg-gdfa-navy text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -121,11 +121,11 @@ export const Matches = () => {
 
           {/* Competition Selector */}
           <div className="flex items-center gap-2 w-full md:w-auto">
-            <Filter size={15} className="text-slate-400 shrink-0" />
+            <Filter size={14} className="text-slate-400 shrink-0" />
             <select
               value={selectedCompId}
               onChange={(e) => setSelectedCompId(e.target.value)}
-              className="bg-slate-50 border border-slate-200 text-slate-900 text-xs font-bold rounded-xl px-3.5 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent w-full md:w-64"
+              className="bg-slate-50 border border-slate-200 text-slate-900 text-xs font-bold rounded-xl px-3 py-2 sm:px-3.5 sm:py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent w-full md:w-64"
             >
               {competitions.map((c) => (
                 <option key={c.id} value={c.id}>
