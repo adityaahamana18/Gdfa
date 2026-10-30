@@ -4,7 +4,11 @@ import { MapPin, Phone, Mail, Clock, Award, Shield, ArrowUpRight, ArrowRight } f
 
 export const Footer = ({ settings }) => {
   return (
-    <footer className="bg-gdfa-navy text-slate-300 mt-auto border-t-4 border-gdfa-red relative overflow-hidden">
+    <footer className="bg-gdfa-dark text-slate-300 mt-auto relative overflow-hidden border-t border-white/10">
+      {/* Top Gradient Accent Line */}
+      <div className="h-1 bg-gradient-to-r from-gdfa-red via-gdfa-gold to-gdfa-red" />
+      {/* Ambient Stadium Glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(230,57,70,0.14)_0%,rgba(6,11,26,0.95)_60%,#060B1A_100%)] pointer-events-none" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
           {/* Col 1 & 2: Association Brand & Affiliation */}

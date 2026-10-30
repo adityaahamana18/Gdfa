@@ -234,10 +234,10 @@ export const Home = () => {
       {/* ========================================================
           1. CINEMATIC FOOTBALL HERO (SCREEN FIT & AUTO-SLIDING)
          ======================================================== */}
-      <section className="bg-gdfa-navy text-white min-h-[calc(100vh-4.5rem)] lg:h-[calc(100vh-4.5rem)] max-h-[880px] flex items-center justify-center border-b-4 border-gdfa-red relative overflow-hidden py-6 lg:py-0">
+      <section className="bg-gdfa-dark text-white min-h-[calc(100vh-4.5rem)] lg:h-[calc(100vh-4.5rem)] max-h-[880px] flex items-center justify-center relative overflow-hidden py-6 lg:py-0 border-b border-white/10">
         {/* Subtle dark texture background with Stadium Floodlight radial beam */}
-        <div className="absolute inset-0 bg-gradient-to-br from-gdfa-navy via-slate-900 to-gdfa-navy opacity-95 pointer-events-none" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_65%_25%,rgba(214,40,57,0.22)_0%,rgba(16,29,53,0.92)_55%,rgba(16,29,53,1)_100%)] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-br from-gdfa-dark via-gdfa-navy to-gdfa-dark opacity-98 pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_65%_25%,rgba(230,57,70,0.24)_0%,rgba(10,17,40,0.92)_55%,#060B1A_100%)] pointer-events-none" />
         <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">

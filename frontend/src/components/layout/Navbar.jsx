@@ -69,16 +69,16 @@ export const Navbar = ({ settings }) => {
       ref={navRef}
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled 
-          ? 'bg-white/98 backdrop-blur-md shadow-[0_10px_30px_-12px_rgba(16,29,53,0.18)]' 
-          : 'bg-white shadow-xs'
+          ? 'bg-white/95 backdrop-blur-xl shadow-[0_12px_35px_-10px_rgba(10,17,40,0.12)] border-b border-slate-200/80' 
+          : 'bg-white border-b border-slate-100 shadow-2xs'
       }`}
     >
       {/* 1. Top Federation Utility Bar */}
-      <div className="bg-gdfa-navy text-slate-300 text-xs py-1.5 px-4 sm:px-6 lg:px-8 border-b border-white/10 select-none">
+      <div className="bg-gradient-to-r from-gdfa-dark via-gdfa-navy to-gdfa-dark text-slate-300 text-xs py-1.5 px-4 sm:px-6 lg:px-8 border-b border-white/10 select-none">
         <div className="max-w-7xl mx-auto flex justify-between items-center gap-4">
           {/* Identity & Accreditation */}
           <div className="flex items-center space-x-2 text-[11px] sm:text-xs truncate">
-            <span className="inline-flex items-center gap-1.5 text-white font-extrabold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 text-white font-black uppercase tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-gdfa-red animate-pulse" />
               <span>Gwalior District Football Association</span>
             </span>
@@ -96,7 +96,7 @@ export const Navbar = ({ settings }) => {
           <div className="flex items-center space-x-3 text-[11px] sm:text-xs shrink-0">
             <Link
               to={isAuthenticated ? '/admin-portal' : '/admin-portal/login'}
-              className="inline-flex items-center gap-1.5 bg-gdfa-red hover:bg-gdfa-crimson text-white px-3 py-0.5 rounded-sm font-extrabold transition text-[10px] sm:text-[11px] uppercase tracking-wider shadow-xs"
+              className="inline-flex items-center gap-1.5 bg-gradient-to-r from-gdfa-red to-gdfa-crimson hover:from-gdfa-crimson hover:to-gdfa-red text-white px-3 py-0.5 rounded-full font-black transition text-[10px] sm:text-[11px] uppercase tracking-wider shadow-xs"
             >
               <Lock size={11} />
               <span>{isAuthenticated ? 'Admin Portal' : 'Staff Login'}</span>
@@ -106,12 +106,12 @@ export const Navbar = ({ settings }) => {
       </div>
 
       {/* 2. Main Brand & Navigation Bar */}
-      <div className="border-b border-gdfa-border">
+      <div className="border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-18 sm:h-20 gap-4">
             {/* GDFA Crest & Identity */}
             <Link to="/" className="flex items-center gap-3 sm:gap-3.5 group shrink-0 min-w-0">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-0.5 flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-1 flex items-center justify-center shrink-0 ring-2 ring-slate-100 group-hover:ring-gdfa-red/40 transition-all shadow-xs">
                 <img
                   src="/logo.png"
                   alt="GDFA Crest"
@@ -284,7 +284,7 @@ export const Navbar = ({ settings }) => {
               {/* Get Involved Action Button */}
               <Link
                 to="/get-involved"
-                className="ml-2 inline-flex items-center gap-1.5 bg-gdfa-navy hover:bg-gdfa-red text-white text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-sm shadow-sm transition transform hover:-translate-y-0.5"
+                className="ml-2 inline-flex items-center gap-1.5 shimmer-button text-white text-xs font-black uppercase tracking-wider px-5 py-2.5 rounded-full shadow-md shadow-red-950/20 transition transform hover:-translate-y-0.5"
               >
                 <span>Get Involved</span>
                 <ArrowRight size={13} />
