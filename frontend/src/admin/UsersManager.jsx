@@ -118,11 +118,14 @@ export const UsersManager = () => {
     try {
       if (editingUser) {
         const payload = { ...form };
+        if (!payload.email) payload.email = `${payload.username}@gwaliorfootball.org`;
         if (!payload.password) delete payload.password;
         await adminUserService.updateUser(editingUser.id, payload);
         setMsg(`Account ${form.username} updated successfully.`);
       } else {
-        await adminUserService.createUser(form);
+        const payload = { ...form };
+        if (!payload.email) payload.email = `${payload.username}@gwaliorfootball.org`;
+        await adminUserService.createUser(payload);
         setMsg(`New administrator ${form.username} created and access granted.`);
       }
       setModalOpen(false);
@@ -224,7 +227,7 @@ export const UsersManager = () => {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {users.map((u) => {
-                const isPrimary = u.email === 'admin@gwaliorfootball.org' || u.id === currentAdmin?.id;
+                const isPrimary = u.username === 'vinaykadam' || u.id === currentAdmin?.id;
                 return (
                   <tr key={u.id} className="hover:bg-slate-50 transition">
                     <td className="py-3.5 px-4">
@@ -340,13 +343,12 @@ export const UsersManager = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase text-slate-700 mb-1">Email Address *</label>
+              <label className="block text-xs font-bold uppercase text-slate-700 mb-1">Email Address (Optional)</label>
               <input
                 type="email"
-                required
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                placeholder="e.g. rohan@gwaliorfootball.org"
+                placeholder="Optional - defaults to username@gwaliorfootball.org"
                 className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl p-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
               />
             </div>

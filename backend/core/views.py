@@ -39,13 +39,13 @@ class AuthLoginView(APIView):
     throttle_classes = [LoginRateThrottle]
 
     def post(self, request):
-        login_id = request.data.get('email', '').strip() or request.data.get('username', '').strip()
+        login_id = request.data.get('username', '').strip() or request.data.get('email', '').strip()
         password = request.data.get('password', '')
 
         if not login_id or not password:
-            return Response({'error': 'Username or email and password are required.'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'error': 'Username and password are required.'}, status=status.HTTP_400_BAD_REQUEST)
 
-        # Authenticate with email or username
+        # Authenticate with username or email
         user = None
         try:
             if '@' in login_id:
@@ -64,7 +64,7 @@ class AuthLoginView(APIView):
             user = None
 
         if not user:
-            return Response({'error': 'Invalid credentials. Please verify your administrative username/email and password.'}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response({'error': 'Invalid credentials. Please verify your administrative username and password.'}, status=status.HTTP_401_UNAUTHORIZED)
 
         if not user.is_active:
             return Response({'error': 'Your administrator account has been deactivated.'}, status=status.HTTP_403_FORBIDDEN)

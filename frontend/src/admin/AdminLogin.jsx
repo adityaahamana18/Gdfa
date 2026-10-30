@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Lock, Mail, Shield, AlertCircle, Eye, EyeOff, KeyRound } from 'lucide-react';
+import { Lock, User, Shield, AlertCircle, Eye, EyeOff, KeyRound } from 'lucide-react';
 
 export const AdminLogin = () => {
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
@@ -22,7 +22,7 @@ export const AdminLogin = () => {
     setSubmitting(true);
 
     try {
-      await login(email, password);
+      await login(username, password);
       navigate('/admin-portal');
     } catch (err) {
       setError(err.message || 'Invalid administrative credentials. Please verify and retry.');
@@ -71,7 +71,7 @@ export const AdminLogin = () => {
             <div>
               <span className="font-bold block text-slate-900">Authorized Secretariat Staff</span>
               <span className="text-[11px] text-slate-500 leading-relaxed block mt-0.5">
-                Sign in with your designated GDFA administrative email address and password to manage competitions, news, and enquiries.
+                Sign in with your designated GDFA administrative username and password to manage competitions, news, and enquiries.
               </span>
             </div>
           </div>
@@ -79,16 +79,16 @@ export const AdminLogin = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                Admin Username or Email
+                Username
               </label>
               <div className="relative">
-                <Mail size={16} className="absolute left-3.5 top-3.5 text-slate-400" />
+                <User size={16} className="absolute left-3.5 top-3.5 text-slate-400" />
                 <input
                   type="text"
                   required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="vinaykadam or admin@gwaliorfootball.org"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="e.g. vinaykadam"
                   className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl pl-10 pr-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-red transition"
                 />
               </div>

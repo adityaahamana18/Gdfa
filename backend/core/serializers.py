@@ -10,6 +10,7 @@ class UserSerializer(serializers.ModelSerializer):
 
 class UserCreateUpdateSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, required=False)
+    email = serializers.EmailField(required=False, allow_blank=True)
 
     class Meta:
         model = User
@@ -17,6 +18,9 @@ class UserCreateUpdateSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         password = validated_data.pop('password', None)
+        if not validated_data.get('email'):
+            username = validated_data.get('username', 'user')
+            validated_data['email'] = f"{username}@gwaliorfootball.org"
         user = User.objects.create(**validated_data)
         if password:
             user.set_password(password)

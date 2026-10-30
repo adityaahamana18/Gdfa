@@ -100,7 +100,7 @@ export const api = new ApiClient();
 
 // Named API service endpoints
 export const authService = {
-  login: (email, password) => api.post('/auth/login/', { email, password }),
+  login: (username, password) => api.post('/auth/login/', { username, email: username, password }),
   getMe: () => api.get('/auth/me/'),
   logout: () => api.post('/auth/logout/'),
 };
