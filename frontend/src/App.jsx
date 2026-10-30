@@ -65,7 +65,7 @@ export default function App() {
   const isAdminRoute = location.pathname.startsWith('/admin-portal');
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen overflow-x-hidden w-full max-w-full">
       {/* 1. Cinematic Animated Preloader on First Visit */}
       {location.pathname === '/' && <CinematicIntro />}
 

@@ -239,7 +239,7 @@ export const Home = () => {
       {/* ========================================================
           1. CINEMATIC FOOTBALL HERO (SCREEN FIT & AUTO-SLIDING)
          ======================================================== */}
-      <section className="bg-gdfa-dark text-white min-h-[calc(100vh-4.5rem)] lg:h-[calc(100vh-4.5rem)] max-h-[880px] flex items-center justify-center relative overflow-hidden py-6 lg:py-0 border-b border-white/10">
+      <section className="bg-gdfa-dark text-white min-h-[calc(100vh-4rem)] lg:h-[calc(100vh-4.5rem)] lg:max-h-[880px] flex items-center justify-center relative overflow-hidden py-6 sm:py-8 lg:py-0 border-b border-white/10">
         {/* Subtle dark texture background with Stadium Floodlight radial beam */}
         <div className="absolute inset-0 bg-gradient-to-br from-gdfa-dark via-gdfa-navy to-gdfa-dark opacity-98 pointer-events-none" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_65%_25%,rgba(230,57,70,0.24)_0%,rgba(10,17,40,0.92)_55%,#060B1A_100%)] pointer-events-none" />
@@ -247,18 +247,18 @@ export const Home = () => {
         {/* Crazy 2D Tactical Field Overlay */}
         <TacticalPitchGraphics className="opacity-15 text-white/50" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
             {/* Left Narrative Column (Data-Driven & Synced to Active Slide) */}
             <motion.div 
               initial={{ opacity: 0, x: -25 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, ease: MOTION_EASE }}
-              className="lg:col-span-5 space-y-5"
+              className="lg:col-span-5 space-y-4 sm:space-y-5"
             >
               <div className="inline-flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-gdfa-red animate-pulse" />
-                <span className="text-white text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] border-l-2 border-gdfa-red pl-2.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-gdfa-red animate-pulse shrink-0" />
+                <span className="text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.2em] border-l-2 border-gdfa-red pl-2.5 truncate">
                   {settings?.association_name || 'Gwalior District Football Association'} • Estd. {settings?.established_year || '1952'}
                 </span>
               </div>
@@ -271,57 +271,57 @@ export const Home = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.45, ease: MOTION_EASE }}
-                  className="space-y-3.5"
+                  className="space-y-2.5 sm:space-y-3.5"
                 >
-                  <div className="inline-flex items-center gap-2 bg-white/10 text-gdfa-gold text-[10px] sm:text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full border border-white/15">
-                    <span className="w-1.5 h-1.5 rounded-full bg-gdfa-red animate-ping" />
-                    <span>0{(heroSlideIdx % activeHeroSlides.length) + 1} / 0{activeHeroSlides.length} — {currentHeroSlide?.tag || 'Official Tournament Showcase'}</span>
+                  <div className="inline-flex items-center gap-2 bg-white/10 text-gdfa-gold text-[9.5px] sm:text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full border border-white/15 max-w-full truncate">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gdfa-red animate-ping shrink-0" />
+                    <span className="truncate">0{(heroSlideIdx % activeHeroSlides.length) + 1} / 0{activeHeroSlides.length} — {currentHeroSlide?.tag || 'Official Tournament Showcase'}</span>
                   </div>
 
-                  <h1 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.08]">
+                  <h1 className="font-heading font-black text-2xl xs:text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.12]">
                     {currentHeroSlide?.title}
                   </h1>
 
                   {/* Red Accent Reveal Line */}
                   <motion.div 
                     initial={{ width: 0 }}
-                    animate={{ width: 80 }}
+                    animate={{ width: 70 }}
                     transition={{ duration: 0.5, ease: MOTION_EASE }}
                     className="h-1 bg-gdfa-red rounded-full" 
                   />
 
-                  <p className="text-xs sm:text-sm lg:text-base text-slate-100 leading-relaxed font-medium drop-shadow-sm">
+                  <p className="text-xs sm:text-sm lg:text-base text-slate-100 leading-relaxed font-medium drop-shadow-sm line-clamp-3 sm:line-clamp-none">
                     {currentHeroSlide?.subtitle}
                   </p>
                 </motion.div>
               </AnimatePresence>
 
-              {/* Action Buttons with Refined Hover States */}
-              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+              {/* Action Buttons with Refined Mobile Layout */}
+              <div className="pt-1 sm:pt-2 flex flex-col xs:flex-row items-stretch xs:items-center gap-2.5 sm:gap-3">
+                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="flex-1">
                   <Link
                     to={currentHeroSlide?.cta_url || '/competitions'}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 shimmer-button text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-lg shadow-xl shadow-red-950/40 transition hover:shadow-red-900/60"
+                    className="w-full inline-flex items-center justify-center gap-2 shimmer-button text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl shadow-xl shadow-red-950/40 transition hover:shadow-red-900/60 text-center"
                   >
-                    <span>{currentHeroSlide?.cta_text || 'Explore Competitions'}</span>
-                    <ArrowRight size={16} />
+                    <span>{currentHeroSlide?.cta_text || 'Match Centre & Scores'}</span>
+                    <ArrowRight size={15} />
                   </Link>
                 </motion.div>
-                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="flex-1">
                   <Link
                     to="/get-involved"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-3.5 rounded-lg border border-white/25 backdrop-blur-md transition shadow-sm"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl border border-white/25 backdrop-blur-md transition shadow-sm text-center"
                   >
-                    <Sparkles size={15} className="text-gdfa-gold" />
+                    <Sparkles size={14} className="text-gdfa-gold" />
                     <span>Join GDFA / Trials</span>
                   </Link>
                 </motion.div>
               </div>
 
               {/* Interactive Hero Slide Indicator Pills */}
-              <div className="pt-3 flex items-center justify-between border-t border-white/15">
+              <div className="pt-2 sm:pt-3 flex items-center justify-between border-t border-white/15">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-[10px] font-mono text-slate-300 uppercase tracking-widest mr-1.5 font-bold">Slides:</span>
+                  <span className="text-[10px] font-mono text-slate-300 uppercase tracking-widest mr-1 font-bold">Slides:</span>
                   {activeHeroSlides.map((s, idx) => (
                     <button
                       key={s.id || idx}
@@ -329,7 +329,7 @@ export const Home = () => {
                       onClick={() => setHeroSlideIdx(idx)}
                       className={`h-2 rounded-full transition-all duration-300 ${
                         idx === (heroSlideIdx % activeHeroSlides.length)
-                          ? 'w-7 bg-gdfa-red shadow-sm shadow-red-500/80'
+                          ? 'w-6 sm:w-7 bg-gdfa-red shadow-sm shadow-red-500/80'
                           : 'w-2 bg-white/35 hover:bg-white/70'
                       }`}
                       aria-label={`Go to slide ${idx + 1}`}
@@ -350,13 +350,15 @@ export const Home = () => {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.15, ease: MOTION_EASE }}
-              className="lg:col-span-7 flex items-center justify-center relative"
+              className="lg:col-span-7 flex items-center justify-center relative w-full overflow-hidden sm:overflow-visible"
             >
-              {/* Crazy 2D Rotating Orbital Rings */}
-              <CrazyOrbitalRings size="w-72 h-72 sm:w-96 sm:h-96" className="absolute -top-10 -right-10 opacity-30" />
+              {/* Crazy 2D Rotating Orbital Rings (Hidden on narrow mobile to avoid horizontal scroll) */}
+              <div className="hidden sm:block absolute -top-10 -right-10 pointer-events-none">
+                <CrazyOrbitalRings size="w-72 h-72 sm:w-96 sm:h-96" className="opacity-30" />
+              </div>
 
-              <ParallaxLayer offset={20} className="w-full">
-                <div className="w-full h-[46vh] sm:h-[56vh] lg:h-[66vh] max-h-[580px] rounded-3xl overflow-hidden relative shadow-2xl bg-slate-950/70 border border-white/15 flex items-center justify-center select-none">
+              <ParallaxLayer offset={15} className="w-full">
+                <div className="w-full h-64 xs:h-72 sm:h-[50vh] lg:h-[64vh] lg:max-h-[580px] rounded-2xl sm:rounded-3xl overflow-hidden relative shadow-2xl bg-slate-950/80 border border-white/15 flex items-center justify-center select-none">
                   {/* Ambient Color Lighting Blur (matches current photo colors seamlessly) */}
                   <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-40">
                     <AnimatePresence initial={false}>

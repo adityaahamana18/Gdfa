@@ -74,13 +74,14 @@ export const Navbar = ({ settings }) => {
       }`}
     >
       {/* 1. Top Federation Utility Bar */}
-      <div className="bg-gradient-to-r from-gdfa-dark via-gdfa-navy to-gdfa-dark text-slate-300 text-xs py-1.5 px-4 sm:px-6 lg:px-8 border-b border-white/10 select-none">
-        <div className="max-w-7xl mx-auto flex justify-between items-center gap-4">
+      <div className="bg-gradient-to-r from-gdfa-dark via-gdfa-navy to-gdfa-dark text-slate-300 text-xs py-1.5 px-3 sm:px-6 lg:px-8 border-b border-white/10 select-none">
+        <div className="max-w-7xl mx-auto flex justify-between items-center gap-2 sm:gap-4">
           {/* Identity & Accreditation */}
-          <div className="flex items-center space-x-2 text-[11px] sm:text-xs truncate">
-            <span className="inline-flex items-center gap-1.5 text-white font-black uppercase tracking-wider">
-              <span className="w-1.5 h-1.5 rounded-full bg-gdfa-red animate-pulse" />
-              <span>Gwalior District Football Association</span>
+          <div className="flex items-center space-x-2 text-[10px] sm:text-xs min-w-0">
+            <span className="inline-flex items-center gap-1.5 text-white font-black uppercase tracking-wider truncate">
+              <span className="w-1.5 h-1.5 rounded-full bg-gdfa-red animate-pulse shrink-0" />
+              <span className="sm:hidden">GDFA • ESTD. 1952</span>
+              <span className="hidden sm:inline">Gwalior District Football Association</span>
             </span>
             <span className="hidden md:inline text-slate-500">•</span>
             <span className="hidden md:inline text-gdfa-gold font-bold tracking-wide">
@@ -93,13 +94,13 @@ export const Navbar = ({ settings }) => {
           </div>
 
           {/* Official Portal Sign-in */}
-          <div className="flex items-center space-x-3 text-[11px] sm:text-xs shrink-0">
+          <div className="flex items-center space-x-2 text-[10px] sm:text-xs shrink-0">
             <Link
               to={isAuthenticated ? '/admin-portal' : '/admin-portal/login'}
-              className="inline-flex items-center gap-1.5 bg-gradient-to-r from-gdfa-red to-gdfa-crimson hover:from-gdfa-crimson hover:to-gdfa-red text-white px-3 py-0.5 rounded-full font-black transition text-[10px] sm:text-[11px] uppercase tracking-wider shadow-xs"
+              className="inline-flex items-center gap-1 sm:gap-1.5 bg-gradient-to-r from-gdfa-red to-gdfa-crimson hover:from-gdfa-crimson hover:to-gdfa-red text-white px-2.5 sm:px-3 py-0.5 rounded-full font-black transition text-[9.5px] sm:text-[11px] uppercase tracking-wider shadow-xs"
             >
-              <Lock size={11} />
-              <span>{isAuthenticated ? 'Admin Portal' : 'Staff Login'}</span>
+              <Lock size={10} className="sm:w-[11px] sm:h-[11px]" />
+              <span>{isAuthenticated ? 'Admin' : 'Staff Login'}</span>
             </Link>
           </div>
         </div>
@@ -107,11 +108,11 @@ export const Navbar = ({ settings }) => {
 
       {/* 2. Main Brand & Navigation Bar */}
       <div className="border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-18 sm:h-20 gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16 sm:h-20 gap-2 sm:gap-4">
             {/* GDFA Crest & Identity */}
-            <Link to="/" className="flex items-center gap-3 sm:gap-3.5 group shrink-0 min-w-0">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-1 flex items-center justify-center shrink-0 ring-2 ring-slate-100 group-hover:ring-gdfa-red/40 transition-all shadow-xs">
+            <Link to="/" className="flex items-center gap-2 sm:gap-3.5 group min-w-0 flex-1 sm:flex-initial">
+              <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-white p-1 flex items-center justify-center shrink-0 ring-2 ring-slate-100 group-hover:ring-gdfa-red/40 transition-all shadow-xs">
                 <img
                   src="/logo.png"
                   alt="GDFA Crest"
@@ -119,11 +120,12 @@ export const Navbar = ({ settings }) => {
                 />
               </div>
               <div className="min-w-0 flex flex-col justify-center">
-                <span className="font-heading font-black text-gdfa-navy text-sm sm:text-base lg:text-lg leading-[1.08] tracking-tight uppercase group-hover:text-gdfa-blue transition-colors truncate">
-                  Gwalior District Football Association
+                <span className="font-heading font-black text-gdfa-navy text-xs sm:text-base lg:text-lg leading-tight tracking-tight uppercase group-hover:text-gdfa-blue transition-colors truncate">
+                  <span className="xs:hidden">GDFA GWALIOR</span>
+                  <span className="hidden xs:inline">Gwalior District Football Association</span>
                 </span>
-                <span className="mt-0.5 text-[9px] sm:text-[10px] font-extrabold text-gdfa-red tracking-[0.14em] uppercase truncate">
-                  Official District Governing Body • Madhya Pradesh
+                <span className="mt-0.5 text-[8.5px] sm:text-[10px] font-extrabold text-gdfa-red tracking-[0.08em] sm:tracking-[0.14em] uppercase truncate">
+                  Official Governing Body • MP
                 </span>
               </div>
             </Link>
@@ -292,15 +294,15 @@ export const Navbar = ({ settings }) => {
             </nav>
 
             {/* Mobile Hamburger Button (Accessible 48px touch target) */}
-            <div className="flex lg:hidden shrink-0">
+            <div className="flex lg:hidden shrink-0 ml-2">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="w-11 h-11 rounded-xl text-slate-800 hover:bg-slate-100 flex items-center justify-center transition focus:outline-hidden active:scale-95 border border-slate-200 shadow-2xs"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl text-slate-800 hover:bg-slate-100 flex items-center justify-center transition focus:outline-hidden active:scale-95 border border-slate-200 shadow-2xs"
                 aria-label="Toggle navigation menu"
                 aria-expanded={mobileMenuOpen}
               >
-                {mobileMenuOpen ? <X size={26} className="text-gdfa-red" /> : <Menu size={26} className="text-gdfa-navy" />}
+                {mobileMenuOpen ? <X size={22} className="text-gdfa-red" /> : <Menu size={22} className="text-gdfa-navy" />}
               </button>
             </div>
           </div>
