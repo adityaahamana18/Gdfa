@@ -1,10 +1,11 @@
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import path, include, re_path
 from django.conf import settings
 from django.conf.urls.static import static
 from rest_framework.routers import DefaultRouter
 
 from core.views import (
+    health_check,
     AuthLoginView, AuthMeView, AuthLogoutView,
     UserViewSet, SiteSettingView, AuditLogViewSet, DashboardStatsView
 )
@@ -55,6 +56,10 @@ router.register(r'standings', StandingViewSet, basename='standing')
 router.register(r'enquiries', EnquiryViewSet, basename='enquiry')
 
 urlpatterns = [
+    # Production-ready Health Check endpoint for UptimeRobot / Render monitoring
+    re_path(r'^health/?$', health_check, name='health-check'),
+    re_path(r'^api/health/?$', health_check, name='api-health-check'),
+
     path('admin/', admin.site.urls),
     
     # Custom Auth endpoints

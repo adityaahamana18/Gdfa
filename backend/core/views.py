@@ -3,6 +3,8 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.authtoken.models import Token
 from django.contrib.auth import authenticate
+from django.http import JsonResponse
+from django.views.decorators.http import require_GET
 from .models import User, SiteSetting, AuditLog
 from .serializers import UserSerializer, UserCreateUpdateSerializer, SiteSettingSerializer, AuditLogSerializer
 from .permissions import IsSuperAdmin, CanManageContent
@@ -12,6 +14,20 @@ from content.models import NewsArticle, GalleryAlbum, Document
 from football.models import Match, Competition, Club
 from governance.models import CommitteeMember
 from enquiries.models import Enquiry
+
+@require_GET
+def health_check(request):
+    """
+    Lightweight production-ready health check endpoint for monitoring services (e.g., UptimeRobot, Render).
+    Returns HTTP 200 OK with no authentication required and zero database latency.
+    """
+    return JsonResponse(
+        {
+            "status": "OK",
+            "message": "Backend is running"
+        },
+        status=200
+    )
 
 class AuthLoginView(APIView):
     permission_classes = [permissions.AllowAny]
