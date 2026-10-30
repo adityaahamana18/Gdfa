@@ -3,6 +3,12 @@ import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, Award, Shield, ArrowUpRight, ArrowRight } from 'lucide-react';
 
 export const Footer = ({ settings }) => {
+  const handleScrollTop = () => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+  };
+
   return (
     <footer className="bg-gdfa-dark text-slate-300 mt-auto relative overflow-hidden border-t border-white/10">
       {/* Top Gradient Accent Line */}
@@ -43,28 +49,40 @@ export const Footer = ({ settings }) => {
               </p>
             </div>
 
-            {/* Social links */}
+            {/* Social links - with # fallback */}
             <div className="flex items-center space-x-2 pt-2">
-              {settings?.facebook_url && (
-                <a href={settings.facebook_url} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-sm bg-white/10 hover:bg-gdfa-red flex items-center justify-center text-slate-300 hover:text-white transition font-bold text-xs" aria-label="Facebook">
-                  FB
-                </a>
-              )}
-              {settings?.twitter_url && (
-                <a href={settings.twitter_url} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-sm bg-white/10 hover:bg-gdfa-red flex items-center justify-center text-slate-300 hover:text-white transition font-bold text-xs" aria-label="Twitter">
-                  X
-                </a>
-              )}
-              {settings?.instagram_url && (
-                <a href={settings.instagram_url} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-sm bg-white/10 hover:bg-gdfa-red flex items-center justify-center text-slate-300 hover:text-white transition font-bold text-xs" aria-label="Instagram">
-                  IG
-                </a>
-              )}
-              {settings?.youtube_url && (
-                <a href={settings.youtube_url} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-sm bg-white/10 hover:bg-gdfa-red flex items-center justify-center text-slate-300 hover:text-white transition font-bold text-xs" aria-label="YouTube">
-                  YT
-                </a>
-              )}
+              <a
+                href="#"
+                className="w-9 h-9 rounded-xl bg-white/10 hover:bg-gdfa-red flex items-center justify-center text-slate-300 hover:text-white transition font-bold text-xs border border-white/10 shadow-xs"
+                aria-label="Facebook"
+                title="Facebook"
+              >
+                FB
+              </a>
+              <a
+                href="#"
+                className="w-9 h-9 rounded-xl bg-white/10 hover:bg-gdfa-red flex items-center justify-center text-slate-300 hover:text-white transition font-bold text-xs border border-white/10 shadow-xs"
+                aria-label="Twitter / X"
+                title="Twitter / X"
+              >
+                X
+              </a>
+              <a
+                href="#"
+                className="w-9 h-9 rounded-xl bg-white/10 hover:bg-gdfa-red flex items-center justify-center text-slate-300 hover:text-white transition font-bold text-xs border border-white/10 shadow-xs"
+                aria-label="Instagram"
+                title="Instagram"
+              >
+                IG
+              </a>
+              <a
+                href="#"
+                className="w-9 h-9 rounded-xl bg-white/10 hover:bg-gdfa-red flex items-center justify-center text-slate-300 hover:text-white transition font-bold text-xs border border-white/10 shadow-xs"
+                aria-label="YouTube"
+                title="YouTube"
+              >
+                YT
+              </a>
             </div>
           </div>
 
@@ -75,31 +93,31 @@ export const Footer = ({ settings }) => {
             </h4>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <Link to="/competitions" className="text-slate-300 hover:text-white transition flex items-center justify-between">
+                <Link to="/competitions" onClick={handleScrollTop} className="text-slate-300 hover:text-white transition flex items-center justify-between">
                   <span>District Senior Division</span>
                   <ArrowUpRight size={12} className="text-gdfa-red" />
                 </Link>
               </li>
               <li>
-                <Link to="/matches" className="text-slate-300 hover:text-white transition flex items-center justify-between">
+                <Link to="/matches" onClick={handleScrollTop} className="text-slate-300 hover:text-white transition flex items-center justify-between">
                   <span>Fixtures & League Standings</span>
                   <ArrowUpRight size={12} className="text-gdfa-red" />
                 </Link>
               </li>
               <li>
-                <Link to="/clubs" className="text-slate-300 hover:text-white transition flex items-center justify-between">
+                <Link to="/clubs" onClick={handleScrollTop} className="text-slate-300 hover:text-white transition flex items-center justify-between">
                   <span>Affiliated Club Directory</span>
                   <ArrowUpRight size={12} className="text-gdfa-red" />
                 </Link>
               </li>
               <li>
-                <Link to="/gallery" className="text-slate-300 hover:text-white transition flex items-center justify-between">
+                <Link to="/gallery" onClick={handleScrollTop} className="text-slate-300 hover:text-white transition flex items-center justify-between">
                   <span>Official Tournament Gallery</span>
                   <ArrowUpRight size={12} className="text-gdfa-red" />
                 </Link>
               </li>
               <li>
-                <Link to="/get-involved" className="text-gdfa-gold hover:text-white transition flex items-center justify-between font-bold">
+                <Link to="/get-involved" onClick={handleScrollTop} className="text-gdfa-gold hover:text-white transition flex items-center justify-between font-bold">
                   <span>Under-15 District Trials</span>
                   <ArrowUpRight size={12} />
                 </Link>
@@ -114,22 +132,22 @@ export const Footer = ({ settings }) => {
             </h4>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <Link to="/about" className="text-slate-300 hover:text-white transition">
+                <Link to="/about" onClick={handleScrollTop} className="text-slate-300 hover:text-white transition">
                   About GDFA History
                 </Link>
               </li>
               <li>
-                <Link to="/governance" className="text-slate-300 hover:text-white transition">
+                <Link to="/governance" onClick={handleScrollTop} className="text-slate-300 hover:text-white transition">
                   Executive Committee
                 </Link>
               </li>
               <li>
-                <Link to="/constitution" className="text-slate-300 hover:text-white transition">
+                <Link to="/constitution" onClick={handleScrollTop} className="text-slate-300 hover:text-white transition">
                   Constitution & Statues
                 </Link>
               </li>
               <li>
-                <Link to="/admin-portal/login" className="text-slate-400 hover:text-gdfa-gold transition">
+                <Link to="/admin-portal/login" onClick={handleScrollTop} className="text-slate-400 hover:text-gdfa-gold transition">
                   Administrative Portal Login →
                 </Link>
               </li>
@@ -151,7 +169,7 @@ export const Footer = ({ settings }) => {
                 <span>{settings?.office_hours || 'Mon–Sat: 10:00 AM – 06:00 PM IST'}</span>
               </div>
               <div className="pt-2">
-                <Link to="/contact" className="inline-flex items-center gap-1.5 text-gdfa-gold hover:text-white font-bold transition">
+                <Link to="/contact" onClick={handleScrollTop} className="inline-flex items-center gap-1.5 text-gdfa-gold hover:text-white font-bold transition">
                   <span>Official Communication Desk</span>
                   <ArrowRight size={12} />
                 </Link>
@@ -166,15 +184,15 @@ export const Footer = ({ settings }) => {
             © {new Date().getFullYear()} Gwalior District Football Association (GDFA). All rights reserved.
           </div>
           <div className="flex items-center space-x-4">
-            <Link to="/about" className="hover:text-slate-200 transition">
+            <Link to="/about" onClick={handleScrollTop} className="hover:text-slate-200 transition">
               About Association
             </Link>
             <span>•</span>
-            <Link to="/constitution" className="hover:text-slate-200 transition">
+            <Link to="/constitution" onClick={handleScrollTop} className="hover:text-slate-200 transition">
               Affiliation Charter
             </Link>
             <span>•</span>
-            <Link to="/contact" className="hover:text-slate-200 transition">
+            <Link to="/contact" onClick={handleScrollTop} className="hover:text-slate-200 transition">
               Secretariat Contact
             </Link>
           </div>

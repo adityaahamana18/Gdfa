@@ -8,6 +8,7 @@ import { siteService } from './api/client';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { Ticker } from './components/common/Ticker';
+import { ScrollToTop } from './components/common/ScrollToTop';
 import { CinematicIntro, PageTransitionWrapper } from './components/motion/Motion';
 
 // Public Pages
@@ -66,6 +67,9 @@ export default function App() {
 
   return (
     <div className="flex flex-col min-h-screen overflow-x-hidden w-full max-w-full">
+      {/* Universal Scroll To Top on Route Changes */}
+      <ScrollToTop />
+
       {/* 1. Cinematic Animated Preloader on First Visit */}
       {location.pathname === '/' && <CinematicIntro />}
 
