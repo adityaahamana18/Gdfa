@@ -6,9 +6,9 @@ services:
     container_name: gdfa_postgres
     restart: always
     environment:
-      POSTGRES_DB: gdfa_db
-      POSTGRES_USER: gdfa_user
-      POSTGRES_PASSWORD: gdfa_secure_password_2026
+      POSTGRES_DB: ${DB_NAME:-gdfa_db}
+      POSTGRES_USER: ${DB_USER:-gdfa_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
@@ -28,15 +28,16 @@ services:
       - ./backend/media:/app/media
       - ./backend/staticfiles:/app/staticfiles
     environment:
-      - DJANGO_DEBUG=False
-      - DJANGO_SECRET_KEY=production-secret-key-change-me
-      - DJANGO_ALLOWED_HOSTS=*
-      - DB_ENGINE=postgres
-      - DB_NAME=gdfa_db
-      - DB_USER=gdfa_user
-      - DB_PASSWORD=gdfa_secure_password_2026
-      - DB_HOST=db
-      - DB_PORT=5432
+      - DJANGO_DEBUG=${DJANGO_DEBUG:-False}
+      - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY}
+      - DJANGO_ALLOWED_HOSTS=${DJANGO_ALLOWED_HOSTS:-*}
+      - DATABASE_URL=${DATABASE_URL}
+      - DB_ENGINE=${DB_ENGINE:-postgres}
+      - DB_NAME=${DB_NAME:-gdfa_db}
+      - DB_USER=${DB_USER:-gdfa_user}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_HOST=${DB_HOST:-db}
+      - DB_PORT=${DB_PORT:-5432}
     depends_on:
       - db
     ports:

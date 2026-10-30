@@ -2,6 +2,7 @@ from rest_framework import viewsets, permissions, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.authtoken.models import Token
+from rest_framework.throttling import AnonRateThrottle
 from django.contrib.auth import authenticate
 from django.http import JsonResponse
 from django.views.decorators.http import require_GET
@@ -14,6 +15,10 @@ from content.models import NewsArticle, GalleryAlbum, Document
 from football.models import Match, Competition, Club
 from governance.models import CommitteeMember
 from enquiries.models import Enquiry
+
+class LoginRateThrottle(AnonRateThrottle):
+    scope = 'login'
+    rate = '5/minute'
 
 @require_GET
 def health_check(request):
@@ -31,6 +36,7 @@ def health_check(request):
 
 class AuthLoginView(APIView):
     permission_classes = [permissions.AllowAny]
+    throttle_classes = [LoginRateThrottle]
 
     def post(self, request):
         login_id = request.data.get('email', '').strip() or request.data.get('username', '').strip()

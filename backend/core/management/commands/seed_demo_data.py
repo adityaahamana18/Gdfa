@@ -14,43 +14,57 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         self.stdout.write(self.style.NOTICE('Starting GDFA Clean Data Seeding...'))
 
-        # 1. Primary Master Administrator (Single Admin with full control)
-        admin_user, _ = User.objects.get_or_create(
-            email='admin@gwaliorfootball.org',
-            defaults={
-                'username': 'gdfa_master_admin',
-                'role': User.Role.SUPER_ADMIN,
-                'department': 'GDFA Executive Secretariat',
-                'is_staff': True,
-                'is_superuser': True,
-                'is_active': True
-            }
-        )
-        admin_user.set_password('GdfaAdmin@2026')
-        admin_user.role = User.Role.SUPER_ADMIN
-        admin_user.is_staff = True
-        admin_user.is_superuser = True
-        admin_user.is_active = True
-        admin_user.save()
-        self.stdout.write(self.style.SUCCESS('  [Primary Admin] admin@gwaliorfootball.org (Full Master Control)'))
+        # 1. Primary Master Administrator (Environment-driven, preserves existing credentials)
+        import os
+        initial_admin_email = os.getenv('INITIAL_ADMIN_EMAIL', 'admin@gwaliorfootball.org')
+        initial_admin_username = os.getenv('INITIAL_ADMIN_USERNAME', 'vinaykadam')
+        initial_admin_password = os.getenv('INITIAL_ADMIN_PASSWORD') or os.getenv('DJANGO_SUPERUSER_PASSWORD')
 
-        # Sample Staff members who can have admin access granted or revoked by the Primary Admin
-        sample_staff = [
-            ('editor@gwaliorfootball.org', 'rohit_editor', 'EditorPass@2026', User.Role.CONTENT_EDITOR, 'Media Bureau', True),
-            ('competitions@gwaliorfootball.org', 'sunil_competitions', 'CompManager@2026', User.Role.COMPETITION_MANAGER, 'Competitions Dept', True),
-            ('inactive_staff@gwaliorfootball.org', 'former_staff', 'FormerPass@2026', User.Role.AUDITOR, 'Former Records', False),
-        ]
-
-        for email, username, pwd, role, dept, is_act in sample_staff:
-            user, _ = User.objects.get_or_create(
-                email=email,
-                defaults={'username': username, 'role': role, 'department': dept, 'is_staff': is_act, 'is_active': is_act}
+        admin_user = User.objects.filter(username=initial_admin_username).first() or User.objects.filter(email=initial_admin_email).first()
+        if not admin_user:
+            admin_user = User.objects.create(
+                username=initial_admin_username,
+                email=initial_admin_email,
+                role=User.Role.SUPER_ADMIN,
+                department='GDFA Executive Secretariat',
+                is_staff=True,
+                is_superuser=True,
+                is_active=True
             )
-            user.set_password(pwd)
-            user.role = role
-            user.is_active = is_act
-            user.is_staff = is_act
-            user.save()
+            if initial_admin_password:
+                admin_user.set_password(initial_admin_password)
+            else:
+                admin_user.set_unusable_password()
+            admin_user.save()
+            self.stdout.write(self.style.SUCCESS(f'  [Primary Admin] Created {admin_user.username} ({admin_user.email})'))
+        else:
+            # If explicit new password was supplied via environment, update it securely
+            if initial_admin_password:
+                admin_user.set_password(initial_admin_password)
+                admin_user.save()
+            self.stdout.write(self.style.SUCCESS(f'  [Primary Admin] Preserved existing admin: {admin_user.username}'))
+
+        # Sample Staff members - only seeded if explicitly enabled via SEED_SAMPLE_STAFF=True
+        if os.getenv('SEED_SAMPLE_STAFF', 'False').lower() in ('true', '1', 'yes'):
+            sample_staff = [
+                (os.getenv('SAMPLE_EDITOR_EMAIL', 'editor@gwaliorfootball.org'), 'rohit_editor', os.getenv('SAMPLE_EDITOR_PASSWORD'), User.Role.CONTENT_EDITOR, 'Media Bureau', True),
+                (os.getenv('SAMPLE_COMP_EMAIL', 'competitions@gwaliorfootball.org'), 'sunil_competitions', os.getenv('SAMPLE_COMP_PASSWORD'), User.Role.COMPETITION_MANAGER, 'Competitions Dept', True),
+            ]
+
+            for email, username, pwd, role, dept, is_act in sample_staff:
+                user, created = User.objects.get_or_create(
+                    email=email,
+                    defaults={'username': username, 'role': role, 'department': dept, 'is_staff': is_act, 'is_active': is_act}
+                )
+                if created:
+                    if pwd:
+                        user.set_password(pwd)
+                    else:
+                        user.set_unusable_password()
+                    user.role = role
+                    user.is_active = is_act
+                    user.is_staff = is_act
+                    user.save()
 
         # 2. Site Settings
         setting, _ = SiteSetting.objects.get_or_create(id=1)
