@@ -24,6 +24,7 @@ import {
   CrazyOrbitalRings,
   MOTION_EASE 
 } from '../components/motion/Motion';
+import { FootballKickTransition } from '../components/motion/FootballKickTransition';
 
 export const Home = () => {
   const [heroSlides, setHeroSlides] = useState([]);
@@ -592,12 +593,14 @@ export const Home = () => {
 
       {/* ========================================================
           3. FEATURED LEAGUE & POINTS TABLE (AIFF Style Standings)
+          OCCASIONAL SIGNATURE FOOTBALL KICK TRANSITION
          ======================================================== */}
       {featuredComp && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left: Tournament Spotlight Card */}
-            <div className="lg:col-span-4">
+        <FootballKickTransition>
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Left: Tournament Spotlight Card */}
+              <div className="lg:col-span-4">
               <Reveal direction="left">
                 <div className="bg-gdfa-navy text-white rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl border-t-4 border-gdfa-red relative overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-br from-gdfa-navy via-slate-900 to-gdfa-navy opacity-90 pointer-events-none" />
@@ -863,7 +866,8 @@ export const Home = () => {
             </div>
           </div>
         </section>
-      )}
+      </FootballKickTransition>
+    )}
 
       {/* ========================================================
           4. LATEST NEWS & PRESS (Editorial Magazine Layout)
