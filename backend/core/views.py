@@ -17,24 +17,32 @@ class AuthLoginView(APIView):
     permission_classes = [permissions.AllowAny]
 
     def post(self, request):
-        email = request.data.get('email', '').strip()
+        login_id = request.data.get('email', '').strip() or request.data.get('username', '').strip()
         password = request.data.get('password', '')
 
-        if not email or not password:
-            return Response({'error': 'Email and password are required.'}, status=status.HTTP_400_BAD_REQUEST)
+        if not login_id or not password:
+            return Response({'error': 'Username or email and password are required.'}, status=status.HTTP_400_BAD_REQUEST)
 
-        # Authenticate with email
+        # Authenticate with email or username
+        user = None
         try:
-            user_obj = User.objects.get(email=email)
-            user = authenticate(request, username=user_obj.email, password=password)
+            if '@' in login_id:
+                user_obj = User.objects.filter(email__iexact=login_id).first()
+            else:
+                user_obj = User.objects.filter(username__iexact=login_id).first() or User.objects.filter(email__iexact=login_id).first()
+
+            if user_obj:
+                user = authenticate(request, username=user_obj.email, password=password)
+                if not user:
+                    user = authenticate(request, username=user_obj.username, password=password)
+            
             if not user:
-                # also try with username
-                user = authenticate(request, username=user_obj.username, password=password)
-        except User.DoesNotExist:
+                user = authenticate(request, username=login_id, password=password)
+        except Exception as e:
             user = None
 
         if not user:
-            return Response({'error': 'Invalid credentials. Please verify your administrative email and password.'}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response({'error': 'Invalid credentials. Please verify your administrative username/email and password.'}, status=status.HTTP_401_UNAUTHORIZED)
 
         if not user.is_active:
             return Response({'error': 'Your administrator account has been deactivated.'}, status=status.HTTP_403_FORBIDDEN)

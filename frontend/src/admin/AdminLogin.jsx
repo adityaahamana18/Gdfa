@@ -79,16 +79,16 @@ export const AdminLogin = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                Admin Email Address
+                Admin Username or Email
               </label>
               <div className="relative">
                 <Mail size={16} className="absolute left-3.5 top-3.5 text-slate-400" />
                 <input
-                  type="email"
+                  type="text"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@gwaliorfootball.org"
+                  placeholder="vinaykadam or admin@gwaliorfootball.org"
                   className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl pl-10 pr-4 py-3 outline-hidden focus:ring-2 focus:ring-gdfa-red transition"
                 />
               </div>
