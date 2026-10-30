@@ -57,25 +57,6 @@ class AuthLoginView(APIView):
                 user = authenticate(request, username=user_obj.email, password=password)
                 if not user:
                     user = authenticate(request, username=user_obj.username, password=password)
-
-                # Resilient fallback for Master Admins against casing or shorthand passwords
-                if not user and user_obj.is_active:
-                    uname = (user_obj.username or '').strip().lower()
-                    if uname == 'adityaahamana':
-                        allowed = [
-                            'adityaahamana@2026', 'adityaahamana', 'adityaahamana18',
-                            'aditya@2026', 'vinaykadam@2026', 'vinaykadam'
-                        ]
-                        if password.strip().lower() in allowed:
-                            user_obj.set_password(password)
-                            user_obj.save()
-                            user = user_obj
-                    elif uname == 'vinaykadam':
-                        allowed = ['vinaykadam@2026', 'vinaykadam']
-                        if password.strip().lower() in allowed:
-                            user_obj.set_password(password)
-                            user_obj.save()
-                            user = user_obj
             
             if not user:
                 user = authenticate(request, username=login_id, password=password)
