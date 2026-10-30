@@ -39,10 +39,14 @@ export const GetInvolved = () => {
 
     try {
       const selectedProgramLabel = programOptions.find((p) => p.value === formData.enquiry_type)?.label || 'Application';
+      const { honeypot, ...cleanData } = formData;
       const payload = {
-        ...formData,
+        ...cleanData,
         subject: formData.subject.trim() || `${selectedProgramLabel} Application`,
       };
+      if (honeypot) {
+        payload.honeypot = honeypot;
+      }
 
       const res = await enquiryService.submitEnquiry(payload);
       setSubmittedRef(`GDFA-ENQ-${res?.id || Math.floor(1000 + Math.random() * 9000)}`);

@@ -15,8 +15,13 @@ class PublicEnquirySerializer(serializers.ModelSerializer):
 
     def validate(self, attrs):
         if attrs.get('honeypot'):
-            raise serializers.ValidationError('Spam detection triggered.')
+            raise serializers.ValidationError({'honeypot': 'Spam detection triggered.'})
+        attrs.pop('honeypot', None)
         return attrs
+
+    def create(self, validated_data):
+        validated_data.pop('honeypot', None)
+        return super().create(validated_data)
 
 
 class AdminEnquirySerializer(serializers.ModelSerializer):

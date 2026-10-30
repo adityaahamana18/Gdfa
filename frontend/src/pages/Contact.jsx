@@ -36,10 +36,17 @@ export const Contact = () => {
     setError('');
 
     try {
-      await enquiryService.submitEnquiry({
-        ...formData,
+      const { honeypot, ...cleanData } = formData;
+      const payload = {
+        ...cleanData,
+        subject: formData.subject.trim() || 'General Secretariat Inquiry',
         enquiry_type: 'GENERAL_CONTACT',
-      });
+      };
+      if (honeypot) {
+        payload.honeypot = honeypot;
+      }
+
+      await enquiryService.submitEnquiry(payload);
       setSubmitted(true);
       setFormData({
         full_name: '',
