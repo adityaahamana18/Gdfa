@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 import { useAuth } from './context/AuthContext';
 import { siteService } from './api/client';
 
@@ -8,7 +8,7 @@ import { siteService } from './api/client';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { Ticker } from './components/common/Ticker';
-import { CinematicIntro, MOTION_EASE } from './components/motion/Motion';
+import { CinematicIntro, PageTransitionWrapper } from './components/motion/Motion';
 
 // Public Pages
 import { Home } from './pages/Home';
@@ -66,7 +66,7 @@ export default function App() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      {/* 1. Cinematic Intro on First Homepage Visit (Session-based, 1.2s) */}
+      {/* 1. Cinematic Animated Preloader on First Visit */}
       {location.pathname === '/' && <CinematicIntro />}
 
       {/* Public Header & Live Ticker */}
@@ -77,7 +77,7 @@ export default function App() {
         </>
       )}
 
-      {/* Main Routes */}
+      {/* Main Routes with Smooth Cinematic Page Transitions */}
       <div className="flex-1">
         {isAdminRoute ? (
           <Routes>
@@ -104,33 +104,30 @@ export default function App() {
             </Route>
           </Routes>
         ) : (
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: MOTION_EASE }}
-          >
-            <Routes location={location}>
-              {/* Public Pages */}
-              <Route path="/" element={<Home />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/governance" element={<Governance />} />
-              <Route path="/constitution" element={<Constitution />} />
-              <Route path="/competitions" element={<Competitions />} />
-              <Route path="/matches" element={<Matches />} />
-              <Route path="/clubs" element={<Clubs />} />
-              <Route path="/officials" element={<Officials />} />
-              <Route path="/news" element={<News />} />
-              <Route path="/news/:slug" element={<NewsDetail />} />
-              <Route path="/gallery" element={<Gallery />} />
-              <Route path="/documents" element={<Documents />} />
-              <Route path="/get-involved" element={<GetInvolved />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/privacy-policy" element={<About />} />
-              <Route path="/terms" element={<Constitution />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </motion.div>
+          <AnimatePresence mode="wait">
+            <PageTransitionWrapper routeKey={location.pathname}>
+              <Routes location={location}>
+                {/* Public Pages */}
+                <Route path="/" element={<Home />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/governance" element={<Governance />} />
+                <Route path="/constitution" element={<Constitution />} />
+                <Route path="/competitions" element={<Competitions />} />
+                <Route path="/matches" element={<Matches />} />
+                <Route path="/clubs" element={<Clubs />} />
+                <Route path="/officials" element={<Officials />} />
+                <Route path="/news" element={<News />} />
+                <Route path="/news/:slug" element={<NewsDetail />} />
+                <Route path="/gallery" element={<Gallery />} />
+                <Route path="/documents" element={<Documents />} />
+                <Route path="/get-involved" element={<GetInvolved />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/privacy-policy" element={<About />} />
+                <Route path="/terms" element={<Constitution />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </PageTransitionWrapper>
+          </AnimatePresence>
         )}
       </div>
 
@@ -139,4 +136,3 @@ export default function App() {
     </div>
   );
 }
-

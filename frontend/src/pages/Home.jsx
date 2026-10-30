@@ -11,6 +11,7 @@ import {
 } from '../api/client';
 import { Badge } from '../components/common/Badge';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
+import { InfiniteMarquee } from '../components/common/InfiniteMarquee';
 import { 
   Reveal, 
   StaggerContainer, 
@@ -18,6 +19,9 @@ import {
   ImageReveal, 
   AnimatedHeading, 
   MotionButton,
+  ParallaxLayer,
+  TacticalPitchGraphics,
+  CrazyOrbitalRings,
   MOTION_EASE 
 } from '../components/motion/Motion';
 
@@ -239,6 +243,8 @@ export const Home = () => {
         <div className="absolute inset-0 bg-gradient-to-br from-gdfa-dark via-gdfa-navy to-gdfa-dark opacity-98 pointer-events-none" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_65%_25%,rgba(230,57,70,0.24)_0%,rgba(10,17,40,0.92)_55%,#060B1A_100%)] pointer-events-none" />
         <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none" />
+        {/* Crazy 2D Tactical Field Overlay */}
+        <TacticalPitchGraphics className="opacity-15 text-white/50" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -338,62 +344,67 @@ export const Home = () => {
               </div>
             </motion.div>
 
-            {/* Right Showcase Column: Screen-Fit Animating Auto-Slider (Zero Clutter Buttons) */}
+            {/* Right Showcase Column: Screen-Fit Animating Auto-Slider with Parallax & 2D Orbital Ring */}
             <motion.div 
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.15, ease: MOTION_EASE }}
-              className="lg:col-span-7 flex items-center justify-center"
+              className="lg:col-span-7 flex items-center justify-center relative"
             >
-              <div className="w-full h-[46vh] sm:h-[56vh] lg:h-[66vh] max-h-[580px] rounded-3xl overflow-hidden relative shadow-2xl bg-slate-950/70 border border-white/15 flex items-center justify-center select-none">
-                {/* Ambient Color Lighting Blur (matches current photo colors seamlessly) */}
-                <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-40">
+              {/* Crazy 2D Rotating Orbital Rings */}
+              <CrazyOrbitalRings size="w-72 h-72 sm:w-96 sm:h-96" className="absolute -top-10 -right-10 opacity-30" />
+
+              <ParallaxLayer offset={20} className="w-full">
+                <div className="w-full h-[46vh] sm:h-[56vh] lg:h-[66vh] max-h-[580px] rounded-3xl overflow-hidden relative shadow-2xl bg-slate-950/70 border border-white/15 flex items-center justify-center select-none">
+                  {/* Ambient Color Lighting Blur (matches current photo colors seamlessly) */}
+                  <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-40">
+                    <AnimatePresence initial={false}>
+                      <motion.img
+                        key={`ambient-${currentHeroSlide?.image || currentHeroSlide?.effective_image || currentHeroSlide?.image_url}`}
+                        src={currentHeroSlide?.image || currentHeroSlide?.effective_image || currentHeroSlide?.image_url}
+                        alt=""
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 0.5 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.7 }}
+                        className="w-full h-full object-cover scale-150 blur-3xl select-none"
+                      />
+                    </AnimatePresence>
+                  </div>
+
+                  {/* Animated Horizontal Slide of the 8 Photos */}
                   <AnimatePresence initial={false}>
-                    <motion.img
-                      key={`ambient-${currentHeroSlide?.image || currentHeroSlide?.effective_image || currentHeroSlide?.image_url}`}
-                      src={currentHeroSlide?.image || currentHeroSlide?.effective_image || currentHeroSlide?.image_url}
-                      alt=""
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 0.5 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.7 }}
-                      className="w-full h-full object-cover scale-150 blur-3xl select-none"
-                    />
+                    <motion.div
+                      key={currentHeroSlide?.image || currentHeroSlide?.effective_image || currentHeroSlide?.image_url}
+                      initial={{ x: '100%', opacity: 0.6 }}
+                      animate={{ x: 0, opacity: 1 }}
+                      exit={{ x: '-100%', opacity: 0.6 }}
+                      transition={{
+                        x: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+                        opacity: { duration: 0.4 },
+                      }}
+                      className="absolute inset-0 flex items-center justify-center p-2 sm:p-4"
+                    >
+                      <img
+                        src={currentHeroSlide?.image || currentHeroSlide?.effective_image || currentHeroSlide?.image_url}
+                        alt={currentHeroSlide?.title}
+                        className="w-full h-full object-contain pointer-events-none drop-shadow-2xl select-none"
+                      />
+                    </motion.div>
                   </AnimatePresence>
-                </div>
 
-                {/* Animated Horizontal Slide of the 8 Photos */}
-                <AnimatePresence initial={false}>
-                  <motion.div
-                    key={currentHeroSlide?.image || currentHeroSlide?.effective_image || currentHeroSlide?.image_url}
-                    initial={{ x: '100%', opacity: 0.6 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    exit={{ x: '-100%', opacity: 0.6 }}
-                    transition={{
-                      x: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
-                      opacity: { duration: 0.4 },
-                    }}
-                    className="absolute inset-0 flex items-center justify-center p-2 sm:p-4"
-                  >
-                    <img
-                      src={currentHeroSlide?.image || currentHeroSlide?.effective_image || currentHeroSlide?.image_url}
-                      alt={currentHeroSlide?.title}
-                      className="w-full h-full object-contain pointer-events-none drop-shadow-2xl select-none"
+                  {/* Minimalist 2px Red Progress Laser Line at Bottom (Zero Clutter) */}
+                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/10 z-20 overflow-hidden">
+                    <motion.div
+                      key={heroSlideIdx}
+                      initial={{ width: '0%' }}
+                      animate={{ width: '100%' }}
+                      transition={{ duration: 3.8, ease: 'linear' }}
+                      className="h-full bg-gdfa-red"
                     />
-                  </motion.div>
-                </AnimatePresence>
-
-                {/* Minimalist 2px Red Progress Laser Line at Bottom (Zero Clutter) */}
-                <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/10 z-20 overflow-hidden">
-                  <motion.div
-                    key={heroSlideIdx}
-                    initial={{ width: '0%' }}
-                    animate={{ width: '100%' }}
-                    transition={{ duration: 3.8, ease: 'linear' }}
-                    className="h-full bg-gdfa-red"
-                  />
+                  </div>
                 </div>
-              </div>
+              </ParallaxLayer>
             </motion.div>
           </div>
         </div>
@@ -476,6 +487,9 @@ export const Home = () => {
           </div>
         </Reveal>
       </section>
+
+      {/* Infinite Editorial Text Marquee Ribbon */}
+      <InfiniteMarquee speed={22} variant="dark" className="my-2 shadow-sm" />
 
       {/* ========================================================
           2. OFFICIAL MATCH CENTRE (Scoreboard Cards)
