@@ -262,17 +262,17 @@ export const Home = () => {
             </div>
           </div>
 
-          {/* Master Hero Banner: Full-Width Image with Dynamic Animated Text Overlaid */}
-          <div className="relative w-full h-[470px] xs:h-[510px] sm:h-[540px] lg:h-[590px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-slate-950 group select-none">
+          {/* Master Hero Banner: Full-Width Image with Dynamic Animated Text Card */}
+          <div className="relative w-full h-[480px] xs:h-[520px] sm:h-[550px] lg:h-[600px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-white/20 bg-slate-950 group select-none">
             {/* 1. Ambient Lighting Glow */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-40">
+            <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-30">
               <AnimatePresence initial={false}>
                 <motion.img
                   key={`ambient-${currentHeroSlide?.image || currentHeroSlide?.effective_image || currentHeroSlide?.image_url}`}
                   src={currentHeroSlide?.image || currentHeroSlide?.effective_image || currentHeroSlide?.image_url}
                   alt=""
                   initial={{ opacity: 0 }}
-                  animate={{ opacity: 0.5 }}
+                  animate={{ opacity: 0.4 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.7 }}
                   className="w-full h-full object-cover scale-150 blur-3xl select-none"
@@ -280,53 +280,37 @@ export const Home = () => {
               </AnimatePresence>
             </div>
 
-            {/* 2. Slide Image with Cross-fade Animation */}
+            {/* 2. Slide Image: High-Visibility, Bright & Crisp */}
             <AnimatePresence initial={false}>
               <motion.div
                 key={currentHeroSlide?.image || currentHeroSlide?.effective_image || currentHeroSlide?.image_url}
-                initial={{ opacity: 0, scale: 1.04 }}
+                initial={{ opacity: 0, scale: 1.03 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
+                exit={{ opacity: 0 }}
                 transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute inset-0"
               >
                 <img
                   src={currentHeroSlide?.image || currentHeroSlide?.effective_image || currentHeroSlide?.image_url}
                   alt={currentHeroSlide?.title}
-                  className="w-full h-full object-cover sm:object-contain md:object-cover object-center"
+                  className="w-full h-full object-cover object-center brightness-105 contrast-105 saturate-110"
                 />
               </motion.div>
             </AnimatePresence>
 
-            {/* 3. Cinematic Vignette & Gradient Overlays (Ensures Text Legibility) */}
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/80 sm:via-slate-950/60 to-transparent z-10 pointer-events-none" />
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/40 to-transparent z-10 pointer-events-none" />
-            <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-slate-950/70 to-transparent z-10 pointer-events-none" />
+            {/* 3. Soft Bottom-Only Vignette Gradient (Top 60% of Image is Completely Open & Bright) */}
+            <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-transparent z-10 pointer-events-none" />
 
             {/* 4. Top Tag Bar Overlaid on the Image */}
             <div className="absolute top-3.5 sm:top-5 left-3.5 sm:left-6 right-3.5 sm:right-6 z-20 flex items-center justify-between gap-2 pointer-events-none">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`badge-${heroSlideIdx}`}
-                  initial={{ opacity: 0, y: -8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.3 }}
-                  className="inline-flex items-center gap-2 bg-slate-950/80 backdrop-blur-md text-gdfa-gold text-[9.5px] sm:text-xs font-black uppercase tracking-wider px-3 py-1.5 rounded-full border border-white/20 shadow-lg pointer-events-auto max-w-[85%]"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-gdfa-red animate-ping shrink-0" />
-                  <span className="truncate">0{(heroSlideIdx % activeHeroSlides.length) + 1} / 0{activeHeroSlides.length} — {currentHeroSlide?.tag || 'Official Tournament Showcase'}</span>
-                </motion.div>
-              </AnimatePresence>
-
-              <div className="hidden xs:inline-flex items-center gap-1.5 bg-slate-950/80 backdrop-blur-md text-slate-200 text-[10px] sm:text-xs font-bold px-3 py-1.5 rounded-full border border-white/15 shadow-lg shrink-0">
+              <div className="hidden xs:inline-flex items-center gap-1.5 bg-slate-950/80 backdrop-blur-md text-slate-200 text-[10px] sm:text-xs font-bold px-3 py-1.5 rounded-full border border-white/20 shadow-lg">
                 <MapPin size={12} className="text-gdfa-red shrink-0" />
                 <span className="truncate">{currentHeroSlide?.venue || 'Captain Roop Singh Stadium'}</span>
               </div>
             </div>
 
-            {/* 5. Animated Content Floating Directly On the Image */}
-            <div className="absolute bottom-5 sm:bottom-7 left-3.5 sm:left-7 right-3.5 sm:right-7 z-20 max-w-3xl">
+            {/* 5. Animated Content Card Floating Neatly on Bottom-Left */}
+            <div className="absolute bottom-4 sm:bottom-6 left-3 sm:left-6 right-3 sm:right-auto sm:max-w-xl lg:max-w-2xl z-20">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentHeroSlide?.title}
@@ -334,43 +318,49 @@ export const Home = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -14 }}
                   transition={{ duration: 0.45, ease: MOTION_EASE }}
-                  className="space-y-2 sm:space-y-3"
+                  className="bg-slate-950/85 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-white/20 shadow-2xl space-y-2.5 sm:space-y-3"
                 >
+                  {/* Top Tag & Slide Counter inside the card */}
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="inline-flex items-center gap-1.5 bg-red-500/20 text-gdfa-gold text-[9.5px] sm:text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full border border-red-500/30">
+                      <span className="w-1.5 h-1.5 rounded-full bg-gdfa-red animate-ping shrink-0" />
+                      <span className="truncate">0{(heroSlideIdx % activeHeroSlides.length) + 1} / 0{activeHeroSlides.length} — {currentHeroSlide?.tag || 'Official Showcase'}</span>
+                    </div>
+                    <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest hidden sm:inline">
+                      Live Slide
+                    </span>
+                  </div>
+
                   {/* Headline */}
-                  <h1 className="font-heading font-black text-2xl xs:text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.1] drop-shadow-[0_3px_10px_rgba(0,0,0,0.9)]">
+                  <h1 className="font-heading font-black text-xl xs:text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight leading-[1.12] drop-shadow-md">
                     {currentHeroSlide?.title}
                   </h1>
 
-                  {/* Red Accent Reveal Line */}
-                  <motion.div 
-                    initial={{ width: 0 }}
-                    animate={{ width: 65 }}
-                    transition={{ duration: 0.45, ease: MOTION_EASE }}
-                    className="h-1 bg-gradient-to-r from-gdfa-red to-gdfa-gold rounded-full shadow-md" 
-                  />
+                  {/* Red & Gold Accent Line */}
+                  <div className="h-1 w-16 bg-gradient-to-r from-gdfa-red via-gdfa-gold to-gdfa-red rounded-full" />
 
                   {/* Subtitle */}
-                  <p className="text-xs sm:text-sm lg:text-base text-slate-100 leading-relaxed font-medium drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] line-clamp-2 sm:line-clamp-3 max-w-2xl">
+                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium line-clamp-2 sm:line-clamp-3">
                     {currentHeroSlide?.subtitle}
                   </p>
 
-                  {/* Action CTA Buttons */}
-                  <div className="pt-1.5 flex flex-col xs:flex-row items-stretch xs:items-center gap-2 sm:gap-3">
+                  {/* Action Buttons */}
+                  <div className="pt-1 flex flex-col xs:flex-row items-stretch xs:items-center gap-2 sm:gap-3">
                     <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                       <Link
                         to={currentHeroSlide?.cta_url || '/competitions'}
-                        className="w-full xs:w-auto inline-flex items-center justify-center gap-2 shimmer-button text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-xl shadow-red-950/60 transition text-center"
+                        className="w-full xs:w-auto inline-flex items-center justify-center gap-2 shimmer-button text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-4 sm:px-5 py-2.5 rounded-xl shadow-lg shadow-red-950/50 transition text-center"
                       >
                         <span>{currentHeroSlide?.cta_text || 'Match Centre & Scores'}</span>
-                        <ArrowRight size={15} />
+                        <ArrowRight size={14} />
                       </Link>
                     </motion.div>
                     <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                       <Link
                         to="/get-involved"
-                        className="w-full xs:w-auto inline-flex items-center justify-center gap-2 bg-white/20 hover:bg-white/30 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl border border-white/30 backdrop-blur-md transition shadow-md text-center"
+                        className="w-full xs:w-auto inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-4 sm:px-5 py-2.5 rounded-xl border border-white/20 backdrop-blur-md transition text-center"
                       >
-                        <Sparkles size={14} className="text-gdfa-gold" />
+                        <Sparkles size={13} className="text-gdfa-gold" />
                         <span>Join GDFA / Trials</span>
                       </Link>
                     </motion.div>
@@ -383,7 +373,7 @@ export const Home = () => {
             <button
               type="button"
               onClick={() => setHeroSlideIdx((prev) => (prev - 1 + activeHeroSlides.length) % activeHeroSlides.length)}
-              className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-slate-950/50 hover:bg-slate-950/80 text-white flex items-center justify-center backdrop-blur-md border border-white/20 transition active:scale-95 opacity-0 group-hover:opacity-100 focus:opacity-100"
+              className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-slate-950/60 hover:bg-gdfa-red text-white flex items-center justify-center backdrop-blur-md border border-white/20 transition active:scale-95 opacity-0 group-hover:opacity-100 focus:opacity-100 shadow-xl"
               aria-label="Previous slide"
             >
               <ChevronLeft size={20} />
@@ -391,14 +381,14 @@ export const Home = () => {
             <button
               type="button"
               onClick={() => setHeroSlideIdx((prev) => (prev + 1) % activeHeroSlides.length)}
-              className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-slate-950/50 hover:bg-slate-950/80 text-white flex items-center justify-center backdrop-blur-md border border-white/20 transition active:scale-95 opacity-0 group-hover:opacity-100 focus:opacity-100"
+              className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-slate-950/60 hover:bg-gdfa-red text-white flex items-center justify-center backdrop-blur-md border border-white/20 transition active:scale-95 opacity-0 group-hover:opacity-100 focus:opacity-100 shadow-xl"
               aria-label="Next slide"
             >
               <ChevronRight size={20} />
             </button>
 
             {/* 7. Slide Indicator Dots */}
-            <div className="absolute bottom-3 sm:bottom-4 right-3.5 sm:right-7 z-20 hidden xs:flex items-center gap-1.5 bg-slate-950/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15">
+            <div className="absolute bottom-3 sm:bottom-4 right-3.5 sm:right-7 z-20 hidden xs:flex items-center gap-1.5 bg-slate-950/70 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20">
               {activeHeroSlides.map((s, idx) => (
                 <button
                   key={s.id || idx}
@@ -407,7 +397,7 @@ export const Home = () => {
                   className={`h-2 rounded-full transition-all duration-300 ${
                     idx === (heroSlideIdx % activeHeroSlides.length)
                       ? 'w-6 bg-gdfa-red shadow-sm shadow-red-500/80'
-                      : 'w-2 bg-white/40 hover:bg-white/70'
+                      : 'w-2 bg-white/40 hover:bg-white/80'
                   }`}
                   aria-label={`Go to slide ${idx + 1}`}
                   title={s.title}
@@ -415,14 +405,14 @@ export const Home = () => {
               ))}
             </div>
 
-            {/* 8. Minimalist 2px Red Progress Laser Line at Bottom */}
+            {/* 8. Minimalist Red & Gold Progress Laser Line at Bottom */}
             <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/15 z-30 overflow-hidden">
               <motion.div
                 key={heroSlideIdx}
                 initial={{ width: '0%' }}
                 animate={{ width: '100%' }}
                 transition={{ duration: 3.8, ease: 'linear' }}
-                className="h-full bg-gradient-to-r from-gdfa-red to-gdfa-gold"
+                className="h-full bg-gradient-to-r from-gdfa-red via-gdfa-gold to-gdfa-crimson"
               />
             </div>
           </div>
@@ -430,75 +420,75 @@ export const Home = () => {
       </section>
 
       {/* ========================================================
-          1.5 FEDERATION IMPACT METRICS & QUICK ACTION HUB
+          1.5 FEDERATION IMPACT METRICS (VIBRANT & ANIMATED)
          ======================================================== */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-12 relative z-30">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-10 relative z-30">
         <Reveal direction="up" delay={0.05}>
-          {/* Animated 4-Metric Stats Bar */}
+          {/* Animated 4-Metric Stats Bar with Glowing Hover Accents */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
             <motion.div 
-              whileHover={{ y: -4 }}
-              className="bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-lg hover:shadow-xl hover:border-gdfa-red/40 transition-all flex items-center gap-3.5"
+              whileHover={{ y: -5, scale: 1.02 }}
+              className="bg-gradient-to-br from-white via-red-50/30 to-white backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-red-200/80 shadow-lg hover:shadow-xl hover:shadow-red-500/10 hover:border-gdfa-red transition-all flex items-center gap-3.5"
             >
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-red-50 text-gdfa-red flex items-center justify-center shrink-0 border border-red-100">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-red-500 to-rose-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-red-500/30">
                 <Shield size={22} className="stroke-[2.2]" />
               </div>
               <div className="min-w-0">
                 <span className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy block tracking-tight leading-none">
                   {settings?.established_year || '1952'}
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider block mt-1 truncate">
+                <span className="text-[10px] sm:text-[11px] font-extrabold text-red-700/80 uppercase tracking-wider block mt-1 truncate">
                   Estd. Legacy (74+ Yrs)
                 </span>
               </div>
             </motion.div>
 
             <motion.div 
-              whileHover={{ y: -4 }}
-              className="bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-lg hover:shadow-xl hover:border-gdfa-red/40 transition-all flex items-center gap-3.5"
+              whileHover={{ y: -5, scale: 1.02 }}
+              className="bg-gradient-to-br from-white via-amber-50/30 to-white backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-lg hover:shadow-xl hover:shadow-amber-500/10 hover:border-amber-500 transition-all flex items-center gap-3.5"
             >
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-50 text-gdfa-gold flex items-center justify-center shrink-0 border border-amber-100">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-amber-500/30">
                 <Users size={22} className="stroke-[2.2]" />
               </div>
               <div className="min-w-0">
                 <span className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy block tracking-tight leading-none">
                   1,200+
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider block mt-1 truncate">
+                <span className="text-[10px] sm:text-[11px] font-extrabold text-amber-700/80 uppercase tracking-wider block mt-1 truncate">
                   Registered Athletes
                 </span>
               </div>
             </motion.div>
 
             <motion.div 
-              whileHover={{ y: -4 }}
-              className="bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-lg hover:shadow-xl hover:border-gdfa-red/40 transition-all flex items-center gap-3.5"
+              whileHover={{ y: -5, scale: 1.02 }}
+              className="bg-gradient-to-br from-white via-blue-50/30 to-white backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-blue-200/80 shadow-lg hover:shadow-xl hover:shadow-blue-500/10 hover:border-gdfa-blue transition-all flex items-center gap-3.5"
             >
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-blue-50 text-gdfa-blue flex items-center justify-center shrink-0 border border-blue-100">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-500/30">
                 <Trophy size={22} className="stroke-[2.2]" />
               </div>
               <div className="min-w-0">
                 <span className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy block tracking-tight leading-none">
                   30+
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider block mt-1 truncate">
+                <span className="text-[10px] sm:text-[11px] font-extrabold text-blue-700/80 uppercase tracking-wider block mt-1 truncate">
                   Affiliated Clubs
                 </span>
               </div>
             </motion.div>
 
             <motion.div 
-              whileHover={{ y: -4 }}
-              className="bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-lg hover:shadow-xl hover:border-gdfa-red/40 transition-all flex items-center gap-3.5"
+              whileHover={{ y: -5, scale: 1.02 }}
+              className="bg-gradient-to-br from-white via-emerald-50/30 to-white backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-emerald-200/80 shadow-lg hover:shadow-xl hover:shadow-emerald-500/10 hover:border-emerald-500 transition-all flex items-center gap-3.5"
             >
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/30">
                 <CheckCircle2 size={22} className="stroke-[2.2]" />
               </div>
               <div className="min-w-0">
                 <span className="font-heading font-black text-xl sm:text-2xl text-gdfa-navy block tracking-tight leading-none">
                   AIFF & MPFA
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider block mt-1 truncate">
+                <span className="text-[10px] sm:text-[11px] font-extrabold text-emerald-700/80 uppercase tracking-wider block mt-1 truncate">
                   Sanctioned Body
                 </span>
               </div>

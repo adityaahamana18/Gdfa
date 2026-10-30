@@ -9,10 +9,17 @@ export const BOUNCE_EASE = [0.34, 1.56, 0.64, 1];
  * 1. CINEMATIC FIRST-LOAD ANIMATED PRELOADER & GDFA LOGO REVEAL
  * Features: Orbiting rings, specular crest reveal, live progress counter, and stadium beam.
  */
+/**
+ * CINEMATIC FOOTBALL KICK-TO-SCREEN PRELOADER
+ * Replaces static logo with an explosive 3D vector football that curls in from 
+ * deep stadium pitch, blasts towards the camera at supersonic speed, hits the screen 
+ * with a high-energy shockwave ring, camera shake and golden flare, then bursts through 
+ * to reveal the Home Page.
+ */
 export const CinematicIntro = ({ onComplete }) => {
   const prefersReduced = useReducedMotion();
   const [visible, setVisible] = useState(true);
-  const [progress, setProgress] = useState(0);
+  const [impacted, setImpacted] = useState(false);
 
   useEffect(() => {
     const seen = sessionStorage.getItem('gdfa_intro_seen');
@@ -22,19 +29,15 @@ export const CinematicIntro = ({ onComplete }) => {
       return;
     }
 
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          return 100;
-        }
-        return prev + 5;
-      });
-    }, 60);
+    // Trigger screen impact effect at 900ms
+    const impactTimer = setTimeout(() => {
+      setImpacted(true);
+    }, 850);
 
-    const timer = setTimeout(() => {
+    // Complete transition and reveal home page at 1550ms
+    const dismissTimer = setTimeout(() => {
       handleDismiss();
-    }, 1800);
+    }, 1550);
 
     const handleKey = (e) => {
       if (e.key === 'Escape') handleDismiss();
@@ -42,8 +45,8 @@ export const CinematicIntro = ({ onComplete }) => {
     window.addEventListener('keydown', handleKey);
 
     return () => {
-      clearInterval(interval);
-      clearTimeout(timer);
+      clearTimeout(impactTimer);
+      clearTimeout(dismissTimer);
       window.removeEventListener('keydown', handleKey);
     };
   }, [prefersReduced]);
@@ -59,106 +62,169 @@ export const CinematicIntro = ({ onComplete }) => {
       {visible && (
         <motion.div
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.04, transition: { duration: 0.6, ease: MOTION_EASE } }}
-          className="fixed inset-0 z-[100] bg-[#060B1A] flex flex-col items-center justify-center select-none overflow-hidden"
+          exit={{ 
+            opacity: 0, 
+            scale: 1.08,
+            filter: 'blur(8px)',
+            transition: { duration: 0.5, ease: MOTION_EASE } 
+          }}
+          className="fixed inset-0 z-[100] bg-[#050A18] flex items-center justify-center select-none overflow-hidden"
           onClick={handleDismiss}
         >
-          {/* Subtle Stadium Floodlight Radial Beam */}
+          {/* 1. Stadium Floodlights & Ambient Night Radial Beam */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.7 }}
-            animate={{ opacity: 0.85, scale: 1.25 }}
-            transition={{ duration: 1.5, ease: 'easeOut' }}
-            className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(230,57,70,0.28)_0%,rgba(10,17,40,0.88)_50%,#060B1A_100%)] pointer-events-none"
+            initial={{ opacity: 0.4 }}
+            animate={{ opacity: [0.4, 0.8, 0.5] }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(230,57,70,0.3)_0%,rgba(10,17,40,0.92)_55%,#040712_100%)] pointer-events-none"
           />
 
-          {/* Floating Subtle Arena Grid */}
+          {/* Sweeping Stadium Searchlights */}
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
+            className="absolute -inset-full opacity-20 pointer-events-none"
+            style={{
+              background: 'conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(255,215,0,0.15) 30deg, transparent 60deg, rgba(230,57,70,0.2) 210deg, transparent 240deg)'
+            }}
+          />
+
+          {/* Tactical Pitch Lines in Background */}
           <div className="absolute inset-0 bg-grid-pattern opacity-15 pointer-events-none" />
 
-          {/* 2D Rotating Orbital Ring System Around Logo */}
-          <div className="relative z-10 flex flex-col items-center text-center px-4">
-            <div className="relative mb-6 flex items-center justify-center">
-              {/* Outer Pulsing Glow Halo */}
-              <motion.div
-                animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.6, 0.3] }}
-                transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute w-36 h-36 rounded-full bg-gradient-to-r from-gdfa-red via-gdfa-gold to-gdfa-crimson blur-xl pointer-events-none"
-              />
-
-              {/* Orbit Ring 1: Clockwise Dashed Tactical Ring */}
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
-                className="absolute w-32 h-32 rounded-full border border-dashed border-red-500/40 pointer-events-none"
-              />
-
-              {/* Orbit Ring 2: Counter-Clockwise Gold Accent Ring */}
-              <motion.div
-                animate={{ rotate: -360 }}
-                transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
-                className="absolute w-28 h-28 rounded-full border border-gdfa-gold/30 pointer-events-none"
-              >
-                <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-gdfa-gold shadow-sm shadow-amber-400" />
-              </motion.div>
-
-              {/* Center GDFA Emblem & Specular Shine */}
-              <motion.div
-                initial={{ scale: 0.75, opacity: 0, y: 15 }}
-                animate={{ scale: 1, opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: MOTION_EASE }}
-                className="w-22 h-22 sm:w-26 sm:h-26 rounded-full bg-white p-2.5 shadow-2xl ring-4 ring-white/10 relative z-10 flex items-center justify-center overflow-hidden"
-              >
-                <img src="/logo.png" alt="GDFA Crest" className="w-full h-full object-contain" />
-
-                {/* Light Sweep Shimmer Over Logo */}
-                <motion.div
-                  initial={{ x: '-100%', opacity: 0 }}
-                  animate={{ x: '100%', opacity: [0, 0.7, 0] }}
-                  transition={{ duration: 1.2, delay: 0.4, ease: 'easeInOut' }}
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/80 to-transparent skew-x-12 pointer-events-none"
-                />
-              </motion.div>
-            </div>
-
-            {/* Typography Reveal */}
+          {/* 2. CAMERA SHAKE ON IMPACT */}
+          <motion.div
+            animate={impacted ? {
+              x: [-12, 14, -10, 10, -5, 5, -2, 2, 0],
+              y: [-10, 12, -8, 8, -4, 4, 0],
+            } : { x: 0, y: 0 }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
+            className="relative z-10 w-full h-full flex items-center justify-center pointer-events-none"
+          >
+            {/* 3. SUPERSONIC SPEED TRAIL BEHIND FLYING FOOTBALL */}
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3, ease: MOTION_EASE }}
-              className="space-y-1.5"
-            >
-              <div className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-0.5 rounded-full border border-white/15">
-                <span className="w-1.5 h-1.5 rounded-full bg-gdfa-gold animate-ping" />
-                <span className="text-[10px] sm:text-xs font-mono font-black text-gdfa-gold tracking-[0.25em] uppercase">
-                  ESTD. 1952 • MADHYA PRADESH
-                </span>
-              </div>
+              initial={{ scale: 0.1, opacity: 0 }}
+              animate={{ 
+                scale: [0.1, 0.6, 2.2, 5], 
+                opacity: [0, 0.9, 0.7, 0] 
+              }}
+              transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute w-64 h-64 rounded-full bg-gradient-to-r from-gdfa-red via-gdfa-gold to-gdfa-crimson blur-2xl pointer-events-none"
+            />
 
-              <h2 className="font-heading font-black text-white text-lg sm:text-2xl uppercase tracking-wider">
-                Gwalior District Football Association
-              </h2>
+            {/* 4. THE 3D ROTATING VECTOR FOOTBALL FLYING DIRECTLY TOWARDS SCREEN */}
+            <motion.div
+              initial={{ 
+                scale: 0.05, 
+                rotate: 0, 
+                opacity: 0.4,
+                y: 80 
+              }}
+              animate={{ 
+                scale: [0.05, 0.35, 1.2, 4.5, 26],
+                rotate: [0, 240, 720, 1440, 2160],
+                opacity: [0.4, 1, 1, 1, 0.1],
+                y: [80, 20, -10, 0, 0]
+              }}
+              transition={{ 
+                duration: 1.35, 
+                ease: [0.16, 1, 0.3, 1],
+                times: [0, 0.35, 0.65, 0.88, 1]
+              }}
+              className="relative w-44 h-44 sm:w-56 sm:h-56 flex items-center justify-center select-none"
+            >
+              {/* Authentic 3D Shaded Football SVG */}
+              <svg 
+                viewBox="0 0 100 100" 
+                className="w-full h-full drop-shadow-[0_25px_50px_rgba(0,0,0,0.95)]"
+              >
+                <defs>
+                  <radialGradient id="sphereLight" cx="35%" cy="30%" r="65%">
+                    <stop offset="0%" stopColor="#FFFFFF" />
+                    <stop offset="55%" stopColor="#E2E8F0" />
+                    <stop offset="85%" stopColor="#94A3B8" />
+                    <stop offset="100%" stopColor="#1E293B" />
+                  </radialGradient>
+                  <radialGradient id="hexDark" cx="40%" cy="35%" r="60%">
+                    <stop offset="0%" stopColor="#1E293B" />
+                    <stop offset="100%" stopColor="#0A1128" />
+                  </radialGradient>
+                </defs>
+
+                {/* Outer Sphere with Specular Gradient */}
+                <circle cx="50" cy="50" r="48" fill="url(#sphereLight)" stroke="#0A1128" strokeWidth="2.5" />
+
+                {/* Classic Center Black Pentagon */}
+                <polygon points="50,30 68,43 61,64 39,64 32,43" fill="url(#hexDark)" stroke="#0A1128" strokeWidth="1.5" />
+
+                {/* Connecting Stitching Lines & Surrounding Hexagons */}
+                <line x1="50" y1="30" x2="50" y2="4" stroke="#0A1128" strokeWidth="2.5" />
+                <line x1="68" y1="43" x2="94" y2="35" stroke="#0A1128" strokeWidth="2.5" />
+                <line x1="61" y1="64" x2="78" y2="92" stroke="#0A1128" strokeWidth="2.5" />
+                <line x1="39" y1="64" x2="22" y2="92" stroke="#0A1128" strokeWidth="2.5" />
+                <line x1="32" y1="43" x2="6" y2="35" stroke="#0A1128" strokeWidth="2.5" />
+
+                {/* Surrounding Edge Hexagon Fills */}
+                <polygon points="50,4 68,4 78,18 68,43 50,30" fill="#0F172A" opacity="0.85" />
+                <polygon points="50,4 32,4 22,18 32,43 50,30" fill="#0F172A" opacity="0.85" />
+                <polygon points="61,64 78,92 50,96 39,64" fill="#0F172A" opacity="0.85" />
+
+                {/* Specular Light Reflection Highlight */}
+                <ellipse cx="36" cy="24" rx="14" ry="7" fill="#FFFFFF" opacity="0.65" transform="rotate(-25 36 24)" />
+              </svg>
             </motion.div>
 
-            {/* Progress Bar & Counter */}
-            <div className="w-48 sm:w-60 mt-4 space-y-1.5">
-              <div className="h-1 bg-white/10 rounded-full overflow-hidden relative">
+            {/* 5. SCREEN IMPACT SHOCKWAVE RINGS (Triggers when ball hits camera) */}
+            {impacted && (
+              <>
+                {/* Shockwave Ring 1: Crimson Burst */}
                 <motion.div
-                  style={{ width: `${progress}%` }}
-                  className="h-full bg-gradient-to-r from-gdfa-red via-gdfa-gold to-gdfa-red rounded-full"
+                  initial={{ scale: 0.1, opacity: 1, borderWidth: '12px' }}
+                  animate={{ scale: 4.5, opacity: 0, borderWidth: '1px' }}
+                  transition={{ duration: 0.65, ease: 'easeOut' }}
+                  className="absolute w-64 h-64 rounded-full border-gdfa-red"
                 />
-              </div>
-              <div className="flex justify-between items-center text-[10px] font-mono text-slate-400">
-                <span className="tracking-widest uppercase">Initializing Portal</span>
-                <span className="text-gdfa-gold font-bold">{progress}%</span>
-              </div>
-            </div>
-          </div>
 
-          {/* Skip Pill */}
+                {/* Shockwave Ring 2: Golden High-Energy Ring */}
+                <motion.div
+                  initial={{ scale: 0.2, opacity: 0.9, borderWidth: '8px' }}
+                  animate={{ scale: 5.5, opacity: 0, borderWidth: '1px' }}
+                  transition={{ duration: 0.75, delay: 0.05, ease: 'easeOut' }}
+                  className="absolute w-52 h-52 rounded-full border-gdfa-gold"
+                />
+
+                {/* Optical Screen Hit White Flare Flash */}
+                <motion.div
+                  initial={{ opacity: 0.9, scale: 0.5 }}
+                  animate={{ opacity: 0, scale: 2.5 }}
+                  transition={{ duration: 0.5, ease: 'easeOut' }}
+                  className="absolute inset-0 bg-radial from-white via-amber-200/40 to-transparent pointer-events-none"
+                />
+
+                {/* Dynamic Impact Typography Blast */}
+                <motion.div
+                  initial={{ scale: 0.7, opacity: 0, y: 30 }}
+                  animate={{ scale: 1.1, opacity: [0, 1, 0], y: 0 }}
+                  transition={{ duration: 0.65, ease: 'easeOut' }}
+                  className="absolute text-center"
+                >
+                  <span className="block text-2xl sm:text-4xl font-heading font-black tracking-widest text-white uppercase drop-shadow-[0_10px_20px_rgba(0,0,0,0.9)]">
+                    GWALIOR FOOTBALL
+                  </span>
+                  <span className="block text-xs sm:text-sm font-mono font-black text-gdfa-gold tracking-[0.3em] uppercase mt-1">
+                    ESTD. 1952 • MATCHDAY EXPERIENCE
+                  </span>
+                </motion.div>
+              </>
+            )}
+          </motion.div>
+
+          {/* Quick Skip Pill */}
           <button
             onClick={handleDismiss}
-            className="absolute bottom-6 right-6 text-[10px] font-mono uppercase tracking-widest text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 px-3.5 py-1.5 rounded-full border border-white/10 transition backdrop-blur-md"
+            className="absolute bottom-6 right-6 text-[10px] font-mono uppercase tracking-widest text-slate-400 hover:text-white bg-white/10 hover:bg-white/20 px-3.5 py-1.5 rounded-full border border-white/15 transition backdrop-blur-md pointer-events-auto"
           >
-            Skip Intro [Esc]
+            Skip [Esc]
           </button>
         </motion.div>
       )}
