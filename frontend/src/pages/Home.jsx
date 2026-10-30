@@ -309,58 +309,53 @@ export const Home = () => {
               </div>
             </div>
 
-            {/* 5. Animated Content Card Floating Neatly on Bottom-Left */}
-            <div className="absolute bottom-4 sm:bottom-6 left-3 sm:left-6 right-3 sm:right-auto sm:max-w-xl lg:max-w-2xl z-20">
+            {/* 5. Seamless Integrated Editorial Content Directly on Image (Zero Box / No Card) */}
+            <div className="absolute bottom-5 sm:bottom-8 left-4 sm:left-8 right-4 sm:right-8 z-20 max-w-3xl">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentHeroSlide?.title}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -14 }}
-                  transition={{ duration: 0.45, ease: MOTION_EASE }}
-                  className="bg-slate-950/85 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-white/20 shadow-2xl space-y-2.5 sm:space-y-3"
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.4, ease: MOTION_EASE }}
+                  className="space-y-2.5 sm:space-y-3.5"
                 >
-                  {/* Top Tag & Slide Counter inside the card */}
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="inline-flex items-center gap-1.5 bg-red-500/20 text-gdfa-gold text-[9.5px] sm:text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full border border-red-500/30">
-                      <span className="w-1.5 h-1.5 rounded-full bg-gdfa-red animate-ping shrink-0" />
-                      <span className="truncate">0{(heroSlideIdx % activeHeroSlides.length) + 1} / 0{activeHeroSlides.length} — {currentHeroSlide?.tag || 'Official Showcase'}</span>
-                    </div>
-                    <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest hidden sm:inline">
-                      Live Slide
-                    </span>
+                  {/* Subtle Pill Tag */}
+                  <div className="inline-flex items-center gap-2 bg-slate-950/60 backdrop-blur-xs text-gdfa-gold text-[10px] sm:text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full border border-white/20 shadow-md">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gdfa-red animate-ping shrink-0" />
+                    <span className="truncate">0{(heroSlideIdx % activeHeroSlides.length) + 1} / 0{activeHeroSlides.length} — {currentHeroSlide?.tag || 'Official Tournament Showcase'}</span>
                   </div>
 
-                  {/* Headline */}
-                  <h1 className="font-heading font-black text-xl xs:text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight leading-[1.12] drop-shadow-md">
+                  {/* Big Crisp Typography Directly Over Image */}
+                  <h1 className="font-heading font-black text-2xl xs:text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.08] drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
                     {currentHeroSlide?.title}
                   </h1>
 
-                  {/* Red & Gold Accent Line */}
-                  <div className="h-1 w-16 bg-gradient-to-r from-gdfa-red via-gdfa-gold to-gdfa-red rounded-full" />
+                  {/* Red Accent Reveal Line */}
+                  <div className="h-1 w-20 bg-gradient-to-r from-gdfa-red to-gdfa-gold rounded-full shadow-lg" />
 
-                  {/* Subtitle */}
-                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium line-clamp-2 sm:line-clamp-3">
+                  {/* Subtitle with Drop Shadow */}
+                  <p className="text-xs sm:text-sm lg:text-base text-slate-100 leading-relaxed font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] line-clamp-2 sm:line-clamp-3 max-w-2xl">
                     {currentHeroSlide?.subtitle}
                   </p>
 
-                  {/* Action Buttons */}
-                  <div className="pt-1 flex flex-col xs:flex-row items-stretch xs:items-center gap-2 sm:gap-3">
+                  {/* Action CTA Buttons Directly on Image */}
+                  <div className="pt-1.5 flex flex-col xs:flex-row items-stretch xs:items-center gap-2.5 sm:gap-3">
                     <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                       <Link
                         to={currentHeroSlide?.cta_url || '/competitions'}
-                        className="w-full xs:w-auto inline-flex items-center justify-center gap-2 shimmer-button text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-4 sm:px-5 py-2.5 rounded-xl shadow-lg shadow-red-950/50 transition text-center"
+                        className="w-full xs:w-auto inline-flex items-center justify-center gap-2 shimmer-button text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 sm:px-6 py-3 rounded-xl shadow-xl shadow-red-950/60 transition text-center"
                       >
                         <span>{currentHeroSlide?.cta_text || 'Match Centre & Scores'}</span>
-                        <ArrowRight size={14} />
+                        <ArrowRight size={15} />
                       </Link>
                     </motion.div>
                     <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                       <Link
                         to="/get-involved"
-                        className="w-full xs:w-auto inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-4 sm:px-5 py-2.5 rounded-xl border border-white/20 backdrop-blur-md transition text-center"
+                        className="w-full xs:w-auto inline-flex items-center justify-center gap-2 bg-white/20 hover:bg-white/30 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-4 sm:px-5 py-3 rounded-xl border border-white/25 backdrop-blur-sm transition text-center shadow-lg"
                       >
-                        <Sparkles size={13} className="text-gdfa-gold" />
+                        <Sparkles size={14} className="text-gdfa-gold" />
                         <span>Join GDFA / Trials</span>
                       </Link>
                     </motion.div>

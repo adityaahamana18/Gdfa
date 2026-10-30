@@ -22,22 +22,21 @@ export const CinematicIntro = ({ onComplete }) => {
   const [impacted, setImpacted] = useState(false);
 
   useEffect(() => {
-    const seen = sessionStorage.getItem('gdfa_intro_seen');
-    if (seen || prefersReduced) {
+    if (prefersReduced) {
       setVisible(false);
       onComplete?.();
       return;
     }
 
-    // Trigger screen impact effect at 900ms
+    // Trigger screen impact effect at 750ms
     const impactTimer = setTimeout(() => {
       setImpacted(true);
-    }, 850);
+    }, 750);
 
-    // Complete transition and reveal home page at 1550ms
+    // Complete transition and reveal home page at 1600ms
     const dismissTimer = setTimeout(() => {
       handleDismiss();
-    }, 1550);
+    }, 1600);
 
     const handleKey = (e) => {
       if (e.key === 'Escape') handleDismiss();
@@ -52,7 +51,6 @@ export const CinematicIntro = ({ onComplete }) => {
   }, [prefersReduced]);
 
   const handleDismiss = () => {
-    sessionStorage.setItem('gdfa_intro_seen', 'true');
     setVisible(false);
     onComplete?.();
   };
@@ -174,31 +172,53 @@ export const CinematicIntro = ({ onComplete }) => {
               </svg>
             </motion.div>
 
-            {/* 5. SCREEN IMPACT SHOCKWAVE RINGS (Triggers when ball hits camera) */}
+            {/* 5. SCREEN IMPACT SHOCKWAVE RINGS & SPIDERWEB GLASS CRACK */}
             {impacted && (
               <>
+                {/* Spiderweb Glass Fracture Lines (Appears right at impact center) */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.7 }}
+                  animate={{ opacity: 1, scale: 1.05 }}
+                  transition={{ duration: 0.12 }}
+                  className="absolute inset-0 flex items-center justify-center pointer-events-none z-30"
+                >
+                  <div className="w-80 h-80 sm:w-96 sm:h-96">
+                    <svg viewBox="0 0 400 400" className="w-full h-full drop-shadow-[0_0_15px_rgba(255,255,255,0.9)]">
+                      <circle cx="200" cy="200" r="14" fill="#FFFFFF" opacity="0.95" />
+                      {/* Radial Cracks */}
+                      <path d="M200,200 L50,30 M200,200 L110,15 M200,200 L280,10 M200,200 L370,55 M200,200 L395,175 M200,200 L375,295 M200,200 L330,385 M200,200 L210,398 M200,200 L85,365 M200,200 L15,275 M200,200 L5,175 M200,200 L25,100" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" opacity="0.9" />
+                      {/* Jagged Branches */}
+                      <path d="M135,125 L100,90 M245,115 L285,85 M315,205 L355,220 M275,265 L310,305 M165,280 L135,330 M85,235 L50,250" stroke="#E2E8F0" strokeWidth="2" strokeLinecap="round" opacity="0.8" />
+                      {/* Concentric Spiderweb Rings */}
+                      <path d="M160,170 Q200,150 240,170 Q250,200 240,230 Q200,250 160,230 Q150,200 160,170 Z" fill="none" stroke="#FFFFFF" strokeWidth="2" opacity="0.85" />
+                      <path d="M125,145 Q200,105 275,145 Q295,200 275,255 Q200,295 125,255 Q105,200 125,145 Z" fill="none" stroke="#E2E8F0" strokeWidth="1.5" opacity="0.7" />
+                      <path d="M85,110 Q200,50 315,110 Q345,200 315,290 Q200,345 85,290 Q55,200 85,110 Z" fill="none" stroke="#CBD5E1" strokeWidth="1.2" opacity="0.5" />
+                    </svg>
+                  </div>
+                </motion.div>
+
                 {/* Shockwave Ring 1: Crimson Burst */}
                 <motion.div
-                  initial={{ scale: 0.1, opacity: 1, borderWidth: '12px' }}
-                  animate={{ scale: 4.5, opacity: 0, borderWidth: '1px' }}
+                  initial={{ scale: 0.1, opacity: 1, borderWidth: '14px' }}
+                  animate={{ scale: 4.8, opacity: 0, borderWidth: '1px' }}
                   transition={{ duration: 0.65, ease: 'easeOut' }}
                   className="absolute w-64 h-64 rounded-full border-gdfa-red"
                 />
 
                 {/* Shockwave Ring 2: Golden High-Energy Ring */}
                 <motion.div
-                  initial={{ scale: 0.2, opacity: 0.9, borderWidth: '8px' }}
-                  animate={{ scale: 5.5, opacity: 0, borderWidth: '1px' }}
-                  transition={{ duration: 0.75, delay: 0.05, ease: 'easeOut' }}
+                  initial={{ scale: 0.2, opacity: 0.95, borderWidth: '10px' }}
+                  animate={{ scale: 6, opacity: 0, borderWidth: '1px' }}
+                  transition={{ duration: 0.75, delay: 0.04, ease: 'easeOut' }}
                   className="absolute w-52 h-52 rounded-full border-gdfa-gold"
                 />
 
                 {/* Optical Screen Hit White Flare Flash */}
                 <motion.div
-                  initial={{ opacity: 0.9, scale: 0.5 }}
-                  animate={{ opacity: 0, scale: 2.5 }}
-                  transition={{ duration: 0.5, ease: 'easeOut' }}
-                  className="absolute inset-0 bg-radial from-white via-amber-200/40 to-transparent pointer-events-none"
+                  initial={{ opacity: 1, scale: 0.4 }}
+                  animate={{ opacity: 0, scale: 2.8 }}
+                  transition={{ duration: 0.45, ease: 'easeOut' }}
+                  className="absolute inset-0 bg-radial from-white via-amber-200/50 to-transparent pointer-events-none"
                 />
 
                 {/* Dynamic Impact Typography Blast */}
@@ -206,7 +226,7 @@ export const CinematicIntro = ({ onComplete }) => {
                   initial={{ scale: 0.7, opacity: 0, y: 30 }}
                   animate={{ scale: 1.1, opacity: [0, 1, 0], y: 0 }}
                   transition={{ duration: 0.65, ease: 'easeOut' }}
-                  className="absolute text-center"
+                  className="absolute text-center z-40 pointer-events-none"
                 >
                   <span className="block text-2xl sm:text-4xl font-heading font-black tracking-widest text-white uppercase drop-shadow-[0_10px_20px_rgba(0,0,0,0.9)]">
                     GWALIOR FOOTBALL
