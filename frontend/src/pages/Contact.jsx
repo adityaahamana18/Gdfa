@@ -278,7 +278,7 @@ export const Contact = () => {
                       autoComplete="email"
                       value={formData.email}
                       onChange={handleChange}
-                      placeholder="name@example.com"
+                      placeholder="yourname@gmail.com"
                       className="w-full bg-slate-50 border border-slate-300 text-slate-900 placeholder:text-slate-400 font-medium text-base sm:text-sm rounded-xl px-4 py-3.5 outline-hidden focus:bg-white focus:border-gdfa-navy focus:ring-2 focus:ring-gdfa-navy/20 transition"
                     />
                   </div>
@@ -297,7 +297,7 @@ export const Contact = () => {
                       autoComplete="tel"
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="+91 00000 00000"
+                      placeholder="+91 98765 43210"
                       className="w-full bg-slate-50 border border-slate-300 text-slate-900 placeholder:text-slate-400 font-medium text-base sm:text-sm rounded-xl px-4 py-3.5 outline-hidden focus:bg-white focus:border-gdfa-navy focus:ring-2 focus:ring-gdfa-navy/20 transition"
                     />
                   </div>
