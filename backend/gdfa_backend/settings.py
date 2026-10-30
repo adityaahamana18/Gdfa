@@ -174,6 +174,7 @@ REST_FRAMEWORK = {
         'anon': '120/min',
         'user': '1000/min',
         'login': '5/min',
+        'enquiry': '10/hour',
     },
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
     'PAGE_SIZE': 20,
@@ -183,6 +184,11 @@ REST_FRAMEWORK = {
         'rest_framework.parsers.MultiPartParser',
     ],
 }
+
+# Upload & Request Body Security Limits (Prevents memory exhaustion / DoS)
+DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024  # 10 MB
+FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024  # 10 MB
+DATA_UPLOAD_MAX_NUMBER_FIELDS = 1000
 
 # CORS Configuration
 CORS_ALLOWED_ORIGINS = [

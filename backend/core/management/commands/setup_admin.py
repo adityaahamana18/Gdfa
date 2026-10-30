@@ -40,3 +40,4 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS(
             f'SUCCESS: {action} Super Admin "{user.username}" ({user.email}) in Neon PostgreSQL.'
         ))
+

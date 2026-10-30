@@ -1,14 +1,24 @@
 from rest_framework import viewsets, permissions, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
+from rest_framework.throttling import AnonRateThrottle
 from .models import Enquiry
 from .serializers import PublicEnquirySerializer, AdminEnquirySerializer
 from core.permissions import CanManageContent
 from core.utils import log_action
 from core.models import AuditLog
 
+class EnquiryRateThrottle(AnonRateThrottle):
+    scope = 'enquiry'
+    rate = '10/hour'
+
 class EnquiryViewSet(viewsets.ModelViewSet):
     queryset = Enquiry.objects.all()
+
+    def get_throttles(self):
+        if self.action == 'create':
+            return [EnquiryRateThrottle()]
+        return super().get_throttles()
 
     def get_permissions(self):
         if self.action == 'create':
