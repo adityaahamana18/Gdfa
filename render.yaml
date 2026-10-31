@@ -36,7 +36,5 @@ services:
         destination: "/index.html"
     envVars:
       - key: VITE_API_BASE_URL
-        fromService:
-          type: web
-          name: gdfa-backend
-          property: url
+        sync: false
+
