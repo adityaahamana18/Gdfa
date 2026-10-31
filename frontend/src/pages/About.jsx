@@ -102,7 +102,7 @@ export const About = () => {
                 ) : (
                   <div className="space-y-3 sm:space-y-4 text-slate-700 leading-relaxed text-xs sm:text-sm">
                     <h2 className="text-lg sm:text-2xl font-heading font-black text-gdfa-navy">
-                      Historical Overview & Mandate
+                      Historical Overview & Mission
                     </h2>
                     <p>
                       Established in 1952, the <strong>Gwalior District Football Association (GDFA)</strong> is the official recognized governing body for football across Gwalior district, working in direct affiliation with the Madhya Pradesh Football Association (MPFA) and the All India Football Federation (AIFF).

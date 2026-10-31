@@ -150,7 +150,7 @@ export const CommitteeManager = () => {
                 <th className="py-3 px-4">Member Name</th>
                 <th className="py-3 px-3">Designation</th>
                 <th className="py-3 px-3">Committee Group</th>
-                <th className="py-3 px-3">Term Mandate</th>
+                <th className="py-3 px-3">Term of Office</th>
                 <th className="py-3 px-3 text-center">Status</th>
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>

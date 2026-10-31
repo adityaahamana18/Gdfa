@@ -155,7 +155,7 @@ export const Navbar = ({ settings }) => {
                   onClick={() => setActiveDropdown(activeDropdown === 'about' ? null : 'about')}
                   aria-expanded={activeDropdown === 'about'}
                   className={`flex items-center gap-1 px-3 py-2 text-xs font-extrabold uppercase tracking-wider rounded-md transition ${
-                    isDropdownActive(['/about', '/governance', '/constitution'])
+                    isDropdownActive(['/about', '/constitution'])
                       ? 'text-gdfa-red bg-red-50/80' 
                       : 'text-slate-700 hover:text-gdfa-navy hover:bg-slate-50'
                   }`}
@@ -181,13 +181,6 @@ export const Navbar = ({ settings }) => {
                         <span className="block text-[10px] text-slate-400 font-normal">70+ years of Gwalior football legacy</span>
                       </Link>
                       <Link
-                        to="/governance"
-                        className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                      >
-                        <span className="block font-extrabold">Executive Committee</span>
-                        <span className="block text-[10px] text-slate-400 font-normal">Office bearers & leadership council</span>
-                      </Link>
-                      <Link
                         to="/constitution"
                         className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
                       >
@@ -198,6 +191,18 @@ export const Navbar = ({ settings }) => {
                   )}
                 </AnimatePresence>
               </div>
+
+              {/* Executive Committee - Top Level Direct Link */}
+              <Link
+                to="/governance"
+                className={`px-3 py-2 text-xs font-extrabold uppercase tracking-wider rounded-md transition ${
+                  isActive('/governance') 
+                    ? 'text-gdfa-red bg-red-50/80 shadow-2xs' 
+                    : 'text-slate-700 hover:text-gdfa-navy hover:bg-slate-50'
+                }`}
+              >
+                Executive Committee
+              </Link>
 
               {/* Competitions Dropdown */}
               <div 
@@ -422,14 +427,6 @@ export const Navbar = ({ settings }) => {
                       <span className="block text-[10px] text-slate-400 font-normal">70+ years of Gwalior football history</span>
                     </Link>
                     <Link
-                      to="/governance"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                    >
-                      <span className="block text-slate-900">Executive Committee</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">Official leadership council</span>
-                    </Link>
-                    <Link
                       to="/constitution"
                       onClick={() => setMobileMenuOpen(false)}
                       className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
@@ -440,6 +437,23 @@ export const Navbar = ({ settings }) => {
                   </div>
                 )}
               </div>
+
+              {/* Direct Top-Level: Executive Committee */}
+              <Link
+                to="/governance"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center justify-between p-3.5 rounded-xl font-heading font-black text-xs uppercase tracking-wider transition ${
+                  isActive('/governance')
+                    ? 'bg-red-50 text-gdfa-red border border-red-200'
+                    : 'text-slate-800 hover:bg-slate-50 border border-slate-100'
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  <Users size={15} className="text-gdfa-navy" />
+                  <span>Executive Committee</span>
+                </span>
+                <ArrowRight size={14} className="text-slate-400" />
+              </Link>
 
               {/* Accordion 2: Competitions & Matches */}
               <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">

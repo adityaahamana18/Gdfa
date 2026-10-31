@@ -110,7 +110,7 @@ class Command(BaseCommand):
 <h2>Key Constitutional Tenets</h2>
 <ul>
   <li><strong>General Body:</strong> Composed of accredited representatives of affiliated district clubs and elected executive officers.</li>
-  <li><strong>Term of Office:</strong> Executive Committee holds a four-year mandate through democratic secret ballot election.</li>
+  <li><strong>Term of Office:</strong> Executive Committee holds a four-year tenure through democratic secret ballot election.</li>
   <li><strong>Disciplinary & Fair Play Code:</strong> Zero-tolerance against age-fraud, match manipulation, and unsporting conduct.</li>
   <li><strong>Player Registration:</strong> Centralized district registration adhering to AIFF CRS guidelines.</li>
 </ul>''', 'GDFA constitution, administrative regulations, and player registration code.'),

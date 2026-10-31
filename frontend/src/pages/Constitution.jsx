@@ -73,7 +73,7 @@ export const Constitution = () => {
               <CheckCircle2 size={14} />
               <span>Certified Official Document</span>
             </span>
-            <span className="font-mono text-[10px] sm:text-[11px]">Amended Mandate 2024</span>
+            <span className="font-mono text-[10px] sm:text-[11px]">Amended Edition 2024</span>
           </div>
         </div>
       </div>
