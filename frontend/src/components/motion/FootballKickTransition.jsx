@@ -35,7 +35,7 @@ export const FootballKickTransition = ({
                 opacity: [0, 0.85, 0.6, 0],
                 x: ['-20%', '30%', '80%', '130%'] 
               }}
-              transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 2.2, ease: 'easeInOut' }}
               className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-10 sm:h-14 bg-gradient-to-r from-transparent via-gdfa-red to-gdfa-gold blur-md rounded-full origin-left"
             />
 
@@ -43,28 +43,27 @@ export const FootballKickTransition = ({
             <motion.div
               initial={{ scale: 0.2, opacity: 0.9 }}
               animate={{ scale: 2.8, opacity: 0 }}
-              transition={{ duration: 0.75, ease: 'easeOut' }}
+              transition={{ duration: 1.0, ease: 'easeOut' }}
               className="absolute top-1/2 -translate-y-1/2 left-4 sm:left-12 w-16 h-16 sm:w-24 sm:h-24 rounded-full border-2 border-gdfa-red"
             />
 
-            {/* The High-Velocity Flying Football */}
+            {/* The Graceful Waving Football */}
             <motion.div
               initial={{ 
                 x: '-120px', 
-                y: 80, 
+                y: 60, 
                 rotate: 0, 
-                scale: 0.6 
+                scale: 0.65 
               }}
               animate={{ 
                 x: 'calc(100vw + 140px)', 
-                y: [-20, -70, 40], 
+                y: [60, -50, 40, -30, 25, -15, 0], 
                 rotate: 1440, 
-                scale: [0.75, 1.25, 0.9] 
+                scale: [0.65, 1.15, 0.9, 1.1, 0.85, 1.0] 
               }}
               transition={{ 
-                duration: 1.2, 
-                ease: [0.22, 1, 0.36, 1],
-                y: { duration: 1.2, times: [0, 0.45, 1], ease: 'easeInOut' }
+                duration: 2.4, 
+                ease: 'easeInOut',
               }}
               className="absolute top-1/2 -translate-y-1/2 select-none"
             >

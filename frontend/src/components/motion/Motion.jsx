@@ -28,15 +28,15 @@ export const CinematicIntro = ({ onComplete }) => {
       return;
     }
 
-    // Trigger screen impact effect at 750ms
+    // Trigger screen impact effect at 1800ms
     const impactTimer = setTimeout(() => {
       setImpacted(true);
-    }, 750);
+    }, 1800);
 
-    // Complete transition and reveal home page at 1600ms
+    // Complete transition and reveal home page at 3600ms (ample time to read clearly)
     const dismissTimer = setTimeout(() => {
       handleDismiss();
-    }, 1600);
+    }, 3600);
 
     const handleKey = (e) => {
       if (e.key === 'Escape') handleDismiss();
@@ -99,35 +99,37 @@ export const CinematicIntro = ({ onComplete }) => {
             transition={{ duration: 0.4, ease: 'easeOut' }}
             className="relative z-10 w-full h-full flex items-center justify-center pointer-events-none"
           >
-            {/* 3. SUPERSONIC SPEED TRAIL BEHIND FLYING FOOTBALL */}
+            {/* 3. SMOOTH GLOW TRAIL BEHIND FLYING FOOTBALL */}
             <motion.div
-              initial={{ scale: 0.1, opacity: 0 }}
+              initial={{ scale: 0.15, opacity: 0 }}
               animate={{ 
-                scale: [0.1, 0.6, 2.2, 5], 
-                opacity: [0, 0.9, 0.7, 0] 
+                scale: [0.15, 0.7, 1.8, 3.8], 
+                opacity: [0, 0.75, 0.5, 0] 
               }}
-              transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute w-64 h-64 rounded-full bg-gradient-to-r from-gdfa-red via-gdfa-gold to-gdfa-crimson blur-2xl pointer-events-none"
+              transition={{ duration: 2.1, ease: 'easeInOut' }}
+              className="absolute w-64 h-64 rounded-full bg-gradient-to-r from-gdfa-red/70 via-gdfa-gold/40 to-transparent blur-2xl pointer-events-none"
             />
 
-            {/* 4. THE 3D ROTATING VECTOR FOOTBALL FLYING DIRECTLY TOWARDS SCREEN */}
+            {/* 4. THE 3D ROTATING VECTOR FOOTBALL FLYING IN A SMOOTH WAVE CURVE */}
             <motion.div
               initial={{ 
-                scale: 0.05, 
+                scale: 0.12, 
                 rotate: 0, 
-                opacity: 0.4,
-                y: 80 
+                opacity: 0.5,
+                x: 0,
+                y: 90 
               }}
               animate={{ 
-                scale: [0.05, 0.35, 1.2, 4.5, 26],
-                rotate: [0, 240, 720, 1440, 2160],
-                opacity: [0.4, 1, 1, 1, 0.1],
-                y: [80, 20, -10, 0, 0]
+                scale: [0.12, 0.28, 0.55, 0.95, 1.45, 2.4, 9],
+                x: [0, -45, 40, -30, 20, -10, 0],
+                y: [90, -35, 30, -25, 18, -8, 0],
+                rotate: [0, 200, 480, 800, 1160, 1540, 1920],
+                opacity: [0.5, 1, 1, 1, 1, 1, 0.15],
               }}
               transition={{ 
-                duration: 1.35, 
-                ease: [0.16, 1, 0.3, 1],
-                times: [0, 0.35, 0.65, 0.88, 1]
+                duration: 2.1, 
+                ease: 'easeInOut',
+                times: [0, 0.2, 0.4, 0.6, 0.75, 0.9, 1]
               }}
               className="relative w-44 h-44 sm:w-56 sm:h-56 flex items-center justify-center select-none"
             >
@@ -213,27 +215,30 @@ export const CinematicIntro = ({ onComplete }) => {
                   className="absolute w-52 h-52 rounded-full border-gdfa-gold"
                 />
 
-                {/* Optical Screen Hit White Flare Flash */}
+                {/* Optical Screen Hit Subtle Warm Glow (Non-blinding for crisp text contrast) */}
                 <motion.div
-                  initial={{ opacity: 1, scale: 0.4 }}
-                  animate={{ opacity: 0, scale: 2.8 }}
-                  transition={{ duration: 0.45, ease: 'easeOut' }}
-                  className="absolute inset-0 bg-radial from-white via-amber-200/50 to-transparent pointer-events-none"
+                  initial={{ opacity: 0.6, scale: 0.8 }}
+                  animate={{ opacity: 0, scale: 2.5 }}
+                  transition={{ duration: 0.6, ease: 'easeOut' }}
+                  className="absolute inset-0 bg-radial from-amber-400/15 via-transparent to-transparent pointer-events-none"
                 />
 
-                {/* Dynamic Impact Typography Blast */}
+                {/* High-Contrast, Crystal-Clear Association Banner */}
                 <motion.div
-                  initial={{ scale: 0.7, opacity: 0, y: 30 }}
-                  animate={{ scale: 1.05, opacity: [0, 1, 0.9], y: 0 }}
-                  transition={{ duration: 0.65, ease: 'easeOut' }}
-                  className="absolute text-center z-40 pointer-events-none px-4"
+                  initial={{ scale: 0.88, opacity: 0, y: 20 }}
+                  animate={{ scale: 1, opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45, ease: 'easeOut' }}
+                  className="absolute text-center z-40 pointer-events-none px-4 max-w-3xl mx-auto"
                 >
-                  <span className="block text-2xl sm:text-4xl lg:text-5xl font-heading font-black tracking-wider text-white uppercase drop-shadow-[0_10px_25px_rgba(0,0,0,0.95)]">
-                    WHERE PASSION MEETS THE PITCH
-                  </span>
-                  <span className="block text-xs sm:text-sm font-mono font-black text-gdfa-gold tracking-[0.3em] uppercase mt-2 drop-shadow-md">
-                    GWALIOR DISTRICT FOOTBALL ASSOCIATION • ESTD. 1952
-                  </span>
+                  <div className="bg-slate-950/85 backdrop-blur-md rounded-2xl border border-white/20 p-5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.9)]">
+                    <span className="block text-xl xs:text-2xl sm:text-4xl lg:text-5xl font-heading font-black tracking-wider text-white uppercase drop-shadow-[0_4px_12px_rgba(0,0,0,1)]">
+                      WHERE PASSION MEETS THE PITCH
+                    </span>
+                    <div className="inline-flex items-center gap-2 mt-3 px-3.5 py-1.5 rounded-full bg-gdfa-red/30 border border-gdfa-red/50 text-gdfa-gold font-mono font-black text-[11px] sm:text-xs tracking-[0.2em] uppercase shadow-sm">
+                      <span className="w-2 h-2 rounded-full bg-gdfa-gold shrink-0" />
+                      <span>GWALIOR DISTRICT FOOTBALL ASSOCIATION • ESTD. 1952</span>
+                    </div>
+                  </div>
                 </motion.div>
               </>
             )}
