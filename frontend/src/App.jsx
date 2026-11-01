@@ -54,12 +54,26 @@ const ProtectedAdminRoute = ({ children }) => {
 };
 
 export default function App() {
-  const [settings, setSettings] = useState(null);
+  const [settings, setSettings] = useState(() => {
+    try {
+      const cached = localStorage.getItem('gdfa_settings_cache');
+      return cached ? JSON.parse(cached) : null;
+    } catch {
+      return null;
+    }
+  });
   const location = useLocation();
 
   useEffect(() => {
     siteService.getSettings()
-      .then((data) => setSettings(data))
+      .then((data) => {
+        if (data) {
+          setSettings(data);
+          try {
+            localStorage.setItem('gdfa_settings_cache', JSON.stringify(data));
+          } catch (e) {}
+        }
+      })
       .catch((err) => console.error(err));
   }, []);
 

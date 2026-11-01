@@ -27,17 +27,34 @@ import {
 import { FootballKickTransition } from '../components/motion/FootballKickTransition';
 
 export const Home = () => {
-  const [heroSlides, setHeroSlides] = useState([]);
+  const cachedHome = React.useMemo(() => {
+    try {
+      const raw = localStorage.getItem('gdfa_home_cache');
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  const [heroSlides, setHeroSlides] = useState(cachedHome?.heroSlides || []);
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [news, setNews] = useState([]);
-  const [matches, setMatches] = useState([]);
-  const [featuredComp, setFeaturedComp] = useState(null);
-  const [standings, setStandings] = useState([]);
-  const [clubs, setClubs] = useState([]);
-  const [gallery, setGallery] = useState([]);
-  const [sponsors, setSponsors] = useState([]);
-  const [settings, setSettings] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [news, setNews] = useState(cachedHome?.news || []);
+  const [matches, setMatches] = useState(cachedHome?.matches || []);
+  const [featuredComp, setFeaturedComp] = useState(cachedHome?.featuredComp || null);
+  const [standings, setStandings] = useState(cachedHome?.standings || []);
+  const [clubs, setClubs] = useState(cachedHome?.clubs || []);
+  const [gallery, setGallery] = useState(cachedHome?.gallery || []);
+  const [sponsors, setSponsors] = useState(cachedHome?.sponsors || []);
+  const [settings, setSettings] = useState(cachedHome?.settings || null);
+  const [loading, setLoading] = useState(!cachedHome);
+
+  // Cold-start protection: Never lock user in loading state for more than 3.5s
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 3500);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -63,20 +80,46 @@ export const Home = () => {
         ]);
 
         const slidesData = slidesRes?.results || slidesRes || [];
+        const newsData = newsRes?.results || newsRes || [];
+        const matchesData = matchesRes?.results || matchesRes || [];
+        const clubsData = clubsRes?.results || clubsRes || [];
+        const galleryData = galleryRes?.results || galleryRes || [];
+        const sponsorsData = sponsorsRes?.results || sponsorsRes || [];
+
         setHeroSlides(slidesData);
-        setNews(newsRes?.results || newsRes || []);
-        setMatches(matchesRes?.results || matchesRes || []);
-        setClubs(clubsRes?.results || clubsRes || []);
-        setGallery(galleryRes?.results || galleryRes || []);
-        setSponsors(sponsorsRes?.results || sponsorsRes || []);
+        setNews(newsData);
+        setMatches(matchesData);
+        setClubs(clubsData);
+        setGallery(galleryData);
+        setSponsors(sponsorsData);
         setSettings(settingsRes);
 
         const compList = compsRes?.results || compsRes || [];
+        let mainComp = null;
+        let standingsData = [];
         if (compList.length > 0) {
-          const mainComp = compList[0];
+          mainComp = compList[0];
           setFeaturedComp(mainComp);
           const standingsRes = await footballService.getStandings({ competition: mainComp.id });
-          setStandings(standingsRes?.results || standingsRes || []);
+          standingsData = standingsRes?.results || standingsRes || [];
+          setStandings(standingsData);
+        }
+
+        // Save fresh snapshot to cache for instant sub-second future loads
+        try {
+          localStorage.setItem('gdfa_home_cache', JSON.stringify({
+            heroSlides: slidesData,
+            news: newsData,
+            matches: matchesData,
+            clubs: clubsData,
+            gallery: galleryData,
+            sponsors: sponsorsData,
+            settings: settingsRes,
+            featuredComp: mainComp,
+            standings: standingsData,
+          }));
+        } catch (e) {
+          // ignore localStorage quota errors
         }
       } catch (err) {
         console.error('Failed to load homepage data:', err);
