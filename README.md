@@ -1,183 +1,239 @@
 # Gwalior District Football Association (GDFA)
-### Official Website & Digital Management Portal
+### Official Digital Governance Platform & Match Management System
 
 [![License](https://img.shields.io/badge/License-Proprietary-navy.svg)](#)
-[![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](#)
-[![Django](https://img.shields.io/badge/Django-5.1-green.svg)](#)
-[![React](https://img.shields.io/badge/React-18.3-61dafb.svg)](#)
-[![Vite](https://img.shields.io/badge/Vite-6.0-646cff.svg)](#)
-[![Status](https://img.shields.io/badge/Status-Production--Ready-red.svg)](#)
+[![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
+[![Django](https://img.shields.io/badge/Django-5.1-0C4B33.svg)](https://www.djangoproject.com/)
+[![React](https://img.shields.io/badge/React-19.0-61dafb.svg)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-6.0-646cff.svg)](https://vitejs.dev/)
+[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4.0-38bdf8.svg)](https://tailwindcss.com/)
+[![PostgreSQL](https://img.shields.io/badge/Database-Neon_PostgreSQL-336791.svg)](https://neon.tech/)
+[![Deployment](https://img.shields.io/badge/Cloud-Vercel_%7C_Render-black.svg)](#)
+[![Status](https://img.shields.io/badge/Status-Production--Ready-emerald.svg)](#)
 
 ---
 
 ## 1. Executive Summary
 
-The **Gwalior District Football Association (GDFA)** official portal is a production-oriented sports governance platform built for the governing body of football in Gwalior District, Madhya Pradesh, India (established in 1952; affiliated with the **Madhya Pradesh Football Association (MPFA)** and the **All India Football Federation (AIFF)**).
+The **Gwalior District Football Association (GDFA)** official portal is an enterprise-grade digital sports governance ecosystem engineered for the apex district governing body of football in Gwalior District, Madhya Pradesh, India (established in 1952; affiliated with the **Madhya Pradesh Football Association (MPFA)** and the **All India Football Federation (AIFF)**).
 
-Taking architectural and information design cues from national football federations (such as AIFF) while preserving district-level authenticity, this system combines:
-1. **Official Public Website**: Dynamic hero slider, live announcement ticker, tournament match center, automated verified standings calculation, club and referee directories, youth scouting trials registration, and official circular repositories.
-2. **Administrative Management Portal (`/admin-portal`)**: Role-based content management suite allowing association officials to record verified match scores, manage competitions, audit transactions, and process club affiliation applications without touching source code.
+Taking architectural standards from premier football federations while maintaining deep district-level grassroots authenticity, this platform integrates:
 
----
-
-## 2. Technology Stack
-
-| Layer | Technologies | Purpose |
-|---|---|---|
-| **Frontend** | React 18, Vite 6, Tailwind CSS, Lucide React, React Router 6 | Fast responsive federation UI, client routing, sports scorecards |
-| **Backend** | Python 3.12, Django 5.1, Django REST Framework | Validated REST APIs, permissions enforcement, score transactions |
-| **Database** | PostgreSQL 16 (with automated SQLite fallback for local development) | Normalized relational models for tournaments, standings, and audits |
-| **Authentication** | Django Session & Token Authentication | Secure admin access with 5 fine-grained role levels |
-| **Media & Static** | Persistent object storage / WhiteNoise 6.7 / Pillow 10.4 | Secure PDF circulars, image processing and asset delivery |
-| **Deployment** | Docker, Docker Compose, Nginx, Gunicorn | Containerized production deployment ready for cloud hosting |
+1. **Official Public Web Portal**: Dynamic hero spotlight, verified leadership directives, tournament match center, automated atomic league standings calculation, affiliated club registry, accredited referee/coach directories, grassroots trials registration, downloadable statutory documents, and tournament photo gallery.
+2. **Administrative Management Suite (`/admin-portal`)**: Role-based content and sports management console enabling authorized association officers to record verified match scores, manage executive committee rosters, upload member profile photos, publish press circulars, inspect audit logs, and process club affiliations without touching source code.
+3. **Cloud-Native Architecture**: High-availability cloud configuration powered by **Neon Serverless PostgreSQL**, **Render Web Backend**, and **Vercel Edge CDN Frontend**.
 
 ---
 
-## 3. Role-Based Permissions Matrix (RBAC)
+## 2. Lead Architect & Developer
 
-The custom admin portal enforces server-side role validation on every API endpoint:
+This platform was designed, engineered, and deployed by:
+
+- **Lead Full Stack Developer & Architect**: **Aditya Ahamana**
+- **GitHub**: [@adityaahamana18](https://github.com/adityaahamana18)
+- **LinkedIn**: [linkedin.com/in/adityaahamana](https://www.linkedin.com/in/adityaahamana)
+- **Email**: [adityaahamana18@gmail.com](mailto:adityaahamana18@gmail.com)
+
+---
+
+## 3. Technology Stack & Cloud Infrastructure
+
+| Layer | Technologies | Deployment Target | Purpose |
+|---|---|---|---|
+| **Frontend SPA** | React 19, Vite, Tailwind CSS, Lucide React, Framer Motion | **Vercel Edge Network** | Sub-second global page loads, animated match centres, interactive admin CMS |
+| **Backend REST API** | Python 3.12, Django 5.1, Django REST Framework | **Render Web Service** | Secure REST endpoints, role permissions, multipart file uploads, atomic score finalization |
+| **Primary Database** | PostgreSQL 16 (Serverless with Connection Pooling) | **Neon Cloud (AWS ap-southeast-1)** | Normalized relational schema, automated transaction rollback, persistent cloud storage |
+| **Asset Delivery** | WhiteNoise 6.7, Native Public Static Distribution | Vercel CDN & WhiteNoise | Bundled portraits, tournament circular PDFs, branding assets |
+| **Containerization** | Docker, Docker Compose, Gunicorn | Optional Self-Hosted / VPS | Portable multi-container production build ready for dedicated servers |
+
+---
+
+## 4. Key Platform Features
+
+### 🏛️ Executive Governance & Leadership
+- **Office of the President**: Dedicated spotlight featuring **Mr. Jyoditya Bhadoriya** (President • GDFA) on the homepage executive directive and governance roster.
+- **Top-Level Navigation**: Direct top-level access to the **Executive Committee** (`/governance`) showcasing elected officers, Vice Presidents, General Secretary, Treasurer, and District Council members.
+- **Full Portrait Photo Presentation**: Photos display completely uncropped (`object-contain`) within 3:4 portrait aspect frames with ambient backdrops.
+
+### ⚽ Tournament Match Centre & Automated Standings Engine
+- Strict regulatory score finalization: Draft or unverified matches cannot alter official standings.
+- Atomic recalculation upon finalization (`FINALIZED` with `is_result_verified = True`):
+  $$\text{Points} = (\text{Wins} \times 3) + (\text{Draws} \times 1)$$
+  $$\text{Goal Difference} = \text{Goals For} - \text{Goals Against}$$
+- Tie-break hierarchy: Points $\rightarrow$ Goal Difference $\rightarrow$ Goals Scored.
+- Complete audit logging on score modifications documenting actor identity, timestamps, and previous values.
+
+### 🛡️ Administrative CMS & Photo Upload System
+- **File Upload Engine**: Committee manager supports direct file uploads (`.jpg`, `.jpeg`, `.png`, `.webp`) with instant live preview.
+- **Static & URL Paths**: Supports relative CDN paths (`/images/...`) as well as external media URLs.
+- **Archive without Deletion**: Committee members and clubs can be archived/restored to preserve historical accuracy without deleting database records.
+
+---
+
+## 5. Role-Based Access Control (RBAC) Matrix
+
+The custom administrative portal enforces server-side role validation on every API endpoint:
 
 | Role | Competitions & Matches | News & Homepage | Committee & Clubs | Enquiries | Users & Roles | Audit Logs |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 | **Super Admin** | Full CRUD | Full CRUD | Full CRUD | Full CRUD | Full CRUD | Full Read |
 | **Content Editor** | Read-Only | Full CRUD | Read-Only | Read-Only | No Access | Read-Only |
 | **Competition Manager** | Full CRUD (Scores & Standings) | Read-Only | Read-Only | Read-Only | No Access | Read-Only |
-| **Committee Manager** | Read-Only | Read-Only | Full CRUD (Archive/Restore) | Read-Only | No Access | Read-Only |
+| **Committee Manager** | Read-Only | Read-Only | Full CRUD (Photos/Roster) | Read-Only | No Access | Read-Only |
 | **Viewer / Auditor** | Read-Only | Read-Only | Read-Only | Read-Only | No Access | Full Read |
 
 ---
 
-## 4. Pre-Configured Demo Administrative Credentials
+## 6. Pre-Configured Demo Administrative Credentials
 
-A comprehensive seed command (`python manage.py seed_demo_data`) populates realistic official records for Gwalior district football with the following pre-configured credentials:
+Seeded via `python manage.py seed_demo_data` with verified GDFA credentials:
 
-| Role | Email | Password | Scope |
+| Role | Email / Username | Password | Operational Scope |
 |---|---|---|---|
-| **Super Admin** | `admin@gwaliorfootball.org` | `GdfaAdmin@2026` | Complete system governance |
-| **Content Editor** | `editor@gwaliorfootball.org` | `EditorPass@2026` | Hero slider, news, documents, gallery |
-| **Competition Manager** | `competitions@gwaliorfootball.org` | `CompManager@2026` | Leagues, fixtures, scores, standings |
-| **Committee Manager** | `governance@gwaliorfootball.org` | `GovManager@2026` | Committee roster, club directory |
-| **Viewer / Auditor** | `auditor@gwaliorfootball.org` | `AuditorPass@2026` | Read-only compliance and audit access |
+| **Super Admin** | `admin@gwaliorfootball.org` | `GdfaAdmin@2026` | Complete system configuration & user management |
+| **Content Editor** | `editor@gwaliorfootball.org` | `EditorPass@2026` | Hero slider, news, documents, photo gallery |
+| **Competition Manager** | `competitions@gwaliorfootball.org` | `CompManager@2026` | Leagues, fixtures, verified score recording |
+| **Committee Manager** | `governance@gwaliorfootball.org` | `GovManager@2026` | Executive committee roster & member photos |
+| **Viewer / Auditor** | `auditor@gwaliorfootball.org` | `AuditorPass@2026` | Read-only compliance inspection & audit history |
 
 ---
 
-## 5. Local Quick Start Guide
+## 7. Project Directory Structure
+
+```
+gdfa/
+├── backend/                       # Django 5 REST Backend
+│   ├── config/                    # Core project settings and WSGI/ASGI configuration
+│   │   ├── settings.py            # Environment-aware settings (Neon DB, CORS, Static)
+│   │   ├── urls.py                # Root routing and API endpoints
+│   │   └── wsgi.py                # WSGI entry point for Gunicorn
+│   ├── core/                      # Custom User model, SiteSettings, and AuditLog
+│   │   ├── management/commands/   # seed_demo_data.py automation
+│   │   └── models.py
+│   ├── football/                  # Competitions, Matches, Clubs, Venues & Standings
+│   ├── governance/                # CommitteeCategory & CommitteeMember models & API
+│   ├── content/                   # News, Articles, Documents, and Hero Slides
+│   ├── enquiries/                 # Club Affiliations, Trials registrations & Contact
+│   ├── media/                     # Committee and tournament upload directory
+│   ├── staticfiles/               # Collected static files for WhiteNoise
+│   ├── requirements.txt           # Python dependencies
+│   └── gd_data.json               # Seed fixtures
+├── frontend/                      # React 19 + Vite Frontend SPA
+│   ├── public/                    # Static assets & images
+│   │   ├── images/                # Leadership photos (President, Developer, Crest)
+│   │   ├── logo.png               # Official GDFA crest
+│   │   └── _redirects             # SPA routing rules for static hosts
+│   ├── src/
+│   │   ├── admin/                 # Management Portal modules (Matches, Committee, CMS)
+│   │   ├── api/                   # Fetch client with token authentication & multipart
+│   │   ├── components/            # Layout, Navigation, Footer, Modals, Motion wrappers
+│   │   ├── pages/                 # Public routes (Home, Governance, Matches, Clubs, etc.)
+│   │   ├── App.jsx                # Router definition
+│   │   └── main.jsx               # Application root
+│   ├── package.json               # Frontend dependencies & build scripts
+│   └── vite.config.js             # Vite configuration with proxy rules
+├── docker-compose.yml             # Full-stack container orchestration
+├── Dockerfile                     # Multi-stage production container
+└── README.md                      # Project documentation
+```
+
+---
+
+## 8. Local Development Setup Guide
 
 ### Prerequisites
-- Python 3.11+ or 3.12+
-- Node.js 18+ and npm
+- **Python**: 3.11+ or 3.12+
+- **Node.js**: 18+ or 20+
+- **Git**
 
-### Step 1: Backend Setup
+### 1. Clone Repository
+```bash
+git clone https://github.com/adityaahamana18/Gdfa.git
+cd Gdfa
+```
+
+### 2. Backend Configuration
 ```bash
 cd backend
 
-# Create virtual environment (if not already created)
+# Create and activate virtual environment
 python -m venv venv
 
-# Activate virtual environment
 # Windows PowerShell:
 .\venv\Scripts\Activate.ps1
 # Linux / macOS:
 source venv/bin/activate
 
-# Install requirements
+# Install dependencies
 pip install -r requirements.txt
 
-# Run migrations
+# Configure environment variables (.env in backend directory)
+# Example:
+# SECRET_KEY=your-development-secret-key
+# DEBUG=True
+# DATABASE_URL=postgresql://user:password@ep-host.neon.tech/neondb?sslmode=require
+# ALLOWED_HOSTS=localhost,127.0.0.1,.onrender.com
+# CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+
+# Apply database migrations
 python manage.py migrate
 
-# Seed verified demo data
+# Seed official GDFA demo data
 python manage.py seed_demo_data
 
-# Collect static files
-python manage.py collectstatic --noinput
-
-# Run development server
-python manage.py runserver 8000
+# Run backend development server
+python manage.py runserver 127.0.0.1:8001
 ```
-Backend API will be running at `http://127.0.0.1:8000/api/`.
+*API will be live at `http://127.0.0.1:8001/api/`.*
 
-### Step 2: Frontend Setup
-In a separate terminal:
+### 3. Frontend Configuration
+In a second terminal window:
 ```bash
 cd frontend
 
-# Install dependencies
+# Install npm packages
 npm install
 
-# Run Vite development server
-npm run dev
+# Run Vite dev server
+npm run dev -- --host 127.0.0.1 --port 5173
 ```
-Frontend portal will be live at `http://localhost:5173/`.
+*Frontend will be live at `http://127.0.0.1:5173/`.*
 
 ---
 
-## 6. Standings & Score Finalization Architecture
+## 9. Production Deployment
 
-To maintain regulatory integrity, official league tables adhere to strict criteria:
-1. **Unverified Score Isolation**: Draft or unverified match scores are prevented from altering official standings.
-2. **Atomic Recalculation**: When a match status is finalized (`FINALIZED`) with `is_result_verified = True`, an atomic database transaction executes:
-   $$\text{Points} = (\text{Wins} \times 3) + (\text{Draws} \times 1)$$
-   $$\text{Goal Difference} = \text{Goals For} - \text{Goals Against}$$
-3. **Tie-Break Ordering**: Standings are sorted in strict hierarchy:
-   1. Total Points (descending)
-   2. Goal Difference (descending)
-   3. Goals For (descending)
-4. **Audit Trail**: Any score correction generates an immutable `AuditLog` entry documenting the actor, previous score, new score, and timestamp.
+### Option A: Cloud Architecture (Current Live Setup)
 
----
+#### 1. Backend on Render
+- **Build Command**: `pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate`
+- **Start Command**: `gunicorn config.wsgi:application --bind 0.0.0.0:$PORT`
+- **Environment Variables**:
+  - `DATABASE_URL`: Neon PostgreSQL connection string (`sslmode=require`)
+  - `SECRET_KEY`: Production secret key
+  - `DEBUG`: `False`
+  - `ALLOWED_HOSTS`: `.onrender.com,localhost`
+  - `CORS_ALLOWED_ORIGINS`: `https://your-vercel-app.vercel.app`
 
-## 7. Database Backup & Restoration
+#### 2. Frontend on Vercel
+- **Framework Preset**: Vite
+- **Root Directory**: `frontend`
+- **Build Command**: `npm run build`
+- **Output Directory**: `dist`
+- **Environment Variables**:
+  - `VITE_API_BASE_URL`: `https://gdfa-backend-v8o2.onrender.com/api`
 
-### PostgreSQL Backup
+### Option B: Docker Compose (Self-Hosted / VPS)
 ```bash
-# Export full database dump
-pg_dump -U gdfa_user -h localhost -d gdfa_db -F c -b -v -f gdfa_backup_$(date +%Y%m%d).dump
-
-# Restore from dump
-pg_restore -U gdfa_user -h localhost -d gdfa_db -v -c gdfa_backup_20261029.dump
+docker-compose up -d --build
 ```
-
-### SQLite Backup (Local Environment)
-```bash
-# Backup SQLite database
-cp backend/db.sqlite3 backend/backups/db_backup_$(date +%Y%m%d).sqlite3
-
-# Restore SQLite database
-cp backend/backups/db_backup_20261029.sqlite3 backend/db.sqlite3
-```
+Access the application at `http://localhost/` and the admin portal at `http://localhost/admin-portal/login`.
 
 ---
 
-## 8. REST API Reference
+## 10. Automated Test Suite
 
-| Endpoint | Method | Permissions | Description |
-|---|---|---|---|
-| `/api/auth/login/` | `POST` | Public | Authenticates admin user, returns session token & role |
-| `/api/auth/me/` | `GET` | Authenticated | Current authenticated user profile and permissions |
-| `/api/auth/logout/` | `POST` | Authenticated | Revokes authentication token |
-| `/api/settings/` | `GET` / `PUT` | Public GET / Editor PUT | Site configuration, contact info, and messages |
-| `/api/dashboard-stats/` | `GET` | Authenticated | Aggregated metrics for admin dashboard |
-| `/api/news/` | `GET` / `POST` | Public GET / Editor POST | Official news articles and circular bulletins |
-| `/api/news/{slug}/publish/` | `POST` | Content Editor | Instant article publication action |
-| `/api/competitions/` | `GET` / `POST` | Public GET / Comp Manager | Tournaments, age categories, seasons |
-| `/api/competitions/{slug}/full_overview/` | `GET` | Public | Comprehensive fixtures, standings & clubs hub |
-| `/api/competitions/{slug}/recalculate_standings/` | `POST` | Comp Manager | Atomic standings recalculation trigger |
-| `/api/matches/` | `GET` / `POST` | Public GET / Comp Manager | Fixtures and results |
-| `/api/matches/{id}/record_score/` | `POST` | Comp Manager | Updates match scores and triggers standings update |
-| `/api/clubs/` | `GET` / `POST` | Public GET / Comp Manager | Affiliated clubs & academies directory |
-| `/api/officials/` | `GET` / `POST` | Public GET / Comp Manager | Accredited coaches & referees directory |
-| `/api/committee-members/` | `GET` / `POST` | Public GET / Committee Mgr | Governance roster and executive members |
-| `/api/documents/` | `GET` / `POST` | Public GET / Content Editor | Downloadable circulars, regulations, forms |
-| `/api/enquiries/` | `GET` / `POST` | Public POST / Authenticated GET | Public registration submissions and trial applications |
-| `/api/audit-logs/` | `GET` | Authenticated | Complete administrative audit history |
-| `/api/users/` | `GET` / `POST` | Super Admin | Administrative staff and RBAC role delegation |
-
----
-
-## 9. Automated Test Suite
-
-A dedicated Django test suite verifies permission boundaries, draft content isolation, match score finalization, and spam honeypot rejection:
+Run Django's test runner to verify API security, role boundaries, and calculation integrity:
 
 ```bash
 cd backend
@@ -185,29 +241,23 @@ python manage.py test
 ```
 
 Test coverage includes:
-- `test_auth_login_success_and_failure`
-- `test_public_cannot_create_news_or_competitions`
-- `test_role_based_permissions`
-- `test_match_score_finalization_recalculates_standings`
-- `test_draft_news_isolation_from_public`
-- `test_enquiry_spam_protection`
+- Role-based authorization and session token verification
+- Unverified draft score isolation from public standings
+- Atomic league standings table recalculation
+- Honeypot and rate-limiting validation on contact and trial forms
 
 ---
 
-## 10. Production Deployment with Docker Compose
+## 11. Official Affiliation & Governance Notice
 
-To deploy the entire stack (PostgreSQL, Django Backend, Nginx, and React Frontend):
+The **Gwalior District Football Association (GDFA)** operates in full accordance with the statutory mandates of the **Madhya Pradesh Football Association (MPFA)** and the **All India Football Federation (AIFF)**. 
 
-```bash
-docker-compose up -d --build
-```
-
-The application will be accessible at:
-- **Public Portal & Admin**: `http://localhost/`
-- **Admin Direct Link**: `http://localhost/admin-portal/login`
-- **Django API Root**: `http://localhost/api/`
+- **State Body**: Madhya Pradesh Football Association (MPFA)
+- **National Body**: All India Football Federation (AIFF)
+- **Registered Office**: Gwalior, Madhya Pradesh, India
+- **Official Stadium**: Captain Roop Singh Stadium Football Arena, Gwalior
 
 ---
 
-*Gwalior District Football Association — Affiliated to Madhya Pradesh Football Association (MPFA) & All India Football Federation (AIFF).*
-
+*© 2026 Gwalior District Football Association (GDFA). All rights reserved.*  
+*Engineered & Developed by **Aditya Ahamana**.*
