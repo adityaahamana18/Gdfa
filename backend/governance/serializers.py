@@ -12,13 +12,18 @@ class CommitteeMemberSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_effective_photo(self, obj):
-        request = self.context.get('request')
+        if obj.photo_url:
+            return obj.photo_url
         if obj.photo:
-            url = obj.photo.url
-            if request and not url.startswith('http'):
-                return request.build_absolute_uri(url)
-            return url
-        return obj.photo_url or ''
+            try:
+                url = obj.photo.url
+                request = self.context.get('request')
+                if request and not url.startswith('http'):
+                    return request.build_absolute_uri(url)
+                return url
+            except Exception:
+                pass
+        return ''
 
 
 class CommitteeCategorySerializer(serializers.ModelSerializer):
