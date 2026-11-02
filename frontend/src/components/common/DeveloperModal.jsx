@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X, Mail, Phone, ExternalLink, Sparkles, Code2, Heart, CheckCircle2 } from 'lucide-react';
+import { X, Mail, ExternalLink, Sparkles, Code2, Heart } from 'lucide-react';
 
 export const DeveloperModal = ({ isOpen, onClose }) => {
   useEffect(() => {
@@ -53,7 +53,7 @@ export const DeveloperModal = ({ isOpen, onClose }) => {
 
           {/* Profile Body */}
           <div className="px-6 pb-6 pt-0 relative">
-            {/* Avatar & Availability */}
+            {/* Avatar */}
             <div className="flex justify-between items-end -mt-14 sm:-mt-16 mb-4">
               <div className="relative">
                 <img
@@ -65,19 +65,6 @@ export const DeveloperModal = ({ isOpen, onClose }) => {
                     e.currentTarget.src = '/placeholder-person.jpg';
                   }}
                 />
-                <span
-                  className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-white shadow-xs"
-                  title="Available for projects"
-                >
-                  <CheckCircle2 size={13} />
-                </span>
-              </div>
-
-              <div className="text-right">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full font-bold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>Available for Work</span>
-                </span>
               </div>
             </div>
 
@@ -92,7 +79,7 @@ export const DeveloperModal = ({ isOpen, onClose }) => {
                 </span>
               </div>
               <p className="text-xs sm:text-sm font-bold text-gdfa-navy">
-                Full Stack Web Developer & Software Engineer
+                Full Stack Web Developer
               </p>
               <p className="text-[11px] text-slate-500 font-medium">
                 Lead Architect • Gwalior District Football Association Portal
@@ -109,7 +96,7 @@ export const DeveloperModal = ({ isOpen, onClose }) => {
               <div className="grid grid-cols-2 gap-2.5">
                 {/* LinkedIn */}
                 <a
-                  href="https://www.linkedin.com/in/aditya-ahamana"
+                  href="https://www.linkedin.com/in/adityaahamana"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#0A66C2] hover:bg-[#084e96] text-white text-xs font-bold transition shadow-xs group cursor-pointer"
@@ -136,24 +123,14 @@ export const DeveloperModal = ({ isOpen, onClose }) => {
                 </a>
               </div>
 
-              {/* Email & Phone Bar */}
-              <div className="flex flex-col sm:flex-row gap-2 pt-0.5">
+              {/* Email Bar */}
+              <div className="pt-0.5">
                 <a
                   href="mailto:adityaahamana18@gmail.com"
-                  className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
+                  className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
                 >
                   <Mail size={13} className="text-gdfa-red" />
-                  <span className="truncate">adityaahamana18@gmail.com</span>
-                </a>
-
-                <a
-                  href="https://wa.me/919302196964"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold transition"
-                >
-                  <Phone size={13} className="text-emerald-600" />
-                  <span>+91 93021 96964</span>
+                  <span>adityaahamana18@gmail.com</span>
                 </a>
               </div>
             </div>
