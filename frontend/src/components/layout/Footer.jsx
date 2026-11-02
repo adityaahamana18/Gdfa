@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, Clock, Award, Shield, ArrowUpRight, ArrowRight } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Award, Shield, ArrowUpRight, ArrowRight, Sparkles } from 'lucide-react';
+import { DeveloperModal } from '../common/DeveloperModal';
 
 export const Footer = ({ settings }) => {
+  const [devModalOpen, setDevModalOpen] = useState(false);
+
   const handleScrollTop = () => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     if (document.documentElement) document.documentElement.scrollTop = 0;
@@ -179,10 +182,28 @@ export const Footer = ({ settings }) => {
         </div>
 
         {/* Bottom Legal & Copyright Bar */}
-        <div className="border-t border-white/10 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
-          <div>
-            © {new Date().getFullYear()} Gwalior District Football Association (GDFA). All rights reserved.
+        <div className="border-t border-white/10 mt-12 pt-8 flex flex-col lg:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+            <span>
+              © {new Date().getFullYear()} Gwalior District Football Association (GDFA). All rights reserved.
+            </span>
+            <span className="hidden sm:inline text-white/20">•</span>
+            {/* Developer Trigger */}
+            <div className="flex items-center gap-1.5">
+              <span className="text-[11px] text-slate-400">Developed by</span>
+              <button
+                type="button"
+                onClick={() => setDevModalOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-gdfa-red text-white text-xs font-bold border border-white/15 hover:border-gdfa-red transition shadow-xs group cursor-pointer"
+                title="View Developer Profile: Aditya Ahamana"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="group-hover:underline">Aditya Ahamana</span>
+                <Sparkles size={11} className="text-amber-400 group-hover:rotate-12 transition-transform" />
+              </button>
+            </div>
           </div>
+
           <div className="flex items-center space-x-4">
             <Link to="/about" onClick={handleScrollTop} className="hover:text-slate-200 transition">
               About Association
@@ -197,6 +218,9 @@ export const Footer = ({ settings }) => {
             </Link>
           </div>
         </div>
+
+        {/* Developer Profile Modal Card */}
+        <DeveloperModal isOpen={devModalOpen} onClose={() => setDevModalOpen(false)} />
       </div>
     </footer>
   );
