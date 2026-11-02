@@ -234,17 +234,19 @@ export const CommitteeManager = () => {
                     <td className="py-3 px-4 text-center">
                       <div className="relative inline-block">
                         {photoSrc ? (
-                          <img
-                            src={photoSrc}
-                            alt={m.name}
-                            className="w-10 h-10 rounded-full object-cover border-2 border-slate-200 shadow-xs mx-auto"
-                            onError={(e) => {
-                              e.currentTarget.onerror = null;
-                              e.currentTarget.src = '/placeholder-person.jpg';
-                            }}
-                          />
+                          <div className="w-10 h-12 rounded-lg overflow-hidden bg-slate-900 border border-slate-200 shadow-xs mx-auto flex items-center justify-center">
+                            <img
+                              src={photoSrc}
+                              alt={m.name}
+                              className="w-full h-full object-contain"
+                              onError={(e) => {
+                                e.currentTarget.onerror = null;
+                                e.currentTarget.src = '/placeholder-person.jpg';
+                              }}
+                            />
+                          </div>
                         ) : (
-                          <div className="w-10 h-10 rounded-full bg-slate-100 border border-dashed border-slate-300 flex items-center justify-center text-slate-400 mx-auto">
+                          <div className="w-10 h-12 rounded-lg bg-slate-100 border border-dashed border-slate-300 flex items-center justify-center text-slate-400 mx-auto">
                             <Camera size={14} />
                           </div>
                         )}
@@ -323,24 +325,34 @@ export const CommitteeManager = () => {
               </label>
 
               <div className="flex flex-col sm:flex-row items-center gap-4">
-                {/* Photo Preview Circle */}
+                {/* Photo Preview Card */}
                 <div className="relative group shrink-0">
-                  {photoPreview ? (
-                    <img
-                      src={photoPreview}
-                      alt="Preview"
-                      className="w-20 h-20 rounded-full object-cover border-4 border-white shadow-md"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = '/placeholder-person.jpg';
-                      }}
-                    />
-                  ) : (
-                    <div className="w-20 h-20 rounded-full bg-slate-200 border-2 border-dashed border-slate-400 flex flex-col items-center justify-center text-slate-400">
-                      <Camera size={22} />
-                      <span className="text-[9px] mt-0.5 font-bold uppercase">No Photo</span>
-                    </div>
-                  )}
+                  <div className="w-20 sm:w-24 aspect-[3/4] rounded-2xl overflow-hidden bg-slate-900 border-2 border-slate-300 shadow-md flex items-center justify-center relative">
+                    {photoPreview ? (
+                      <>
+                        <img
+                          src={photoPreview}
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 w-full h-full object-cover blur-sm opacity-35"
+                        />
+                        <img
+                          src={photoPreview}
+                          alt="Preview"
+                          className="relative z-10 w-full h-full object-contain p-0.5"
+                          onError={(e) => {
+                            e.currentTarget.onerror = null;
+                            e.currentTarget.src = '/placeholder-person.jpg';
+                          }}
+                        />
+                      </>
+                    ) : (
+                      <div className="flex flex-col items-center justify-center text-slate-400 p-2">
+                        <Camera size={22} />
+                        <span className="text-[9px] mt-1 font-bold uppercase">No Photo</span>
+                      </div>
+                    )}
+                  </div>
 
                   {photoPreview && (
                     <button

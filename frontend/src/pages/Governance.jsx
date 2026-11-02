@@ -223,12 +223,19 @@ export const Governance = () => {
                   {/* Photo / Avatar Column */}
                   <div className="md:col-span-4 lg:col-span-3 flex justify-center">
                     <div className="relative">
-                      <CrazyOrbitalRings size="w-36 h-36 sm:w-56 sm:h-56" className="absolute -inset-2 sm:-inset-4 opacity-40 sm:opacity-50" />
-                      <div className="w-32 h-32 sm:w-48 sm:h-48 rounded-full overflow-hidden bg-gradient-to-br from-gdfa-dark to-gdfa-navy ring-4 ring-amber-400 shadow-2xl flex items-center justify-center relative z-10">
+                      <div className="w-44 sm:w-56 aspect-[3/4] rounded-3xl overflow-hidden bg-slate-900 ring-4 ring-amber-400 shadow-2xl flex items-center justify-center relative z-10">
+                        {/* Ambient blurred backdrop so full photo blends smoothly */}
+                        <img
+                          src={president.photo_url || president.effective_photo || '/images/president-jyoditya-bhadoriya.jpg'}
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-40 pointer-events-none"
+                        />
+                        {/* Full uncropped image */}
                         <img
                           src={president.photo_url || president.effective_photo || '/images/president-jyoditya-bhadoriya.jpg'}
                           alt={president.name}
-                          className="w-full h-full object-cover object-center"
+                          className="relative z-10 w-full h-full object-contain p-1"
                           onError={(e) => {
                             e.currentTarget.onerror = null;
                             e.currentTarget.src = '/images/president-jyoditya-bhadoriya.jpg';
@@ -298,17 +305,25 @@ export const Governance = () => {
                 <StaggerItem key={vp.id}>
                   <div className="glass-card-interactive rounded-3xl p-4 sm:p-7 border border-slate-200 shadow-sm hover:shadow-xl transition-all h-full flex flex-col justify-between">
                     <div className="flex items-start gap-3 sm:gap-4">
-                      <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-gradient-to-br from-gdfa-dark to-gdfa-navy shrink-0 ring-2 ring-slate-200 shadow-md flex items-center justify-center">
+                      <div className="w-16 h-20 sm:w-20 sm:h-24 rounded-2xl overflow-hidden bg-slate-900 shrink-0 ring-2 ring-slate-200 shadow-md flex items-center justify-center relative">
                         {(vp.effective_photo || vp.photo_url || vp.photo) ? (
-                          <img
-                            src={vp.photo_url || vp.effective_photo || vp.photo}
-                            alt={vp.name}
-                            className="w-full h-full object-cover"
-                            onError={(e) => {
-                              e.currentTarget.onerror = null;
-                              e.currentTarget.src = '/placeholder-person.jpg';
-                            }}
-                          />
+                          <>
+                            <img
+                              src={vp.photo_url || vp.effective_photo || vp.photo}
+                              alt=""
+                              aria-hidden="true"
+                              className="absolute inset-0 w-full h-full object-cover blur-sm opacity-30"
+                            />
+                            <img
+                              src={vp.photo_url || vp.effective_photo || vp.photo}
+                              alt={vp.name}
+                              className="relative z-10 w-full h-full object-contain p-0.5"
+                              onError={(e) => {
+                                e.currentTarget.onerror = null;
+                                e.currentTarget.src = '/placeholder-person.jpg';
+                              }}
+                            />
+                          </>
                         ) : (
                           <Shield size={26} className="text-slate-400" />
                         )}
@@ -368,17 +383,25 @@ export const Governance = () => {
                 <StaggerItem key={sec.id}>
                   <div className="glass-card-interactive rounded-3xl p-4 sm:p-7 border border-slate-200/80 shadow-md hover:shadow-xl transition-all h-full flex flex-col justify-between">
                     <div className="flex items-start gap-3 sm:gap-4">
-                      <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-gradient-to-br from-gdfa-dark to-gdfa-navy shrink-0 ring-2 ring-red-500/40 shadow-md flex items-center justify-center">
+                      <div className="w-16 h-20 sm:w-20 sm:h-24 rounded-2xl overflow-hidden bg-slate-900 shrink-0 ring-2 ring-red-500/40 shadow-md flex items-center justify-center relative">
                         {(sec.effective_photo || sec.photo_url || sec.photo) ? (
-                          <img
-                            src={sec.photo_url || sec.effective_photo || sec.photo}
-                            alt={sec.name}
-                            className="w-full h-full object-cover"
-                            onError={(e) => {
-                              e.currentTarget.onerror = null;
-                              e.currentTarget.src = '/placeholder-person.jpg';
-                            }}
-                          />
+                          <>
+                            <img
+                              src={sec.photo_url || sec.effective_photo || sec.photo}
+                              alt=""
+                              aria-hidden="true"
+                              className="absolute inset-0 w-full h-full object-cover blur-sm opacity-30"
+                            />
+                            <img
+                              src={sec.photo_url || sec.effective_photo || sec.photo}
+                              alt={sec.name}
+                              className="relative z-10 w-full h-full object-contain p-0.5"
+                              onError={(e) => {
+                                e.currentTarget.onerror = null;
+                                e.currentTarget.src = '/placeholder-person.jpg';
+                              }}
+                            />
+                          </>
                         ) : (
                           <Shield size={26} className="text-red-400" />
                         )}
@@ -419,17 +442,25 @@ export const Governance = () => {
                 <StaggerItem key={tr.id}>
                   <div className="glass-card-interactive rounded-3xl p-4 sm:p-7 border border-slate-200/80 shadow-md hover:shadow-xl transition-all h-full flex flex-col justify-between">
                     <div className="flex items-start gap-3 sm:gap-4">
-                      <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-gradient-to-br from-gdfa-dark to-gdfa-navy shrink-0 ring-2 ring-amber-500/40 shadow-md flex items-center justify-center">
+                      <div className="w-16 h-20 sm:w-20 sm:h-24 rounded-2xl overflow-hidden bg-slate-900 shrink-0 ring-2 ring-amber-500/40 shadow-md flex items-center justify-center relative">
                         {(tr.effective_photo || tr.photo_url || tr.photo) ? (
-                          <img
-                            src={tr.photo_url || tr.effective_photo || tr.photo}
-                            alt={tr.name}
-                            className="w-full h-full object-cover"
-                            onError={(e) => {
-                              e.currentTarget.onerror = null;
-                              e.currentTarget.src = '/placeholder-person.jpg';
-                            }}
-                          />
+                          <>
+                            <img
+                              src={tr.photo_url || tr.effective_photo || tr.photo}
+                              alt=""
+                              aria-hidden="true"
+                              className="absolute inset-0 w-full h-full object-cover blur-sm opacity-30"
+                            />
+                            <img
+                              src={tr.photo_url || tr.effective_photo || tr.photo}
+                              alt={tr.name}
+                              className="relative z-10 w-full h-full object-contain p-0.5"
+                              onError={(e) => {
+                                e.currentTarget.onerror = null;
+                                e.currentTarget.src = '/placeholder-person.jpg';
+                              }}
+                            />
+                          </>
                         ) : (
                           <Shield size={26} className="text-amber-400" />
                         )}
@@ -491,12 +522,12 @@ export const Governance = () => {
                   <div className="glass-card-interactive rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-2xs hover:shadow-lg transition-all h-full flex flex-col justify-between group">
                     <div className="space-y-2.5 sm:space-y-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 border border-slate-200 shrink-0 flex items-center justify-center font-bold text-gdfa-navy shadow-inner group-hover:bg-red-50 group-hover:border-red-200 transition-colors">
+                        <div className="w-12 h-14 rounded-xl bg-slate-900 border border-slate-200 shrink-0 flex items-center justify-center overflow-hidden relative shadow-inner">
                           {(m.effective_photo || m.photo_url || m.photo) ? (
                             <img
                               src={m.photo_url || m.effective_photo || m.photo}
                               alt={m.name}
-                              className="w-full h-full object-cover rounded-xl"
+                              className="w-full h-full object-contain p-0.5"
                               onError={(e) => {
                                 e.currentTarget.onerror = null;
                                 e.currentTarget.src = '/placeholder-person.jpg';

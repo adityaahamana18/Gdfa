@@ -1040,18 +1040,24 @@ export const Home = () => {
                 {/* Official President Directive Quote & Leadership Spotlight */}
                 <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-50 via-white to-amber-50/30 border border-slate-200/80 border-l-4 border-l-gdfa-red shadow-xs my-3 flex flex-col sm:flex-row items-center sm:items-start gap-4">
                   <div className="relative shrink-0">
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden ring-2 ring-amber-400 shadow-md bg-gdfa-dark">
+                    <div className="w-20 sm:w-24 aspect-[3/4] rounded-2xl overflow-hidden ring-2 ring-amber-400 shadow-md bg-slate-900 relative flex items-center justify-center">
+                      <img 
+                        src="/images/president-jyoditya-bhadoriya.jpg" 
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 w-full h-full object-cover blur-sm scale-110 opacity-30 pointer-events-none"
+                      />
                       <img 
                         src="/images/president-jyoditya-bhadoriya.jpg" 
                         alt="Mr. Jyoditya Bhadoriya - President GDFA" 
-                        className="w-full h-full object-cover object-center"
+                        className="relative z-10 w-full h-full object-contain p-0.5"
                         onError={(e) => {
                           e.currentTarget.onerror = null;
                           e.currentTarget.src = '/placeholder-person.jpg';
                         }}
                       />
                     </div>
-                    <span className="absolute -bottom-1.5 -right-1.5 bg-amber-500 text-white rounded-full p-1 shadow-xs" title="President • GDFA">
+                    <span className="absolute -bottom-1.5 -right-1.5 bg-amber-500 text-white rounded-full p-1 shadow-xs z-20" title="President • GDFA">
                       <Award size={12} />
                     </span>
                   </div>
