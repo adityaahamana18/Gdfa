@@ -188,18 +188,21 @@ export const Footer = ({ settings }) => {
               © {new Date().getFullYear()} Gwalior District Football Association (GDFA). All rights reserved.
             </span>
             <span className="hidden sm:inline text-white/20">•</span>
-            {/* Developer Trigger */}
-            <div className="flex items-center gap-1.5">
-              <span className="text-[11px] text-slate-400">Developed by</span>
+            {/* Prominent Developer Trigger Badge */}
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-slate-300 font-medium">Platform Architect & Dev:</span>
               <button
                 type="button"
                 onClick={() => setDevModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-gdfa-red text-white text-xs font-bold border border-white/15 hover:border-gdfa-red transition shadow-xs group cursor-pointer"
-                title="View Developer Profile: Aditya Ahamana"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-white/15 via-gdfa-navy to-gdfa-red/80 hover:from-gdfa-red hover:to-gdfa-crimson text-white text-xs sm:text-sm font-black border border-white/25 hover:border-gdfa-gold transition-all shadow-md hover:shadow-lg group cursor-pointer hover:scale-105 active:scale-95"
+                title="Click to view Developer Profile & Portfolio"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="group-hover:underline">Aditya Ahamana</span>
-                <Sparkles size={11} className="text-amber-400 group-hover:rotate-12 transition-transform" />
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse ring-2 ring-emerald-400/30" />
+                <span className="group-hover:underline tracking-wide">Aditya Ahamana</span>
+                <span className="bg-amber-400/25 text-amber-300 text-[10px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">
+                  Profile
+                </span>
+                <Sparkles size={13} className="text-amber-400 group-hover:rotate-12 transition-transform" />
               </button>
             </div>
           </div>
