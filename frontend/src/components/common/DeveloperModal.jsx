@@ -59,7 +59,7 @@ export const DeveloperModal = ({ isOpen, onClose }) => {
                 <img
                   src="/images/aditya-ahamana.jpg"
                   alt="Aditya Ahamana - Full Stack Developer"
-                  className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-4 border-white shadow-xl ring-2 ring-amber-400/60 bg-slate-900"
+                  className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover object-center border-4 border-white shadow-xl ring-2 ring-amber-400/60 bg-slate-900"
                   onError={(e) => {
                     e.currentTarget.onerror = null;
                     e.currentTarget.src = '/placeholder-person.jpg';

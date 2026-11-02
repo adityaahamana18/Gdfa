@@ -1044,7 +1044,7 @@ export const Home = () => {
                       <img 
                         src="/images/president-jyoditya-bhadoriya.jpg" 
                         alt="Mr. Jyoditya Bhadoriya - President GDFA" 
-                        className="w-full h-full object-cover object-top"
+                        className="w-full h-full object-cover object-center"
                         onError={(e) => {
                           e.currentTarget.onerror = null;
                           e.currentTarget.src = '/placeholder-person.jpg';

@@ -228,7 +228,7 @@ export const Governance = () => {
                         <img
                           src={president.photo_url || president.effective_photo || '/images/president-jyoditya-bhadoriya.jpg'}
                           alt={president.name}
-                          className="w-full h-full object-cover object-top"
+                          className="w-full h-full object-cover object-center"
                           onError={(e) => {
                             e.currentTarget.onerror = null;
                             e.currentTarget.src = '/images/president-jyoditya-bhadoriya.jpg';
