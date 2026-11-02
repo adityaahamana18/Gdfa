@@ -1,1100 +1,1100 @@
 [
-{
-  "model": "core.user",
-  "fields": {
-    "password": "pbkdf2_sha256$870000$aw2olWUIvAtCGUm0eVFrkt$3YQdd859nlW2C+X/RLz8mtArxuKzmN85YDtYkbT2bIc=",
-    "last_login": null,
-    "is_superuser": true,
-    "username": "gdfa_admin",
-    "first_name": "",
-    "last_name": "",
-    "is_staff": true,
-    "date_joined": "2026-10-28T20:23:21.849Z",
-    "email": "admin@gwaliorfootball.org",
-    "role": "SUPER_ADMIN",
-    "phone_number": "",
-    "department": "Secretariat",
-    "is_active": true,
-    "created_at": "2026-10-28T20:23:21.849Z",
-    "updated_at": "2026-10-28T21:45:46.127Z",
-    "groups": [],
-    "user_permissions": []
+  {
+    "model": "core.user",
+    "fields": {
+      "password": "pbkdf2_sha256$870000$aw2olWUIvAtCGUm0eVFrkt$3YQdd859nlW2C+X/RLz8mtArxuKzmN85YDtYkbT2bIc=",
+      "last_login": null,
+      "is_superuser": true,
+      "username": "gdfa_admin",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": true,
+      "date_joined": "2026-10-28T20:23:21.849Z",
+      "email": "admin@gwaliorfootball.org",
+      "role": "SUPER_ADMIN",
+      "phone_number": "",
+      "department": "Secretariat",
+      "is_active": true,
+      "created_at": "2026-10-28T20:23:21.849Z",
+      "updated_at": "2026-10-28T21:45:46.127Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.user",
+    "fields": {
+      "password": "pbkdf2_sha256$870000$T8EbaGurjSyvf0QANI2yJ6$9UZboHl0Xfeo7auYZEkvB7CHFGYeJ+QM/gouyOOYtfc=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "content_editor",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": true,
+      "date_joined": "2026-10-28T20:23:22.268Z",
+      "email": "editor@gwaliorfootball.org",
+      "role": "CONTENT_EDITOR",
+      "phone_number": "",
+      "department": "Media Bureau",
+      "is_active": true,
+      "created_at": "2026-10-28T20:23:22.268Z",
+      "updated_at": "2026-10-28T21:45:46.470Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.user",
+    "fields": {
+      "password": "pbkdf2_sha256$870000$UiAxIwgmXO6crBNV3OvNdL$bK4mpTBSMBzfc2ad+gYeu2s1qOQlV9JwyaQsqVuvEuk=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "comp_manager",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": true,
+      "date_joined": "2026-10-28T20:23:22.645Z",
+      "email": "competitions@gwaliorfootball.org",
+      "role": "COMPETITION_MANAGER",
+      "phone_number": "",
+      "department": "Competitions Dept",
+      "is_active": true,
+      "created_at": "2026-10-28T20:23:22.645Z",
+      "updated_at": "2026-10-28T21:45:46.812Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.user",
+    "fields": {
+      "password": "pbkdf2_sha256$870000$VIAfkqp8M1vmyIYgjYOWMO$S3snLilvyadiidZhZZhiM6TTxMSbRH42GgILh1APjg4=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "committee_lead",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": true,
+      "date_joined": "2026-10-28T20:23:23.053Z",
+      "email": "governance@gwaliorfootball.org",
+      "role": "COMMITTEE_MANAGER",
+      "phone_number": "",
+      "department": "Governance Board",
+      "is_active": true,
+      "created_at": "2026-10-28T20:23:23.053Z",
+      "updated_at": "2026-10-28T21:38:13.346Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.user",
+    "fields": {
+      "password": "pbkdf2_sha256$870000$pKxBTBB2SlUBdGqTvCSdJG$sxTS6q7WRugsTKXde8olBKfbAU6inFQAsxqrlZTjIDI=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "compliance_auditor",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": true,
+      "date_joined": "2026-10-28T20:23:23.449Z",
+      "email": "auditor@gwaliorfootball.org",
+      "role": "AUDITOR",
+      "phone_number": "",
+      "department": "Internal Audit",
+      "is_active": true,
+      "created_at": "2026-10-28T20:23:23.449Z",
+      "updated_at": "2026-10-28T20:23:23.851Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.user",
+    "fields": {
+      "password": "pbkdf2_sha256$870000$97MVkbNA3ypQZAoAw1bWfH$cYXGSahpAz/kCyS2i66vJN548EUpccvr5Z0FbikxAYk=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "former_staff",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "date_joined": "2026-10-28T20:45:19.418Z",
+      "email": "inactive_staff@gwaliorfootball.org",
+      "role": "AUDITOR",
+      "phone_number": "",
+      "department": "Former Records",
+      "is_active": false,
+      "created_at": "2026-10-28T20:45:19.418Z",
+      "updated_at": "2026-10-28T21:45:47.158Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.sitesetting",
+    "pk": 1,
+    "fields": {
+      "association_name": "Gwalior District Football Association",
+      "abbreviation": "GDFA",
+      "tagline": "Developing Grassroots, Youth & District Football Excellence in Gwalior",
+      "established_year": 1952,
+      "registration_no": "5591/06/2010",
+      "affiliated_to": "Madhya Pradesh Football Association (MPFA) & All India Football Federation (AIFF)",
+      "email": "",
+      "phone": "",
+      "emergency_contact": "+91 94251 88990",
+      "office_address": "",
+      "office_hours": "Monday \u2013 Saturday: 10:00 AM \u2013 06:00 PM IST",
+      "facebook_url": "https://facebook.com/gdfagwalior",
+      "twitter_url": "https://twitter.com/gdfagwalior",
+      "instagram_url": "https://instagram.com/gdfagwalior",
+      "youtube_url": "https://youtube.com/@gdfagwalior",
+      "announcement_ticker": "Official: Gwalior Under-15 Football League 2026 underway at Captain Roop Singh Stadium. Congratulations to participating affiliated clubs on the opening parade.",
+      "ticker_active": true,
+      "president_message": "On behalf of the Gwalior District Football Association, I warmly welcome all players, coaches, referees, club officials and supporters to our official portal. Our mission is clear: to establish a modern, transparent and merit-driven football ecosystem in Gwalior that empowers players from grassroots to state and national honours.",
+      "secretary_message": "GDFA is revitalizing district-wide football competitions with digital fixture management, certified coaching clinics, and structured school leagues. We invite all clubs, educational institutions, and football enthusiasts to actively participate in the football movement in historic Gwalior.",
+      "updated_at": "2026-10-29T01:21:50.272Z"
+    }
+  },
+  {
+    "model": "content.heroslide",
+    "pk": 17,
+    "fields": {
+      "title": "Gwalior Under-15 Football League 2026",
+      "subtitle": "Official tournament stage backdrop organized by GDFA & Sports and Youth Welfare Department Gwalior.",
+      "cta_text": "Explore Competitions",
+      "cta_url": "/competitions",
+      "image": "",
+      "image_url": "/images/gdfa-u15-league-banner.jpg",
+      "display_order": 1,
+      "is_active": true,
+      "created_at": "2026-10-28T23:10:29.776Z"
+    }
+  },
+  {
+    "model": "content.heroslide",
+    "pk": 18,
+    "fields": {
+      "title": "GDFA Official Crest Flag March",
+      "subtitle": "Youth footballers carrying the official association crest flag across the stadium pitch.",
+      "cta_text": "Match Centre & Scores",
+      "cta_url": "/matches",
+      "image": "",
+      "image_url": "/images/gdfa-flag-parade.jpg",
+      "display_order": 2,
+      "is_active": true,
+      "created_at": "2026-10-28T23:10:29.781Z"
+    }
+  },
+  {
+    "model": "content.heroslide",
+    "pk": 19,
+    "fields": {
+      "title": "Participating Teams Grand Assembly",
+      "subtitle": "All affiliated club squads assembled on stadium turf during official tournament declarations.",
+      "cta_text": "Explore All Clubs",
+      "cta_url": "/clubs",
+      "image": "",
+      "image_url": "/images/gdfa-stadium-opening-ceremony.jpg",
+      "display_order": 3,
+      "is_active": true,
+      "created_at": "2026-10-28T23:10:29.787Z"
+    }
+  },
+  {
+    "model": "content.heroslide",
+    "pk": 20,
+    "fields": {
+      "title": "Official Trophy & Match Ball Stand",
+      "subtitle": "Official tournament match ball and trophy presentation podium stand.",
+      "cta_text": "Competition Rules",
+      "cta_url": "/competitions",
+      "image": "",
+      "image_url": "/images/gdfa-u15-league-podium.jpg",
+      "display_order": 4,
+      "is_active": true,
+      "created_at": "2026-10-28T23:10:29.794Z"
+    }
+  },
+  {
+    "model": "content.heroslide",
+    "pk": 21,
+    "fields": {
+      "title": "Galav Football Club Youth Parade",
+      "subtitle": "Galav FC youth squad parading proudly with their golden lion standard.",
+      "cta_text": "Club Details",
+      "cta_url": "/clubs",
+      "image": "",
+      "image_url": "/images/galav-fc-parade.jpg",
+      "display_order": 5,
+      "is_active": true,
+      "created_at": "2026-10-28T23:10:29.800Z"
+    }
+  },
+  {
+    "model": "content.heroslide",
+    "pk": 22,
+    "fields": {
+      "title": "Birla Nagar FC - Play Smart, Play Together",
+      "subtitle": "Birla Nagar FC contingent led by team captain bearing the golden eagle banner.",
+      "cta_text": "Club Details",
+      "cta_url": "/clubs",
+      "image": "",
+      "image_url": "/images/birla-nagar-fc-parade.jpg",
+      "display_order": 6,
+      "is_active": true,
+      "created_at": "2026-10-28T23:10:29.805Z"
+    }
+  },
+  {
+    "model": "content.heroslide",
+    "pk": 23,
+    "fields": {
+      "title": "MLB Boys FC - Strength in Unity",
+      "subtitle": "MLB Boys Football Club squad marching in disciplined team formation.",
+      "cta_text": "Club Details",
+      "cta_url": "/clubs",
+      "image": "",
+      "image_url": "/images/mlb-boys-fc-parade.jpg",
+      "display_order": 7,
+      "is_active": true,
+      "created_at": "2026-10-28T23:10:29.811Z"
+    }
+  },
+  {
+    "model": "content.heroslide",
+    "pk": 24,
+    "fields": {
+      "title": "Under-15 Match Action & Ball Control",
+      "subtitle": "Dynamic match moment capturing youth footballer #8 controlling play under pressure.",
+      "cta_text": "Match Results",
+      "cta_url": "/matches",
+      "image": "",
+      "image_url": "/images/gdfa-youth-action-player.jpg",
+      "display_order": 8,
+      "is_active": true,
+      "created_at": "2026-10-28T23:10:29.817Z"
+    }
+  },
+  {
+    "model": "content.newscategory",
+    "pk": 5,
+    "fields": {
+      "name": "Tournament Updates",
+      "slug": "tournament-updates",
+      "description": ""
+    }
+  },
+  {
+    "model": "content.newsarticle",
+    "pk": 8,
+    "fields": {
+      "title": "Gwalior Under-15 Football League 2026 Officially Inaugurated",
+      "slug": "gwalior-under-15-football-league-2026-inaugurated",
+      "summary": "District Football Association Gwalior and Sports & Youth Welfare Department officially launched the U-15 championship featuring affiliated district clubs.",
+      "content": "<p>The <strong>Gwalior Under-15 Football League 2026</strong> was officially inaugurated amidst grand celebrations at Captain Roop Singh Stadium.</p>\n<p>Jointly organized by the District Football Association Gwalior (GDFA) and the Sports and Youth Welfare Department Gwalior, the tournament runs from 3rd October to 25th December 2026.</p>\n<p>Affiliated district clubs including Galav FC, Birla Nagar FC, and MLB Boys FC participated in the ceremonial parade carrying their club flags and the official GDFA banner.</p>",
+      "category": 5,
+      "cover_image": "",
+      "cover_image_url": "/images/gdfa-u15-league-banner.jpg",
+      "author_name": "GDFA Media Bureau",
+      "status": "PUBLISHED",
+      "is_featured": true,
+      "views_count": 2,
+      "published_at": "2026-10-27T21:45:47.370Z",
+      "seo_title": "Gwalior Under-15 Football League 2026 Officially Inaugurated",
+      "seo_description": "District Football Association Gwalior and Sports & Youth Welfare Department officially launched the U-15 championship featuring affiliated district clubs.",
+      "created_at": "2026-10-28T21:45:47.410Z",
+      "updated_at": "2026-10-28T21:45:47.410Z",
+      "tags": []
+    }
+  },
+  {
+    "model": "content.galleryalbum",
+    "pk": 5,
+    "fields": {
+      "title": "Gwalior Under-15 Football League 2026 \u2014 Opening Ceremony & Parade",
+      "slug": "gwalior-u15-league-2026-opening-ceremony",
+      "category": "LEAGUES",
+      "description": "Moments from the official opening ceremony, club parade, trophy presentation, and march past.",
+      "cover_image": "",
+      "cover_image_url": "/images/gdfa-u15-league-banner.jpg",
+      "event_date": "2026-10-25",
+      "created_at": "2026-10-28T21:45:47.424Z"
+    }
+  },
+  {
+    "model": "content.mediaasset",
+    "pk": 14,
+    "fields": {
+      "album": 5,
+      "title": "Gwalior U-15 Football League 2026 Official Stage Backdrop",
+      "caption": "Organized by District Football Association Gwalior & Sports and Youth Welfare Department",
+      "asset_type": "IMAGE",
+      "file": "",
+      "file_url": "/images/gdfa-u15-league-banner.jpg",
+      "video_url": "",
+      "display_order": 1,
+      "created_at": "2026-10-28T21:45:47.429Z"
+    }
+  },
+  {
+    "model": "content.mediaasset",
+    "pk": 15,
+    "fields": {
+      "album": 5,
+      "title": "GDFA Flag March Past by Youth Squad",
+      "caption": "Footballers carrying the official Gwalior District Football Association flag across the pitch",
+      "asset_type": "IMAGE",
+      "file": "",
+      "file_url": "/images/gdfa-flag-parade.jpg",
+      "video_url": "",
+      "display_order": 2,
+      "created_at": "2026-10-28T21:45:47.435Z"
+    }
+  },
+  {
+    "model": "content.mediaasset",
+    "pk": 16,
+    "fields": {
+      "album": 5,
+      "title": "Participating Teams Grand Assembly on Stadium Turf",
+      "caption": "Affiliated club squads assembled during the opening ceremony",
+      "asset_type": "IMAGE",
+      "file": "",
+      "file_url": "/images/gdfa-stadium-opening-ceremony.jpg",
+      "video_url": "",
+      "display_order": 3,
+      "created_at": "2026-10-28T21:45:47.441Z"
+    }
+  },
+  {
+    "model": "content.mediaasset",
+    "pk": 17,
+    "fields": {
+      "album": 5,
+      "title": "Official U-15 League Trophy and Match Ball Stand",
+      "caption": "Official trophy and match ball presentation podium",
+      "asset_type": "IMAGE",
+      "file": "",
+      "file_url": "/images/gdfa-u15-league-podium.jpg",
+      "video_url": "",
+      "display_order": 4,
+      "created_at": "2026-10-28T21:45:47.446Z"
+    }
+  },
+  {
+    "model": "content.mediaasset",
+    "pk": 18,
+    "fields": {
+      "album": 5,
+      "title": "Galav FC Youth Squad Parade",
+      "caption": "Galav Football Club marching with their club banner and squad members",
+      "asset_type": "IMAGE",
+      "file": "",
+      "file_url": "/images/galav-fc-parade.jpg",
+      "video_url": "",
+      "display_order": 5,
+      "created_at": "2026-10-28T21:45:47.446Z"
+    }
+  },
+  {
+    "model": "content.mediaasset",
+    "pk": 19,
+    "fields": {
+      "album": 5,
+      "title": "Birla Nagar FC Parade \u2014 Play Smart, Play Together",
+      "caption": "Birla Nagar Football Club contingent led by team captain bearing the golden eagle flag",
+      "asset_type": "IMAGE",
+      "file": "",
+      "file_url": "/images/birla-nagar-fc-parade.jpg",
+      "video_url": "",
+      "display_order": 6,
+      "created_at": "2026-10-28T21:45:47.459Z"
+    }
+  },
+  {
+    "model": "content.mediaasset",
+    "pk": 20,
+    "fields": {
+      "album": 5,
+      "title": "MLB Boys FC March Past \u2014 Strength in Unity",
+      "caption": "MLB Boys Football Club youth squad marching in team formation",
+      "asset_type": "IMAGE",
+      "file": "",
+      "file_url": "/images/mlb-boys-fc-parade.jpg",
+      "video_url": "",
+      "display_order": 7,
+      "created_at": "2026-10-28T21:45:47.463Z"
+    }
+  },
+  {
+    "model": "content.mediaasset",
+    "pk": 21,
+    "fields": {
+      "album": 5,
+      "title": "Youth Player In Action \u2014 Precision Ball Control",
+      "caption": "Match moment capturing youth footballer #8 controlling play under pressure",
+      "asset_type": "IMAGE",
+      "file": "",
+      "file_url": "/images/gdfa-youth-action-player.jpg",
+      "video_url": "",
+      "display_order": 8,
+      "created_at": "2026-10-28T21:45:47.463Z"
+    }
+  },
+  {
+    "model": "content.document",
+    "pk": 8,
+    "fields": {
+      "title": "Gwalior Under-15 Football League Regulations 2026",
+      "slug": "gwalior-u15-league-regulations-2026",
+      "category": "REGULATION",
+      "description": "Official tournament regulations, player eligibility guidelines, and fair play code.",
+      "file": "",
+      "file_url": "https://www.the-aiff.com/media/uploads/2023/07/AIFF-Constitution-2023.pdf",
+      "file_size": "1.4 MB",
+      "issue_date": "2026-10-23",
+      "version": "1.0",
+      "is_archived": false,
+      "created_at": "2026-10-28T21:45:47.483Z"
+    }
+  },
+  {
+    "model": "content.staticpage",
+    "pk": 1,
+    "fields": {
+      "slug": "about-gdfa",
+      "title": "About Gwalior District Football Association",
+      "subtitle": "The Governing Body for Football in Gwalior District, Madhya Pradesh",
+      "content": "<h2>Historical Overview</h2>\n<p>Established in 1952, the <strong>Gwalior District Football Association (GDFA)</strong> is the official recognized governing body for football across Gwalior district, working in direct affiliation with the Madhya Pradesh Football Association (MPFA) and the All India Football Federation (AIFF).</p>\n<p>Over seven decades, GDFA has organized premier tournaments including the historic Captain Roop Singh Gold Cup, the Scindia Memorial Trophy, and annual district leagues, fostering generations of talented footballers representing Madhya Pradesh.</p>\n<h2>Vision & Mission</h2>\n<ul>\n  <li><strong>Grassroots Development:</strong> Build structured youth pipelines across schools and municipal wards.</li>\n  <li><strong>Club Governance:</strong> Ensure affiliated clubs maintain formal charters and safe training standards.</li>\n  <li><strong>Technical Education:</strong> Coordinate coaching and referee qualification seminars.</li>\n  <li><strong>Inclusive Football:</strong> Expand youth participation and promote football accessibility across Gwalior.</li>\n</ul>",
+      "meta_description": "Official history, vision, and mission of Gwalior District Football Association (GDFA).",
+      "updated_at": "2026-10-28T21:45:47.174Z"
+    }
+  },
+  {
+    "model": "content.staticpage",
+    "pk": 2,
+    "fields": {
+      "slug": "constitution",
+      "title": "GDFA Constitution & Bylaws",
+      "subtitle": "Governing Framework, Affiliation Policies and Code of Ethics",
+      "content": "<h2>Preamble & Regulatory Authority</h2>\n<p>The Gwalior District Football Association operates under its registered constitution in accordance with the Madhya Pradesh Societies Registration Act and the directives of the Madhya Pradesh Football Association (MPFA) and All India Football Federation (AIFF).</p>\n<h2>Key Constitutional Tenets</h2>\n<ul>\n  <li><strong>General Body:</strong> Composed of accredited representatives of affiliated district clubs and elected executive officers.</li>\n  <li><strong>Term of Office:</strong> Executive Committee holds a four-year tenure through democratic secret ballot election.</li>\n  <li><strong>Disciplinary & Fair Play Code:</strong> Zero-tolerance against age-fraud, match manipulation, and unsporting conduct.</li>\n  <li><strong>Player Registration:</strong> Centralized district registration adhering to AIFF CRS guidelines.</li>\n</ul>",
+      "meta_description": "GDFA constitution, administrative regulations, and player registration code.",
+      "updated_at": "2026-10-28T21:45:47.178Z"
+    }
+  },
+  {
+    "model": "content.staticpage",
+    "pk": 3,
+    "fields": {
+      "slug": "privacy-policy",
+      "title": "GDFA Privacy & Data Protection Policy",
+      "subtitle": "Commitment to Transparency, Security and Lawful Data Processing",
+      "content": "<p>The Gwalior District Football Association respects individual privacy. This portal processes data strictly for tournament administration, referee/coach certification, player verification, and public enquiries.</p>\n<p>Personal phone numbers and sensitive identification records of youth players are never published publicly. Contact our secretariat at <em>contact@gwaliorfootball.org</em>.</p>",
+      "meta_description": "Privacy policy for GDFA digital management portal.",
+      "updated_at": "2026-10-28T21:45:47.186Z"
+    }
+  },
+  {
+    "model": "content.staticpage",
+    "pk": 4,
+    "fields": {
+      "slug": "terms",
+      "title": "Terms & Conditions of Portal Use",
+      "subtitle": "Official Guidelines for Visitors, Clubs, Media and Registered Users",
+      "content": "<p>All tournament statistics, fixture schedules, circulars, and visual assets published on this website are the intellectual property of the Gwalior District Football Association.</p>\n<p>Official match scores published with finalized verification status are legally binding for district league standings. Any unauthorized scraping or reproduction without attribution is prohibited.</p>",
+      "meta_description": "GDFA official portal terms of use.",
+      "updated_at": "2026-10-28T21:45:47.191Z"
+    }
+  },
+  {
+    "model": "governance.committeecategory",
+    "pk": 1,
+    "fields": {
+      "name": "Executive Committee",
+      "slug": "executive-committee",
+      "description": "",
+      "display_order": 1
+    }
+  },
+  {
+    "model": "governance.committeemember",
+    "pk": 47,
+    "fields": {
+      "name": "Mr. Jyoditya Bhadoriya",
+      "designation": "President",
+      "committee_category": 1,
+      "bio": "President of Gwalior District Football Association.",
+      "photo": "",
+      "photo_url": "/images/president-jyoditya-bhadoriya.jpg",
+      "contact_email": "",
+      "contact_phone": "",
+      "term_start": "2024",
+      "term_end": "2028",
+      "is_executive_officer": true,
+      "is_active": true,
+      "display_order": 1,
+      "created_at": "2026-10-28T21:45:47.220Z",
+      "updated_at": "2026-10-28T21:45:47.220Z"
+    }
+  },
+  {
+    "model": "governance.committeemember",
+    "pk": 48,
+    "fields": {
+      "name": "Mr. Vinay Kadam",
+      "designation": "Secretary",
+      "committee_category": 1,
+      "bio": "Secretary of Gwalior District Football Association.",
+      "photo": "",
+      "photo_url": "",
+      "contact_email": "",
+      "contact_phone": "",
+      "term_start": "2024",
+      "term_end": "2028",
+      "is_executive_officer": true,
+      "is_active": true,
+      "display_order": 2,
+      "created_at": "2026-10-28T21:45:47.228Z",
+      "updated_at": "2026-10-28T21:45:47.228Z"
+    }
+  },
+  {
+    "model": "governance.committeemember",
+    "pk": 49,
+    "fields": {
+      "name": "Mr. Rajendra Pal",
+      "designation": "Vice President",
+      "committee_category": 1,
+      "bio": "Vice President of Gwalior District Football Association.",
+      "photo": "",
+      "photo_url": "",
+      "contact_email": "",
+      "contact_phone": "",
+      "term_start": "2024",
+      "term_end": "2028",
+      "is_executive_officer": true,
+      "is_active": true,
+      "display_order": 3,
+      "created_at": "2026-10-28T21:45:47.231Z",
+      "updated_at": "2026-10-28T21:45:47.231Z"
+    }
+  },
+  {
+    "model": "governance.committeemember",
+    "pk": 50,
+    "fields": {
+      "name": "Ms. Chandrani Kotiya",
+      "designation": "Vice President",
+      "committee_category": 1,
+      "bio": "Vice President of Gwalior District Football Association.",
+      "photo": "",
+      "photo_url": "",
+      "contact_email": "",
+      "contact_phone": "",
+      "term_start": "2024",
+      "term_end": "2028",
+      "is_executive_officer": true,
+      "is_active": true,
+      "display_order": 4,
+      "created_at": "2026-10-28T21:45:47.240Z",
+      "updated_at": "2026-10-28T21:45:47.240Z"
+    }
+  },
+  {
+    "model": "governance.committeemember",
+    "pk": 51,
+    "fields": {
+      "name": "Mr. Gajendra Tiwari",
+      "designation": "Treasurer",
+      "committee_category": 1,
+      "bio": "Treasurer of Gwalior District Football Association.",
+      "photo": "",
+      "photo_url": "",
+      "contact_email": "",
+      "contact_phone": "",
+      "term_start": "2024",
+      "term_end": "2028",
+      "is_executive_officer": true,
+      "is_active": true,
+      "display_order": 5,
+      "created_at": "2026-10-28T21:45:47.245Z",
+      "updated_at": "2026-10-28T21:45:47.246Z"
+    }
+  },
+  {
+    "model": "governance.committeemember",
+    "pk": 52,
+    "fields": {
+      "name": "Mr. Uday Singh Rajawat",
+      "designation": "Executive Member",
+      "committee_category": 1,
+      "bio": "Executive member of Gwalior District Football Association.",
+      "photo": "",
+      "photo_url": "",
+      "contact_email": "",
+      "contact_phone": "",
+      "term_start": "2024",
+      "term_end": "2028",
+      "is_executive_officer": false,
+      "is_active": true,
+      "display_order": 6,
+      "created_at": "2026-10-28T21:45:47.246Z",
+      "updated_at": "2026-10-28T21:45:47.246Z"
+    }
+  },
+  {
+    "model": "governance.committeemember",
+    "pk": 53,
+    "fields": {
+      "name": "Mr. Shailendra Jadon",
+      "designation": "Executive Member",
+      "committee_category": 1,
+      "bio": "Executive member of Gwalior District Football Association.",
+      "photo": "",
+      "photo_url": "",
+      "contact_email": "",
+      "contact_phone": "",
+      "term_start": "2024",
+      "term_end": "2028",
+      "is_executive_officer": false,
+      "is_active": true,
+      "display_order": 7,
+      "created_at": "2026-10-28T21:45:47.257Z",
+      "updated_at": "2026-10-28T21:45:47.257Z"
+    }
+  },
+  {
+    "model": "governance.committeemember",
+    "pk": 54,
+    "fields": {
+      "name": "Mr. Naveen Shukla",
+      "designation": "Executive Member",
+      "committee_category": 1,
+      "bio": "Executive member of Gwalior District Football Association.",
+      "photo": "",
+      "photo_url": "",
+      "contact_email": "",
+      "contact_phone": "",
+      "term_start": "2024",
+      "term_end": "2028",
+      "is_executive_officer": false,
+      "is_active": true,
+      "display_order": 8,
+      "created_at": "2026-10-28T21:45:47.263Z",
+      "updated_at": "2026-10-28T21:45:47.263Z"
+    }
+  },
+  {
+    "model": "governance.committeemember",
+    "pk": 55,
+    "fields": {
+      "name": "Mr. Shubham Yadav",
+      "designation": "Executive Member",
+      "committee_category": 1,
+      "bio": "Executive member of Gwalior District Football Association.",
+      "photo": "",
+      "photo_url": "",
+      "contact_email": "",
+      "contact_phone": "",
+      "term_start": "2024",
+      "term_end": "2028",
+      "is_executive_officer": false,
+      "is_active": true,
+      "display_order": 9,
+      "created_at": "2026-10-28T21:45:47.266Z",
+      "updated_at": "2026-10-28T21:45:47.266Z"
+    }
+  },
+  {
+    "model": "governance.committeemember",
+    "pk": 56,
+    "fields": {
+      "name": "Ms. Ankita Jadon",
+      "designation": "Executive Member",
+      "committee_category": 1,
+      "bio": "Executive member of Gwalior District Football Association.",
+      "photo": "",
+      "photo_url": "",
+      "contact_email": "",
+      "contact_phone": "",
+      "term_start": "2024",
+      "term_end": "2028",
+      "is_executive_officer": false,
+      "is_active": true,
+      "display_order": 10,
+      "created_at": "2026-10-28T21:45:47.276Z",
+      "updated_at": "2026-10-28T21:45:47.276Z"
+    }
+  },
+  {
+    "model": "governance.committeemember",
+    "pk": 57,
+    "fields": {
+      "name": "Mr. Pradeep Singh",
+      "designation": "Executive Member",
+      "committee_category": 1,
+      "bio": "Executive member of Gwalior District Football Association.",
+      "photo": "",
+      "photo_url": "",
+      "contact_email": "",
+      "contact_phone": "",
+      "term_start": "2024",
+      "term_end": "2028",
+      "is_executive_officer": false,
+      "is_active": true,
+      "display_order": 11,
+      "created_at": "2026-10-28T21:45:47.279Z",
+      "updated_at": "2026-10-28T21:45:47.279Z"
+    }
+  },
+  {
+    "model": "governance.committeemember",
+    "pk": 58,
+    "fields": {
+      "name": "Mr. Rahul Yadav",
+      "designation": "Executive Member",
+      "committee_category": 1,
+      "bio": "Executive member of Gwalior District Football Association.",
+      "photo": "",
+      "photo_url": "",
+      "contact_email": "",
+      "contact_phone": "",
+      "term_start": "2024",
+      "term_end": "2028",
+      "is_executive_officer": false,
+      "is_active": true,
+      "display_order": 12,
+      "created_at": "2026-10-28T21:45:47.285Z",
+      "updated_at": "2026-10-28T21:45:47.285Z"
+    }
+  },
+  {
+    "model": "governance.committeemember",
+    "pk": 59,
+    "fields": {
+      "name": "Ms. Isha Chaudhary",
+      "designation": "Executive Member",
+      "committee_category": 1,
+      "bio": "Executive member of Gwalior District Football Association.",
+      "photo": "",
+      "photo_url": "",
+      "contact_email": "",
+      "contact_phone": "",
+      "term_start": "2024",
+      "term_end": "2028",
+      "is_executive_officer": false,
+      "is_active": true,
+      "display_order": 13,
+      "created_at": "2026-10-28T21:45:47.292Z",
+      "updated_at": "2026-10-28T21:45:47.292Z"
+    }
+  },
+  {
+    "model": "football.venue",
+    "pk": 5,
+    "fields": {
+      "name": "Captain Roop Singh Stadium Football Arena",
+      "city": "Gwalior",
+      "address": "Station Road, Lashkar, Gwalior",
+      "capacity": 12000,
+      "surface_type": "Natural Bermuda Grass",
+      "is_active": true
+    }
+  },
+  {
+    "model": "football.club",
+    "pk": 11,
+    "fields": {
+      "name": "Galav Football Club",
+      "short_name": "Galav FC",
+      "code": "GALAV",
+      "established_year": 2010,
+      "location": "Hazira & Fort Belt, Gwalior",
+      "president_name": "",
+      "secretary_name": "",
+      "contact_email": "",
+      "contact_phone": "",
+      "website_url": "",
+      "logo": "",
+      "logo_url": "/images/galav-fc-parade.jpg",
+      "affiliation_status": "AFFILIATED",
+      "registration_no": "GDFA/CLB/GALAV/2026",
+      "home_venue": 5,
+      "bio": "Official registered member club of GDFA competing in district youth and senior championships.",
+      "is_active": true,
+      "created_at": "2026-10-28T21:45:47.321Z"
+    }
+  },
+  {
+    "model": "football.club",
+    "pk": 12,
+    "fields": {
+      "name": "Birla Nagar Football Club",
+      "short_name": "Birla Nagar FC",
+      "code": "BNFC",
+      "established_year": 2008,
+      "location": "Birla Nagar, Gwalior",
+      "president_name": "",
+      "secretary_name": "",
+      "contact_email": "",
+      "contact_phone": "",
+      "website_url": "",
+      "logo": "",
+      "logo_url": "/images/birla-nagar-fc-parade.jpg",
+      "affiliation_status": "AFFILIATED",
+      "registration_no": "GDFA/CLB/BNFC/2026",
+      "home_venue": 5,
+      "bio": "Motto: 'Play Smart, Play Together'. Affiliated district football club with active youth squad.",
+      "is_active": true,
+      "created_at": "2026-10-28T21:45:47.327Z"
+    }
+  },
+  {
+    "model": "football.club",
+    "pk": 13,
+    "fields": {
+      "name": "MLB Boys Football Club",
+      "short_name": "MLB Boys FC",
+      "code": "MBFC",
+      "established_year": 2012,
+      "location": "Lashkar, Gwalior",
+      "president_name": "",
+      "secretary_name": "",
+      "contact_email": "",
+      "contact_phone": "",
+      "website_url": "",
+      "logo": "",
+      "logo_url": "/images/mlb-boys-fc-parade.jpg",
+      "affiliation_status": "AFFILIATED",
+      "registration_no": "GDFA/CLB/MBFC/2026",
+      "home_venue": 5,
+      "bio": "Motto: 'Strength in Unity'. Active youth and senior squad participating in GDFA championships.",
+      "is_active": true,
+      "created_at": "2026-10-28T21:45:47.332Z"
+    }
+  },
+  {
+    "model": "football.competition",
+    "pk": 5,
+    "fields": {
+      "name": "Gwalior Under-15 Football League 2026",
+      "slug": "gwalior-under-15-football-league-2026-2026",
+      "season": "2026",
+      "category": "YOUTH_U15",
+      "status": "ONGOING",
+      "description": "Official district youth tournament organized jointly by District Football Association Gwalior and Sports & Youth Welfare Department Gwalior from 3rd October to 25th December 2026.",
+      "banner_image": "",
+      "banner_url": "/images/gdfa-u15-league-banner.jpg",
+      "points_for_win": 3,
+      "points_for_draw": 1,
+      "points_for_loss": 0,
+      "is_featured": true,
+      "created_at": "2026-10-28T21:45:47.349Z"
+    }
+  },
+  {
+    "model": "football.competitionentry",
+    "pk": 21,
+    "fields": {
+      "competition": 5,
+      "club": 11,
+      "group_name": ""
+    }
+  },
+  {
+    "model": "football.competitionentry",
+    "pk": 22,
+    "fields": {
+      "competition": 5,
+      "club": 12,
+      "group_name": ""
+    }
+  },
+  {
+    "model": "football.competitionentry",
+    "pk": 23,
+    "fields": {
+      "competition": 5,
+      "club": 13,
+      "group_name": ""
+    }
+  },
+  {
+    "model": "football.match",
+    "pk": 27,
+    "fields": {
+      "competition": 5,
+      "round_name": "Matchday 1",
+      "home_team": 11,
+      "away_team": 12,
+      "venue": 5,
+      "scheduled_at": "2026-10-26T21:45:47.370Z",
+      "home_score": 2,
+      "away_score": 1,
+      "status": "FINALIZED",
+      "is_result_verified": true,
+      "match_report": "Official Opening Match: Galav FC edge Birla Nagar FC in a hard-fought 2-1 contest at Captain Roop Singh Stadium.",
+      "created_at": "2026-10-28T21:45:47.370Z",
+      "updated_at": "2026-10-28T21:45:47.370Z"
+    }
+  },
+  {
+    "model": "football.standing",
+    "pk": 21,
+    "fields": {
+      "competition": 5,
+      "club": 11,
+      "position": 1,
+      "played": 1,
+      "won": 1,
+      "drawn": 0,
+      "lost": 0,
+      "goals_for": 2,
+      "goals_against": 1,
+      "goal_difference": 1,
+      "points": 3,
+      "form": "W",
+      "updated_at": "2026-10-29T14:31:45.670Z"
+    }
+  },
+  {
+    "model": "football.standing",
+    "pk": 22,
+    "fields": {
+      "competition": 5,
+      "club": 13,
+      "position": 2,
+      "played": 0,
+      "won": 0,
+      "drawn": 0,
+      "lost": 0,
+      "goals_for": 0,
+      "goals_against": 0,
+      "goal_difference": 0,
+      "points": 0,
+      "form": "",
+      "updated_at": "2026-10-29T14:31:45.696Z"
+    }
+  },
+  {
+    "model": "football.standing",
+    "pk": 23,
+    "fields": {
+      "competition": 5,
+      "club": 12,
+      "position": 3,
+      "played": 1,
+      "won": 0,
+      "drawn": 0,
+      "lost": 1,
+      "goals_for": 1,
+      "goals_against": 2,
+      "goal_difference": -1,
+      "points": 0,
+      "form": "L",
+      "updated_at": "2026-10-29T14:31:45.696Z"
+    }
+  },
+  {
+    "model": "enquiries.enquiry",
+    "pk": 1,
+    "fields": {
+      "enquiry_type": "CLUB_AFFILIATION",
+      "full_name": "Mahendra Chauhan",
+      "email": "mahendra@morarfc.org",
+      "phone": "+91 98260 12345",
+      "club_or_organization": "Morar United FC",
+      "subject": "Application for Club Affiliation 2026",
+      "message": "Our club has maintained active youth squads for 3 years and wishes to apply for formal GDFA affiliation.",
+      "status": "PENDING",
+      "admin_notes": "",
+      "ip_address": null,
+      "created_at": "2026-10-28T20:23:24.270Z",
+      "updated_at": "2026-10-28T20:23:24.270Z"
+    }
+  },
+  {
+    "model": "enquiries.enquiry",
+    "pk": 2,
+    "fields": {
+      "enquiry_type": "TRIALS_REGISTRATION",
+      "full_name": "Sunita Mishra",
+      "email": "sunita.mishra@gmail.com",
+      "phone": "+91 94250 99881",
+      "club_or_organization": "St. Paul School Gwalior",
+      "subject": "Under-15 District Trials Registration for Son",
+      "message": "Requesting registration slot for my son (DOB 14/05/2011) for the upcoming district talent hunt trials.",
+      "status": "REVIEWED",
+      "admin_notes": "",
+      "ip_address": null,
+      "created_at": "2026-10-28T20:23:24.274Z",
+      "updated_at": "2026-10-28T20:23:24.274Z"
+    }
+  },
+  {
+    "model": "enquiries.enquiry",
+    "pk": 3,
+    "fields": {
+      "enquiry_type": "GENERAL_CONTACT",
+      "full_name": "Deepak Verma",
+      "email": "deepak.verma@sportsmp.in",
+      "phone": "+91 751 223344",
+      "club_or_organization": "Madhya Pradesh Sports Directorate",
+      "subject": "Inter-District Match Coordination",
+      "message": "Requesting confirmation regarding match dates at Captain Roop Singh Stadium.",
+      "status": "RESOLVED",
+      "admin_notes": "",
+      "ip_address": null,
+      "created_at": "2026-10-28T20:23:24.280Z",
+      "updated_at": "2026-10-28T20:23:24.280Z"
+    }
+  },
+  {
+    "model": "enquiries.enquiry",
+    "pk": 5,
+    "fields": {
+      "enquiry_type": "GENERAL_CONTACT",
+      "full_name": "Aditya Ahamana",
+      "email": "adityaahamanaa@gmail.com",
+      "phone": "09302196964",
+      "club_or_organization": "",
+      "subject": "mm",
+      "message": "bb",
+      "status": "RESOLVED",
+      "admin_notes": "",
+      "ip_address": "127.0.0.1",
+      "created_at": "2026-10-29T01:26:05.206Z",
+      "updated_at": "2026-10-29T01:26:24.369Z"
+    }
+  },
+  {
+    "model": "enquiries.enquiry",
+    "pk": 6,
+    "fields": {
+      "enquiry_type": "TRIALS_REGISTRATION",
+      "full_name": "Aman Sharma",
+      "email": "aman.sharma@example.com",
+      "phone": "+91 98930 11223",
+      "club_or_organization": "Gwalior Tigers Academy",
+      "subject": "Under-15 District Trials Registration",
+      "message": "Date of birth: 14/08/2011. Position: Central Midfielder.",
+      "status": "PENDING",
+      "admin_notes": "",
+      "ip_address": "127.0.0.1",
+      "created_at": "2026-10-29T18:02:23.632Z",
+      "updated_at": "2026-10-29T18:02:23.632Z"
+    }
+  },
+  {
+    "model": "authtoken.token",
+    "pk": "d246c7a4cbbf620b8ce85aaa0ed10f0c79383e39",
+    "fields": {
+      "user": [
+        "admin@gwaliorfootball.org"
+      ],
+      "created": "2026-10-28T20:47:15.501Z"
+    }
   }
-},
-{
-  "model": "core.user",
-  "fields": {
-    "password": "pbkdf2_sha256$870000$T8EbaGurjSyvf0QANI2yJ6$9UZboHl0Xfeo7auYZEkvB7CHFGYeJ+QM/gouyOOYtfc=",
-    "last_login": null,
-    "is_superuser": false,
-    "username": "content_editor",
-    "first_name": "",
-    "last_name": "",
-    "is_staff": true,
-    "date_joined": "2026-10-28T20:23:22.268Z",
-    "email": "editor@gwaliorfootball.org",
-    "role": "CONTENT_EDITOR",
-    "phone_number": "",
-    "department": "Media Bureau",
-    "is_active": true,
-    "created_at": "2026-10-28T20:23:22.268Z",
-    "updated_at": "2026-10-28T21:45:46.470Z",
-    "groups": [],
-    "user_permissions": []
-  }
-},
-{
-  "model": "core.user",
-  "fields": {
-    "password": "pbkdf2_sha256$870000$UiAxIwgmXO6crBNV3OvNdL$bK4mpTBSMBzfc2ad+gYeu2s1qOQlV9JwyaQsqVuvEuk=",
-    "last_login": null,
-    "is_superuser": false,
-    "username": "comp_manager",
-    "first_name": "",
-    "last_name": "",
-    "is_staff": true,
-    "date_joined": "2026-10-28T20:23:22.645Z",
-    "email": "competitions@gwaliorfootball.org",
-    "role": "COMPETITION_MANAGER",
-    "phone_number": "",
-    "department": "Competitions Dept",
-    "is_active": true,
-    "created_at": "2026-10-28T20:23:22.645Z",
-    "updated_at": "2026-10-28T21:45:46.812Z",
-    "groups": [],
-    "user_permissions": []
-  }
-},
-{
-  "model": "core.user",
-  "fields": {
-    "password": "pbkdf2_sha256$870000$VIAfkqp8M1vmyIYgjYOWMO$S3snLilvyadiidZhZZhiM6TTxMSbRH42GgILh1APjg4=",
-    "last_login": null,
-    "is_superuser": false,
-    "username": "committee_lead",
-    "first_name": "",
-    "last_name": "",
-    "is_staff": true,
-    "date_joined": "2026-10-28T20:23:23.053Z",
-    "email": "governance@gwaliorfootball.org",
-    "role": "COMMITTEE_MANAGER",
-    "phone_number": "",
-    "department": "Governance Board",
-    "is_active": true,
-    "created_at": "2026-10-28T20:23:23.053Z",
-    "updated_at": "2026-10-28T21:38:13.346Z",
-    "groups": [],
-    "user_permissions": []
-  }
-},
-{
-  "model": "core.user",
-  "fields": {
-    "password": "pbkdf2_sha256$870000$pKxBTBB2SlUBdGqTvCSdJG$sxTS6q7WRugsTKXde8olBKfbAU6inFQAsxqrlZTjIDI=",
-    "last_login": null,
-    "is_superuser": false,
-    "username": "compliance_auditor",
-    "first_name": "",
-    "last_name": "",
-    "is_staff": true,
-    "date_joined": "2026-10-28T20:23:23.449Z",
-    "email": "auditor@gwaliorfootball.org",
-    "role": "AUDITOR",
-    "phone_number": "",
-    "department": "Internal Audit",
-    "is_active": true,
-    "created_at": "2026-10-28T20:23:23.449Z",
-    "updated_at": "2026-10-28T20:23:23.851Z",
-    "groups": [],
-    "user_permissions": []
-  }
-},
-{
-  "model": "core.user",
-  "fields": {
-    "password": "pbkdf2_sha256$870000$97MVkbNA3ypQZAoAw1bWfH$cYXGSahpAz/kCyS2i66vJN548EUpccvr5Z0FbikxAYk=",
-    "last_login": null,
-    "is_superuser": false,
-    "username": "former_staff",
-    "first_name": "",
-    "last_name": "",
-    "is_staff": false,
-    "date_joined": "2026-10-28T20:45:19.418Z",
-    "email": "inactive_staff@gwaliorfootball.org",
-    "role": "AUDITOR",
-    "phone_number": "",
-    "department": "Former Records",
-    "is_active": false,
-    "created_at": "2026-10-28T20:45:19.418Z",
-    "updated_at": "2026-10-28T21:45:47.158Z",
-    "groups": [],
-    "user_permissions": []
-  }
-},
-{
-  "model": "core.sitesetting",
-  "pk": 1,
-  "fields": {
-    "association_name": "Gwalior District Football Association",
-    "abbreviation": "GDFA",
-    "tagline": "Developing Grassroots, Youth & District Football Excellence in Gwalior",
-    "established_year": 1952,
-    "registration_no": "5591/06/2010",
-    "affiliated_to": "Madhya Pradesh Football Association (MPFA) & All India Football Federation (AIFF)",
-    "email": "",
-    "phone": "",
-    "emergency_contact": "+91 94251 88990",
-    "office_address": "",
-    "office_hours": "Monday – Saturday: 10:00 AM – 06:00 PM IST",
-    "facebook_url": "https://facebook.com/gdfagwalior",
-    "twitter_url": "https://twitter.com/gdfagwalior",
-    "instagram_url": "https://instagram.com/gdfagwalior",
-    "youtube_url": "https://youtube.com/@gdfagwalior",
-    "announcement_ticker": "Official: Gwalior Under-15 Football League 2026 underway at Captain Roop Singh Stadium. Congratulations to participating affiliated clubs on the opening parade.",
-    "ticker_active": true,
-    "president_message": "On behalf of the Gwalior District Football Association, I warmly welcome all players, coaches, referees, club officials and supporters to our official portal. Our mission is clear: to establish a modern, transparent and merit-driven football ecosystem in Gwalior that empowers players from grassroots to state and national honours.",
-    "secretary_message": "GDFA is revitalizing district-wide football competitions with digital fixture management, certified coaching clinics, and structured school leagues. We invite all clubs, educational institutions, and football enthusiasts to actively participate in the football movement in historic Gwalior.",
-    "updated_at": "2026-10-29T01:21:50.272Z"
-  }
-},
-{
-  "model": "content.heroslide",
-  "pk": 17,
-  "fields": {
-    "title": "Gwalior Under-15 Football League 2026",
-    "subtitle": "Official tournament stage backdrop organized by GDFA & Sports and Youth Welfare Department Gwalior.",
-    "cta_text": "Explore Competitions",
-    "cta_url": "/competitions",
-    "image": "",
-    "image_url": "/images/gdfa-u15-league-banner.jpg",
-    "display_order": 1,
-    "is_active": true,
-    "created_at": "2026-10-28T23:10:29.776Z"
-  }
-},
-{
-  "model": "content.heroslide",
-  "pk": 18,
-  "fields": {
-    "title": "GDFA Official Crest Flag March",
-    "subtitle": "Youth footballers carrying the official association crest flag across the stadium pitch.",
-    "cta_text": "Match Centre & Scores",
-    "cta_url": "/matches",
-    "image": "",
-    "image_url": "/images/gdfa-flag-parade.jpg",
-    "display_order": 2,
-    "is_active": true,
-    "created_at": "2026-10-28T23:10:29.781Z"
-  }
-},
-{
-  "model": "content.heroslide",
-  "pk": 19,
-  "fields": {
-    "title": "Participating Teams Grand Assembly",
-    "subtitle": "All affiliated club squads assembled on stadium turf during official tournament declarations.",
-    "cta_text": "Explore All Clubs",
-    "cta_url": "/clubs",
-    "image": "",
-    "image_url": "/images/gdfa-stadium-opening-ceremony.jpg",
-    "display_order": 3,
-    "is_active": true,
-    "created_at": "2026-10-28T23:10:29.787Z"
-  }
-},
-{
-  "model": "content.heroslide",
-  "pk": 20,
-  "fields": {
-    "title": "Official Trophy & Match Ball Stand",
-    "subtitle": "Official tournament match ball and trophy presentation podium stand.",
-    "cta_text": "Competition Rules",
-    "cta_url": "/competitions",
-    "image": "",
-    "image_url": "/images/gdfa-u15-league-podium.jpg",
-    "display_order": 4,
-    "is_active": true,
-    "created_at": "2026-10-28T23:10:29.794Z"
-  }
-},
-{
-  "model": "content.heroslide",
-  "pk": 21,
-  "fields": {
-    "title": "Galav Football Club Youth Parade",
-    "subtitle": "Galav FC youth squad parading proudly with their golden lion standard.",
-    "cta_text": "Club Details",
-    "cta_url": "/clubs",
-    "image": "",
-    "image_url": "/images/galav-fc-parade.jpg",
-    "display_order": 5,
-    "is_active": true,
-    "created_at": "2026-10-28T23:10:29.800Z"
-  }
-},
-{
-  "model": "content.heroslide",
-  "pk": 22,
-  "fields": {
-    "title": "Birla Nagar FC - Play Smart, Play Together",
-    "subtitle": "Birla Nagar FC contingent led by team captain bearing the golden eagle banner.",
-    "cta_text": "Club Details",
-    "cta_url": "/clubs",
-    "image": "",
-    "image_url": "/images/birla-nagar-fc-parade.jpg",
-    "display_order": 6,
-    "is_active": true,
-    "created_at": "2026-10-28T23:10:29.805Z"
-  }
-},
-{
-  "model": "content.heroslide",
-  "pk": 23,
-  "fields": {
-    "title": "MLB Boys FC - Strength in Unity",
-    "subtitle": "MLB Boys Football Club squad marching in disciplined team formation.",
-    "cta_text": "Club Details",
-    "cta_url": "/clubs",
-    "image": "",
-    "image_url": "/images/mlb-boys-fc-parade.jpg",
-    "display_order": 7,
-    "is_active": true,
-    "created_at": "2026-10-28T23:10:29.811Z"
-  }
-},
-{
-  "model": "content.heroslide",
-  "pk": 24,
-  "fields": {
-    "title": "Under-15 Match Action & Ball Control",
-    "subtitle": "Dynamic match moment capturing youth footballer #8 controlling play under pressure.",
-    "cta_text": "Match Results",
-    "cta_url": "/matches",
-    "image": "",
-    "image_url": "/images/gdfa-youth-action-player.jpg",
-    "display_order": 8,
-    "is_active": true,
-    "created_at": "2026-10-28T23:10:29.817Z"
-  }
-},
-{
-  "model": "content.newscategory",
-  "pk": 5,
-  "fields": {
-    "name": "Tournament Updates",
-    "slug": "tournament-updates",
-    "description": ""
-  }
-},
-{
-  "model": "content.newsarticle",
-  "pk": 8,
-  "fields": {
-    "title": "Gwalior Under-15 Football League 2026 Officially Inaugurated",
-    "slug": "gwalior-under-15-football-league-2026-inaugurated",
-    "summary": "District Football Association Gwalior and Sports & Youth Welfare Department officially launched the U-15 championship featuring affiliated district clubs.",
-    "content": "<p>The <strong>Gwalior Under-15 Football League 2026</strong> was officially inaugurated amidst grand celebrations at Captain Roop Singh Stadium.</p>\n<p>Jointly organized by the District Football Association Gwalior (GDFA) and the Sports and Youth Welfare Department Gwalior, the tournament runs from 3rd October to 25th December 2026.</p>\n<p>Affiliated district clubs including Galav FC, Birla Nagar FC, and MLB Boys FC participated in the ceremonial parade carrying their club flags and the official GDFA banner.</p>",
-    "category": 5,
-    "cover_image": "",
-    "cover_image_url": "/images/gdfa-u15-league-banner.jpg",
-    "author_name": "GDFA Media Bureau",
-    "status": "PUBLISHED",
-    "is_featured": true,
-    "views_count": 2,
-    "published_at": "2026-10-27T21:45:47.370Z",
-    "seo_title": "Gwalior Under-15 Football League 2026 Officially Inaugurated",
-    "seo_description": "District Football Association Gwalior and Sports & Youth Welfare Department officially launched the U-15 championship featuring affiliated district clubs.",
-    "created_at": "2026-10-28T21:45:47.410Z",
-    "updated_at": "2026-10-28T21:45:47.410Z",
-    "tags": []
-  }
-},
-{
-  "model": "content.galleryalbum",
-  "pk": 5,
-  "fields": {
-    "title": "Gwalior Under-15 Football League 2026 — Opening Ceremony & Parade",
-    "slug": "gwalior-u15-league-2026-opening-ceremony",
-    "category": "LEAGUES",
-    "description": "Moments from the official opening ceremony, club parade, trophy presentation, and march past.",
-    "cover_image": "",
-    "cover_image_url": "/images/gdfa-u15-league-banner.jpg",
-    "event_date": "2026-10-25",
-    "created_at": "2026-10-28T21:45:47.424Z"
-  }
-},
-{
-  "model": "content.mediaasset",
-  "pk": 14,
-  "fields": {
-    "album": 5,
-    "title": "Gwalior U-15 Football League 2026 Official Stage Backdrop",
-    "caption": "Organized by District Football Association Gwalior & Sports and Youth Welfare Department",
-    "asset_type": "IMAGE",
-    "file": "",
-    "file_url": "/images/gdfa-u15-league-banner.jpg",
-    "video_url": "",
-    "display_order": 1,
-    "created_at": "2026-10-28T21:45:47.429Z"
-  }
-},
-{
-  "model": "content.mediaasset",
-  "pk": 15,
-  "fields": {
-    "album": 5,
-    "title": "GDFA Flag March Past by Youth Squad",
-    "caption": "Footballers carrying the official Gwalior District Football Association flag across the pitch",
-    "asset_type": "IMAGE",
-    "file": "",
-    "file_url": "/images/gdfa-flag-parade.jpg",
-    "video_url": "",
-    "display_order": 2,
-    "created_at": "2026-10-28T21:45:47.435Z"
-  }
-},
-{
-  "model": "content.mediaasset",
-  "pk": 16,
-  "fields": {
-    "album": 5,
-    "title": "Participating Teams Grand Assembly on Stadium Turf",
-    "caption": "Affiliated club squads assembled during the opening ceremony",
-    "asset_type": "IMAGE",
-    "file": "",
-    "file_url": "/images/gdfa-stadium-opening-ceremony.jpg",
-    "video_url": "",
-    "display_order": 3,
-    "created_at": "2026-10-28T21:45:47.441Z"
-  }
-},
-{
-  "model": "content.mediaasset",
-  "pk": 17,
-  "fields": {
-    "album": 5,
-    "title": "Official U-15 League Trophy and Match Ball Stand",
-    "caption": "Official trophy and match ball presentation podium",
-    "asset_type": "IMAGE",
-    "file": "",
-    "file_url": "/images/gdfa-u15-league-podium.jpg",
-    "video_url": "",
-    "display_order": 4,
-    "created_at": "2026-10-28T21:45:47.446Z"
-  }
-},
-{
-  "model": "content.mediaasset",
-  "pk": 18,
-  "fields": {
-    "album": 5,
-    "title": "Galav FC Youth Squad Parade",
-    "caption": "Galav Football Club marching with their club banner and squad members",
-    "asset_type": "IMAGE",
-    "file": "",
-    "file_url": "/images/galav-fc-parade.jpg",
-    "video_url": "",
-    "display_order": 5,
-    "created_at": "2026-10-28T21:45:47.446Z"
-  }
-},
-{
-  "model": "content.mediaasset",
-  "pk": 19,
-  "fields": {
-    "album": 5,
-    "title": "Birla Nagar FC Parade — Play Smart, Play Together",
-    "caption": "Birla Nagar Football Club contingent led by team captain bearing the golden eagle flag",
-    "asset_type": "IMAGE",
-    "file": "",
-    "file_url": "/images/birla-nagar-fc-parade.jpg",
-    "video_url": "",
-    "display_order": 6,
-    "created_at": "2026-10-28T21:45:47.459Z"
-  }
-},
-{
-  "model": "content.mediaasset",
-  "pk": 20,
-  "fields": {
-    "album": 5,
-    "title": "MLB Boys FC March Past — Strength in Unity",
-    "caption": "MLB Boys Football Club youth squad marching in team formation",
-    "asset_type": "IMAGE",
-    "file": "",
-    "file_url": "/images/mlb-boys-fc-parade.jpg",
-    "video_url": "",
-    "display_order": 7,
-    "created_at": "2026-10-28T21:45:47.463Z"
-  }
-},
-{
-  "model": "content.mediaasset",
-  "pk": 21,
-  "fields": {
-    "album": 5,
-    "title": "Youth Player In Action — Precision Ball Control",
-    "caption": "Match moment capturing youth footballer #8 controlling play under pressure",
-    "asset_type": "IMAGE",
-    "file": "",
-    "file_url": "/images/gdfa-youth-action-player.jpg",
-    "video_url": "",
-    "display_order": 8,
-    "created_at": "2026-10-28T21:45:47.463Z"
-  }
-},
-{
-  "model": "content.document",
-  "pk": 8,
-  "fields": {
-    "title": "Gwalior Under-15 Football League Regulations 2026",
-    "slug": "gwalior-u15-league-regulations-2026",
-    "category": "REGULATION",
-    "description": "Official tournament regulations, player eligibility guidelines, and fair play code.",
-    "file": "",
-    "file_url": "https://www.the-aiff.com/media/uploads/2023/07/AIFF-Constitution-2023.pdf",
-    "file_size": "1.4 MB",
-    "issue_date": "2026-10-23",
-    "version": "1.0",
-    "is_archived": false,
-    "created_at": "2026-10-28T21:45:47.483Z"
-  }
-},
-{
-  "model": "content.staticpage",
-  "pk": 1,
-  "fields": {
-    "slug": "about-gdfa",
-    "title": "About Gwalior District Football Association",
-    "subtitle": "The Governing Body for Football in Gwalior District, Madhya Pradesh",
-    "content": "<h2>Historical Overview</h2>\n<p>Established in 1952, the <strong>Gwalior District Football Association (GDFA)</strong> is the official recognized governing body for football across Gwalior district, working in direct affiliation with the Madhya Pradesh Football Association (MPFA) and the All India Football Federation (AIFF).</p>\n<p>Over seven decades, GDFA has organized premier tournaments including the historic Captain Roop Singh Gold Cup, the Scindia Memorial Trophy, and annual district leagues, fostering generations of talented footballers representing Madhya Pradesh.</p>\n<h2>Vision & Mission</h2>\n<ul>\n  <li><strong>Grassroots Development:</strong> Build structured youth pipelines across schools and municipal wards.</li>\n  <li><strong>Club Governance:</strong> Ensure affiliated clubs maintain formal charters and safe training standards.</li>\n  <li><strong>Technical Education:</strong> Coordinate coaching and referee qualification seminars.</li>\n  <li><strong>Inclusive Football:</strong> Expand youth participation and promote football accessibility across Gwalior.</li>\n</ul>",
-    "meta_description": "Official history, vision, and mission of Gwalior District Football Association (GDFA).",
-    "updated_at": "2026-10-28T21:45:47.174Z"
-  }
-},
-{
-  "model": "content.staticpage",
-  "pk": 2,
-  "fields": {
-    "slug": "constitution",
-    "title": "GDFA Constitution & Bylaws",
-    "subtitle": "Governing Framework, Affiliation Policies and Code of Ethics",
-    "content": "<h2>Preamble & Regulatory Authority</h2>\n<p>The Gwalior District Football Association operates under its registered constitution in accordance with the Madhya Pradesh Societies Registration Act and the directives of the Madhya Pradesh Football Association (MPFA) and All India Football Federation (AIFF).</p>\n<h2>Key Constitutional Tenets</h2>\n<ul>\n  <li><strong>General Body:</strong> Composed of accredited representatives of affiliated district clubs and elected executive officers.</li>\n  <li><strong>Term of Office:</strong> Executive Committee holds a four-year tenure through democratic secret ballot election.</li>\n  <li><strong>Disciplinary & Fair Play Code:</strong> Zero-tolerance against age-fraud, match manipulation, and unsporting conduct.</li>\n  <li><strong>Player Registration:</strong> Centralized district registration adhering to AIFF CRS guidelines.</li>\n</ul>",
-    "meta_description": "GDFA constitution, administrative regulations, and player registration code.",
-    "updated_at": "2026-10-28T21:45:47.178Z"
-  }
-},
-{
-  "model": "content.staticpage",
-  "pk": 3,
-  "fields": {
-    "slug": "privacy-policy",
-    "title": "GDFA Privacy & Data Protection Policy",
-    "subtitle": "Commitment to Transparency, Security and Lawful Data Processing",
-    "content": "<p>The Gwalior District Football Association respects individual privacy. This portal processes data strictly for tournament administration, referee/coach certification, player verification, and public enquiries.</p>\n<p>Personal phone numbers and sensitive identification records of youth players are never published publicly. Contact our secretariat at <em>contact@gwaliorfootball.org</em>.</p>",
-    "meta_description": "Privacy policy for GDFA digital management portal.",
-    "updated_at": "2026-10-28T21:45:47.186Z"
-  }
-},
-{
-  "model": "content.staticpage",
-  "pk": 4,
-  "fields": {
-    "slug": "terms",
-    "title": "Terms & Conditions of Portal Use",
-    "subtitle": "Official Guidelines for Visitors, Clubs, Media and Registered Users",
-    "content": "<p>All tournament statistics, fixture schedules, circulars, and visual assets published on this website are the intellectual property of the Gwalior District Football Association.</p>\n<p>Official match scores published with finalized verification status are legally binding for district league standings. Any unauthorized scraping or reproduction without attribution is prohibited.</p>",
-    "meta_description": "GDFA official portal terms of use.",
-    "updated_at": "2026-10-28T21:45:47.191Z"
-  }
-},
-{
-  "model": "governance.committeecategory",
-  "pk": 1,
-  "fields": {
-    "name": "Executive Committee",
-    "slug": "executive-committee",
-    "description": "",
-    "display_order": 1
-  }
-},
-{
-  "model": "governance.committeemember",
-  "pk": 47,
-  "fields": {
-    "name": "Mr. Jyoditya Bhadoriya",
-    "designation": "President",
-    "committee_category": 1,
-    "bio": "President of Gwalior District Football Association.",
-    "photo": "",
-    "photo_url": "",
-    "contact_email": "",
-    "contact_phone": "",
-    "term_start": "2024",
-    "term_end": "2028",
-    "is_executive_officer": true,
-    "is_active": true,
-    "display_order": 1,
-    "created_at": "2026-10-28T21:45:47.220Z",
-    "updated_at": "2026-10-28T21:45:47.220Z"
-  }
-},
-{
-  "model": "governance.committeemember",
-  "pk": 48,
-  "fields": {
-    "name": "Mr. Vinay Kadam",
-    "designation": "Secretary",
-    "committee_category": 1,
-    "bio": "Secretary of Gwalior District Football Association.",
-    "photo": "",
-    "photo_url": "",
-    "contact_email": "",
-    "contact_phone": "",
-    "term_start": "2024",
-    "term_end": "2028",
-    "is_executive_officer": true,
-    "is_active": true,
-    "display_order": 2,
-    "created_at": "2026-10-28T21:45:47.228Z",
-    "updated_at": "2026-10-28T21:45:47.228Z"
-  }
-},
-{
-  "model": "governance.committeemember",
-  "pk": 49,
-  "fields": {
-    "name": "Mr. Rajendra Pal",
-    "designation": "Vice President",
-    "committee_category": 1,
-    "bio": "Vice President of Gwalior District Football Association.",
-    "photo": "",
-    "photo_url": "",
-    "contact_email": "",
-    "contact_phone": "",
-    "term_start": "2024",
-    "term_end": "2028",
-    "is_executive_officer": true,
-    "is_active": true,
-    "display_order": 3,
-    "created_at": "2026-10-28T21:45:47.231Z",
-    "updated_at": "2026-10-28T21:45:47.231Z"
-  }
-},
-{
-  "model": "governance.committeemember",
-  "pk": 50,
-  "fields": {
-    "name": "Ms. Chandrani Kotiya",
-    "designation": "Vice President",
-    "committee_category": 1,
-    "bio": "Vice President of Gwalior District Football Association.",
-    "photo": "",
-    "photo_url": "",
-    "contact_email": "",
-    "contact_phone": "",
-    "term_start": "2024",
-    "term_end": "2028",
-    "is_executive_officer": true,
-    "is_active": true,
-    "display_order": 4,
-    "created_at": "2026-10-28T21:45:47.240Z",
-    "updated_at": "2026-10-28T21:45:47.240Z"
-  }
-},
-{
-  "model": "governance.committeemember",
-  "pk": 51,
-  "fields": {
-    "name": "Mr. Gajendra Tiwari",
-    "designation": "Treasurer",
-    "committee_category": 1,
-    "bio": "Treasurer of Gwalior District Football Association.",
-    "photo": "",
-    "photo_url": "",
-    "contact_email": "",
-    "contact_phone": "",
-    "term_start": "2024",
-    "term_end": "2028",
-    "is_executive_officer": true,
-    "is_active": true,
-    "display_order": 5,
-    "created_at": "2026-10-28T21:45:47.245Z",
-    "updated_at": "2026-10-28T21:45:47.246Z"
-  }
-},
-{
-  "model": "governance.committeemember",
-  "pk": 52,
-  "fields": {
-    "name": "Mr. Uday Singh Rajawat",
-    "designation": "Executive Member",
-    "committee_category": 1,
-    "bio": "Executive member of Gwalior District Football Association.",
-    "photo": "",
-    "photo_url": "",
-    "contact_email": "",
-    "contact_phone": "",
-    "term_start": "2024",
-    "term_end": "2028",
-    "is_executive_officer": false,
-    "is_active": true,
-    "display_order": 6,
-    "created_at": "2026-10-28T21:45:47.246Z",
-    "updated_at": "2026-10-28T21:45:47.246Z"
-  }
-},
-{
-  "model": "governance.committeemember",
-  "pk": 53,
-  "fields": {
-    "name": "Mr. Shailendra Jadon",
-    "designation": "Executive Member",
-    "committee_category": 1,
-    "bio": "Executive member of Gwalior District Football Association.",
-    "photo": "",
-    "photo_url": "",
-    "contact_email": "",
-    "contact_phone": "",
-    "term_start": "2024",
-    "term_end": "2028",
-    "is_executive_officer": false,
-    "is_active": true,
-    "display_order": 7,
-    "created_at": "2026-10-28T21:45:47.257Z",
-    "updated_at": "2026-10-28T21:45:47.257Z"
-  }
-},
-{
-  "model": "governance.committeemember",
-  "pk": 54,
-  "fields": {
-    "name": "Mr. Naveen Shukla",
-    "designation": "Executive Member",
-    "committee_category": 1,
-    "bio": "Executive member of Gwalior District Football Association.",
-    "photo": "",
-    "photo_url": "",
-    "contact_email": "",
-    "contact_phone": "",
-    "term_start": "2024",
-    "term_end": "2028",
-    "is_executive_officer": false,
-    "is_active": true,
-    "display_order": 8,
-    "created_at": "2026-10-28T21:45:47.263Z",
-    "updated_at": "2026-10-28T21:45:47.263Z"
-  }
-},
-{
-  "model": "governance.committeemember",
-  "pk": 55,
-  "fields": {
-    "name": "Mr. Shubham Yadav",
-    "designation": "Executive Member",
-    "committee_category": 1,
-    "bio": "Executive member of Gwalior District Football Association.",
-    "photo": "",
-    "photo_url": "",
-    "contact_email": "",
-    "contact_phone": "",
-    "term_start": "2024",
-    "term_end": "2028",
-    "is_executive_officer": false,
-    "is_active": true,
-    "display_order": 9,
-    "created_at": "2026-10-28T21:45:47.266Z",
-    "updated_at": "2026-10-28T21:45:47.266Z"
-  }
-},
-{
-  "model": "governance.committeemember",
-  "pk": 56,
-  "fields": {
-    "name": "Ms. Ankita Jadon",
-    "designation": "Executive Member",
-    "committee_category": 1,
-    "bio": "Executive member of Gwalior District Football Association.",
-    "photo": "",
-    "photo_url": "",
-    "contact_email": "",
-    "contact_phone": "",
-    "term_start": "2024",
-    "term_end": "2028",
-    "is_executive_officer": false,
-    "is_active": true,
-    "display_order": 10,
-    "created_at": "2026-10-28T21:45:47.276Z",
-    "updated_at": "2026-10-28T21:45:47.276Z"
-  }
-},
-{
-  "model": "governance.committeemember",
-  "pk": 57,
-  "fields": {
-    "name": "Mr. Pradeep Singh",
-    "designation": "Executive Member",
-    "committee_category": 1,
-    "bio": "Executive member of Gwalior District Football Association.",
-    "photo": "",
-    "photo_url": "",
-    "contact_email": "",
-    "contact_phone": "",
-    "term_start": "2024",
-    "term_end": "2028",
-    "is_executive_officer": false,
-    "is_active": true,
-    "display_order": 11,
-    "created_at": "2026-10-28T21:45:47.279Z",
-    "updated_at": "2026-10-28T21:45:47.279Z"
-  }
-},
-{
-  "model": "governance.committeemember",
-  "pk": 58,
-  "fields": {
-    "name": "Mr. Rahul Yadav",
-    "designation": "Executive Member",
-    "committee_category": 1,
-    "bio": "Executive member of Gwalior District Football Association.",
-    "photo": "",
-    "photo_url": "",
-    "contact_email": "",
-    "contact_phone": "",
-    "term_start": "2024",
-    "term_end": "2028",
-    "is_executive_officer": false,
-    "is_active": true,
-    "display_order": 12,
-    "created_at": "2026-10-28T21:45:47.285Z",
-    "updated_at": "2026-10-28T21:45:47.285Z"
-  }
-},
-{
-  "model": "governance.committeemember",
-  "pk": 59,
-  "fields": {
-    "name": "Ms. Isha Chaudhary",
-    "designation": "Executive Member",
-    "committee_category": 1,
-    "bio": "Executive member of Gwalior District Football Association.",
-    "photo": "",
-    "photo_url": "",
-    "contact_email": "",
-    "contact_phone": "",
-    "term_start": "2024",
-    "term_end": "2028",
-    "is_executive_officer": false,
-    "is_active": true,
-    "display_order": 13,
-    "created_at": "2026-10-28T21:45:47.292Z",
-    "updated_at": "2026-10-28T21:45:47.292Z"
-  }
-},
-{
-  "model": "football.venue",
-  "pk": 5,
-  "fields": {
-    "name": "Captain Roop Singh Stadium Football Arena",
-    "city": "Gwalior",
-    "address": "Station Road, Lashkar, Gwalior",
-    "capacity": 12000,
-    "surface_type": "Natural Bermuda Grass",
-    "is_active": true
-  }
-},
-{
-  "model": "football.club",
-  "pk": 11,
-  "fields": {
-    "name": "Galav Football Club",
-    "short_name": "Galav FC",
-    "code": "GALAV",
-    "established_year": 2010,
-    "location": "Hazira & Fort Belt, Gwalior",
-    "president_name": "",
-    "secretary_name": "",
-    "contact_email": "",
-    "contact_phone": "",
-    "website_url": "",
-    "logo": "",
-    "logo_url": "/images/galav-fc-parade.jpg",
-    "affiliation_status": "AFFILIATED",
-    "registration_no": "GDFA/CLB/GALAV/2026",
-    "home_venue": 5,
-    "bio": "Official registered member club of GDFA competing in district youth and senior championships.",
-    "is_active": true,
-    "created_at": "2026-10-28T21:45:47.321Z"
-  }
-},
-{
-  "model": "football.club",
-  "pk": 12,
-  "fields": {
-    "name": "Birla Nagar Football Club",
-    "short_name": "Birla Nagar FC",
-    "code": "BNFC",
-    "established_year": 2008,
-    "location": "Birla Nagar, Gwalior",
-    "president_name": "",
-    "secretary_name": "",
-    "contact_email": "",
-    "contact_phone": "",
-    "website_url": "",
-    "logo": "",
-    "logo_url": "/images/birla-nagar-fc-parade.jpg",
-    "affiliation_status": "AFFILIATED",
-    "registration_no": "GDFA/CLB/BNFC/2026",
-    "home_venue": 5,
-    "bio": "Motto: 'Play Smart, Play Together'. Affiliated district football club with active youth squad.",
-    "is_active": true,
-    "created_at": "2026-10-28T21:45:47.327Z"
-  }
-},
-{
-  "model": "football.club",
-  "pk": 13,
-  "fields": {
-    "name": "MLB Boys Football Club",
-    "short_name": "MLB Boys FC",
-    "code": "MBFC",
-    "established_year": 2012,
-    "location": "Lashkar, Gwalior",
-    "president_name": "",
-    "secretary_name": "",
-    "contact_email": "",
-    "contact_phone": "",
-    "website_url": "",
-    "logo": "",
-    "logo_url": "/images/mlb-boys-fc-parade.jpg",
-    "affiliation_status": "AFFILIATED",
-    "registration_no": "GDFA/CLB/MBFC/2026",
-    "home_venue": 5,
-    "bio": "Motto: 'Strength in Unity'. Active youth and senior squad participating in GDFA championships.",
-    "is_active": true,
-    "created_at": "2026-10-28T21:45:47.332Z"
-  }
-},
-{
-  "model": "football.competition",
-  "pk": 5,
-  "fields": {
-    "name": "Gwalior Under-15 Football League 2026",
-    "slug": "gwalior-under-15-football-league-2026-2026",
-    "season": "2026",
-    "category": "YOUTH_U15",
-    "status": "ONGOING",
-    "description": "Official district youth tournament organized jointly by District Football Association Gwalior and Sports & Youth Welfare Department Gwalior from 3rd October to 25th December 2026.",
-    "banner_image": "",
-    "banner_url": "/images/gdfa-u15-league-banner.jpg",
-    "points_for_win": 3,
-    "points_for_draw": 1,
-    "points_for_loss": 0,
-    "is_featured": true,
-    "created_at": "2026-10-28T21:45:47.349Z"
-  }
-},
-{
-  "model": "football.competitionentry",
-  "pk": 21,
-  "fields": {
-    "competition": 5,
-    "club": 11,
-    "group_name": ""
-  }
-},
-{
-  "model": "football.competitionentry",
-  "pk": 22,
-  "fields": {
-    "competition": 5,
-    "club": 12,
-    "group_name": ""
-  }
-},
-{
-  "model": "football.competitionentry",
-  "pk": 23,
-  "fields": {
-    "competition": 5,
-    "club": 13,
-    "group_name": ""
-  }
-},
-{
-  "model": "football.match",
-  "pk": 27,
-  "fields": {
-    "competition": 5,
-    "round_name": "Matchday 1",
-    "home_team": 11,
-    "away_team": 12,
-    "venue": 5,
-    "scheduled_at": "2026-10-26T21:45:47.370Z",
-    "home_score": 2,
-    "away_score": 1,
-    "status": "FINALIZED",
-    "is_result_verified": true,
-    "match_report": "Official Opening Match: Galav FC edge Birla Nagar FC in a hard-fought 2-1 contest at Captain Roop Singh Stadium.",
-    "created_at": "2026-10-28T21:45:47.370Z",
-    "updated_at": "2026-10-28T21:45:47.370Z"
-  }
-},
-{
-  "model": "football.standing",
-  "pk": 21,
-  "fields": {
-    "competition": 5,
-    "club": 11,
-    "position": 1,
-    "played": 1,
-    "won": 1,
-    "drawn": 0,
-    "lost": 0,
-    "goals_for": 2,
-    "goals_against": 1,
-    "goal_difference": 1,
-    "points": 3,
-    "form": "W",
-    "updated_at": "2026-10-29T14:31:45.670Z"
-  }
-},
-{
-  "model": "football.standing",
-  "pk": 22,
-  "fields": {
-    "competition": 5,
-    "club": 13,
-    "position": 2,
-    "played": 0,
-    "won": 0,
-    "drawn": 0,
-    "lost": 0,
-    "goals_for": 0,
-    "goals_against": 0,
-    "goal_difference": 0,
-    "points": 0,
-    "form": "",
-    "updated_at": "2026-10-29T14:31:45.696Z"
-  }
-},
-{
-  "model": "football.standing",
-  "pk": 23,
-  "fields": {
-    "competition": 5,
-    "club": 12,
-    "position": 3,
-    "played": 1,
-    "won": 0,
-    "drawn": 0,
-    "lost": 1,
-    "goals_for": 1,
-    "goals_against": 2,
-    "goal_difference": -1,
-    "points": 0,
-    "form": "L",
-    "updated_at": "2026-10-29T14:31:45.696Z"
-  }
-},
-{
-  "model": "enquiries.enquiry",
-  "pk": 1,
-  "fields": {
-    "enquiry_type": "CLUB_AFFILIATION",
-    "full_name": "Mahendra Chauhan",
-    "email": "mahendra@morarfc.org",
-    "phone": "+91 98260 12345",
-    "club_or_organization": "Morar United FC",
-    "subject": "Application for Club Affiliation 2026",
-    "message": "Our club has maintained active youth squads for 3 years and wishes to apply for formal GDFA affiliation.",
-    "status": "PENDING",
-    "admin_notes": "",
-    "ip_address": null,
-    "created_at": "2026-10-28T20:23:24.270Z",
-    "updated_at": "2026-10-28T20:23:24.270Z"
-  }
-},
-{
-  "model": "enquiries.enquiry",
-  "pk": 2,
-  "fields": {
-    "enquiry_type": "TRIALS_REGISTRATION",
-    "full_name": "Sunita Mishra",
-    "email": "sunita.mishra@gmail.com",
-    "phone": "+91 94250 99881",
-    "club_or_organization": "St. Paul School Gwalior",
-    "subject": "Under-15 District Trials Registration for Son",
-    "message": "Requesting registration slot for my son (DOB 14/05/2011) for the upcoming district talent hunt trials.",
-    "status": "REVIEWED",
-    "admin_notes": "",
-    "ip_address": null,
-    "created_at": "2026-10-28T20:23:24.274Z",
-    "updated_at": "2026-10-28T20:23:24.274Z"
-  }
-},
-{
-  "model": "enquiries.enquiry",
-  "pk": 3,
-  "fields": {
-    "enquiry_type": "GENERAL_CONTACT",
-    "full_name": "Deepak Verma",
-    "email": "deepak.verma@sportsmp.in",
-    "phone": "+91 751 223344",
-    "club_or_organization": "Madhya Pradesh Sports Directorate",
-    "subject": "Inter-District Match Coordination",
-    "message": "Requesting confirmation regarding match dates at Captain Roop Singh Stadium.",
-    "status": "RESOLVED",
-    "admin_notes": "",
-    "ip_address": null,
-    "created_at": "2026-10-28T20:23:24.280Z",
-    "updated_at": "2026-10-28T20:23:24.280Z"
-  }
-},
-{
-  "model": "enquiries.enquiry",
-  "pk": 5,
-  "fields": {
-    "enquiry_type": "GENERAL_CONTACT",
-    "full_name": "Aditya Ahamana",
-    "email": "adityaahamanaa@gmail.com",
-    "phone": "09302196964",
-    "club_or_organization": "",
-    "subject": "mm",
-    "message": "bb",
-    "status": "RESOLVED",
-    "admin_notes": "",
-    "ip_address": "127.0.0.1",
-    "created_at": "2026-10-29T01:26:05.206Z",
-    "updated_at": "2026-10-29T01:26:24.369Z"
-  }
-},
-{
-  "model": "enquiries.enquiry",
-  "pk": 6,
-  "fields": {
-    "enquiry_type": "TRIALS_REGISTRATION",
-    "full_name": "Aman Sharma",
-    "email": "aman.sharma@example.com",
-    "phone": "+91 98930 11223",
-    "club_or_organization": "Gwalior Tigers Academy",
-    "subject": "Under-15 District Trials Registration",
-    "message": "Date of birth: 14/08/2011. Position: Central Midfielder.",
-    "status": "PENDING",
-    "admin_notes": "",
-    "ip_address": "127.0.0.1",
-    "created_at": "2026-10-29T18:02:23.632Z",
-    "updated_at": "2026-10-29T18:02:23.632Z"
-  }
-},
-{
-  "model": "authtoken.token",
-  "pk": "d246c7a4cbbf620b8ce85aaa0ed10f0c79383e39",
-  "fields": {
-    "user": [
-      "admin@gwaliorfootball.org"
-    ],
-    "created": "2026-10-28T20:47:15.501Z"
-  }
-}
 ]

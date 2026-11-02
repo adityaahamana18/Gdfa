@@ -3,11 +3,22 @@ from .models import CommitteeCategory, CommitteeMember
 
 class CommitteeMemberSerializer(serializers.ModelSerializer):
     category_name = serializers.CharField(source='committee_category.name', read_only=True)
-    effective_photo = serializers.ReadOnlyField()
+    photo_url = serializers.CharField(required=False, allow_blank=True)
+    photo = serializers.ImageField(required=False, allow_null=True)
+    effective_photo = serializers.SerializerMethodField()
 
     class Meta:
         model = CommitteeMember
         fields = '__all__'
+
+    def get_effective_photo(self, obj):
+        request = self.context.get('request')
+        if obj.photo:
+            url = obj.photo.url
+            if request and not url.startswith('http'):
+                return request.build_absolute_uri(url)
+            return url
+        return obj.photo_url or ''
 
 
 class CommitteeCategorySerializer(serializers.ModelSerializer):

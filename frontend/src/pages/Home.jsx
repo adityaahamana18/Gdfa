@@ -1037,14 +1037,31 @@ export const Home = () => {
                   Over seventy years, GDFA has organized landmark tournaments including the historic Captain Roop Singh Gold Cup and Scindia Memorial Trophy, cultivating generations of athletes who have represented Madhya Pradesh and Indian national squads.
                 </p>
 
-                {/* Official President Directive Quote from Database */}
+                {/* Official President Directive Quote & Leadership Spotlight */}
                 {settings?.president_message && (
-                  <div className="p-4 rounded-2xl bg-slate-50 border-l-4 border-gdfa-red shadow-2xs space-y-1.5 my-2">
-                    <span className="text-[10px] text-gdfa-red font-black uppercase tracking-widest block">Official Executive Directive</span>
-                    <p className="text-xs text-slate-700 italic leading-relaxed font-serif">
-                      "{settings.president_message}"
-                    </p>
-                    <span className="text-[10px] font-bold text-gdfa-navy block pt-0.5 not-italic">— Office of the President, GDFA</span>
+                  <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-50 via-white to-amber-50/30 border border-slate-200/80 border-l-4 border-l-gdfa-red shadow-xs my-3 flex flex-col sm:flex-row items-center sm:items-start gap-4">
+                    <div className="relative shrink-0">
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden ring-2 ring-amber-400 shadow-md bg-gdfa-dark">
+                        <img 
+                          src="/images/president-jyoditya-bhadoriya.jpg" 
+                          alt="Mr. Jyoditya Bhadoriya - President GDFA" 
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </div>
+                      <span className="absolute -bottom-1.5 -right-1.5 bg-amber-500 text-white rounded-full p-1 shadow-xs" title="President • GDFA">
+                        <Award size={12} />
+                      </span>
+                    </div>
+                    <div className="space-y-1 text-center sm:text-left flex-1 min-w-0">
+                      <span className="text-[10px] text-gdfa-red font-black uppercase tracking-widest block">Official Executive Directive</span>
+                      <p className="text-xs text-slate-700 italic leading-relaxed font-serif">
+                        "{settings.president_message}"
+                      </p>
+                      <div className="pt-1">
+                        <span className="text-xs font-heading font-black text-gdfa-navy block">Mr. Jyoditya Bhadoriya</span>
+                        <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wider block">President • Gwalior District Football Association</span>
+                      </div>
+                    </div>
                   </div>
                 )}
 

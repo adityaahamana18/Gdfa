@@ -225,9 +225,9 @@ export const Governance = () => {
                     <div className="relative">
                       <CrazyOrbitalRings size="w-36 h-36 sm:w-56 sm:h-56" className="absolute -inset-2 sm:-inset-4 opacity-40 sm:opacity-50" />
                       <div className="w-32 h-32 sm:w-48 sm:h-48 rounded-full overflow-hidden bg-gradient-to-br from-gdfa-dark to-gdfa-navy ring-4 ring-amber-400 shadow-2xl flex items-center justify-center relative z-10">
-                        {president.photo_url ? (
+                        {(president.effective_photo || president.photo_url || '/images/president-jyoditya-bhadoriya.jpg') ? (
                           <img
-                            src={president.photo_url}
+                            src={president.effective_photo || president.photo_url || '/images/president-jyoditya-bhadoriya.jpg'}
                             alt={president.name}
                             className="w-full h-full object-cover object-top"
                           />
@@ -302,8 +302,8 @@ export const Governance = () => {
                   <div className="glass-card-interactive rounded-3xl p-4 sm:p-7 border border-slate-200 shadow-sm hover:shadow-xl transition-all h-full flex flex-col justify-between">
                     <div className="flex items-start gap-3 sm:gap-4">
                       <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-gradient-to-br from-gdfa-dark to-gdfa-navy shrink-0 ring-2 ring-slate-200 shadow-md flex items-center justify-center">
-                        {vp.photo_url ? (
-                          <img src={vp.photo_url} alt={vp.name} className="w-full h-full object-cover" />
+                        {(vp.effective_photo || vp.photo_url || vp.photo) ? (
+                          <img src={vp.effective_photo || vp.photo_url || vp.photo} alt={vp.name} className="w-full h-full object-cover" />
                         ) : (
                           <Shield size={26} className="text-slate-400" />
                         )}
@@ -364,8 +364,8 @@ export const Governance = () => {
                   <div className="glass-card-interactive rounded-3xl p-4 sm:p-7 border border-slate-200/80 shadow-md hover:shadow-xl transition-all h-full flex flex-col justify-between">
                     <div className="flex items-start gap-3 sm:gap-4">
                       <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-gradient-to-br from-gdfa-dark to-gdfa-navy shrink-0 ring-2 ring-red-500/40 shadow-md flex items-center justify-center">
-                        {sec.photo_url ? (
-                          <img src={sec.photo_url} alt={sec.name} className="w-full h-full object-cover" />
+                        {(sec.effective_photo || sec.photo_url || sec.photo) ? (
+                          <img src={sec.effective_photo || sec.photo_url || sec.photo} alt={sec.name} className="w-full h-full object-cover" />
                         ) : (
                           <Shield size={26} className="text-red-400" />
                         )}
@@ -407,8 +407,8 @@ export const Governance = () => {
                   <div className="glass-card-interactive rounded-3xl p-4 sm:p-7 border border-slate-200/80 shadow-md hover:shadow-xl transition-all h-full flex flex-col justify-between">
                     <div className="flex items-start gap-3 sm:gap-4">
                       <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-gradient-to-br from-gdfa-dark to-gdfa-navy shrink-0 ring-2 ring-amber-500/40 shadow-md flex items-center justify-center">
-                        {tr.photo_url ? (
-                          <img src={tr.photo_url} alt={tr.name} className="w-full h-full object-cover" />
+                        {(tr.effective_photo || tr.photo_url || tr.photo) ? (
+                          <img src={tr.effective_photo || tr.photo_url || tr.photo} alt={tr.name} className="w-full h-full object-cover" />
                         ) : (
                           <Shield size={26} className="text-amber-400" />
                         )}
@@ -471,8 +471,8 @@ export const Governance = () => {
                     <div className="space-y-2.5 sm:space-y-3">
                       <div className="flex items-center gap-3">
                         <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 border border-slate-200 shrink-0 flex items-center justify-center font-bold text-gdfa-navy shadow-inner group-hover:bg-red-50 group-hover:border-red-200 transition-colors">
-                          {m.photo_url ? (
-                            <img src={m.photo_url} alt={m.name} className="w-full h-full object-cover rounded-xl" />
+                          {(m.effective_photo || m.photo_url || m.photo) ? (
+                            <img src={m.effective_photo || m.photo_url || m.photo} alt={m.name} className="w-full h-full object-cover rounded-xl" />
                           ) : (
                             <Shield size={18} className="text-gdfa-navy/60 group-hover:text-gdfa-red transition-colors" />
                           )}

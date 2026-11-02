@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { governanceService } from '../api/client';
-import { Users, Plus, Edit2, Trash2, Archive, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { Users, Plus, Edit2, Trash2, Archive, CheckCircle2, ShieldAlert, Upload, Image as ImageIcon, Camera, X, Sparkles } from 'lucide-react';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
 import { Modal } from '../components/common/Modal';
 import { Badge } from '../components/common/Badge';
@@ -11,6 +11,12 @@ export const CommitteeManager = () => {
   const [loading, setLoading] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingMember, setEditingMember] = useState(null);
+  const [saving, setSaving] = useState(false);
+
+  // Photo management state
+  const [photoFile, setPhotoFile] = useState(null);
+  const [photoPreview, setPhotoPreview] = useState('');
+  const fileInputRef = useRef(null);
 
   const [form, setForm] = useState({
     name: '',
@@ -50,6 +56,9 @@ export const CommitteeManager = () => {
 
   const handleOpenAdd = () => {
     setEditingMember(null);
+    setPhotoFile(null);
+    setPhotoPreview('');
+    if (fileInputRef.current) fileInputRef.current.value = '';
     setForm({
       name: '',
       designation: 'Executive Member',
@@ -67,6 +76,9 @@ export const CommitteeManager = () => {
 
   const handleOpenEdit = (m) => {
     setEditingMember(m);
+    setPhotoFile(null);
+    setPhotoPreview(m.effective_photo || m.photo_url || m.photo || '');
+    if (fileInputRef.current) fileInputRef.current.value = '';
     setForm({
       name: m.name,
       designation: m.designation,
@@ -80,6 +92,41 @@ export const CommitteeManager = () => {
       is_active: m.is_active,
     });
     setModalOpen(true);
+  };
+
+  const handleFileSelect = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      alert('Please select a valid image file (JPG, PNG, WEBP).');
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert('Image file size must be less than 5MB.');
+      return;
+    }
+
+    setPhotoFile(file);
+    const reader = new FileReader();
+    reader.onload = (uploadEvent) => {
+      setPhotoPreview(uploadEvent.target.result);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleUsePresidentPhoto = () => {
+    setPhotoFile(null);
+    setPhotoPreview('/images/president-jyoditya-bhadoriya.jpg');
+    setForm((prev) => ({ ...prev, photo_url: '/images/president-jyoditya-bhadoriya.jpg' }));
+  };
+
+  const handleClearPhoto = () => {
+    setPhotoFile(null);
+    setPhotoPreview('');
+    setForm((prev) => ({ ...prev, photo_url: '' }));
+    if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
   const handleToggleArchive = async (id) => {
@@ -103,16 +150,40 @@ export const CommitteeManager = () => {
 
   const handleSave = async (e) => {
     e.preventDefault();
+    setSaving(true);
     try {
-      if (editingMember) {
-        await governanceService.updateMember(editingMember.id, form);
+      let payload;
+      if (photoFile) {
+        payload = new FormData();
+        payload.append('name', form.name);
+        payload.append('designation', form.designation);
+        payload.append('committee_category', form.committee_category);
+        payload.append('bio', form.bio || '');
+        payload.append('term_start', form.term_start || '2024');
+        payload.append('term_end', form.term_end || '2028');
+        payload.append('is_executive_officer', form.is_executive_officer ? 'true' : 'false');
+        payload.append('is_active', form.is_active ? 'true' : 'false');
+        payload.append('display_order', form.display_order || 0);
+        payload.append('photo', photoFile);
+        if (form.photo_url) {
+          payload.append('photo_url', form.photo_url);
+        }
       } else {
-        await governanceService.createMember(form);
+        payload = { ...form };
+      }
+
+      if (editingMember) {
+        await governanceService.updateMember(editingMember.id, payload);
+      } else {
+        await governanceService.createMember(payload);
       }
       setModalOpen(false);
       loadData();
     } catch (err) {
+      console.error(err);
       alert(err.message || 'Failed to save member.');
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -127,7 +198,7 @@ export const CommitteeManager = () => {
             Committee & Governance Roster
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
-            Manage elected executive officers, advisory board, and archive former members without destroying history
+            Manage elected executive committee officers, designations, profile photos, and active status
           </p>
         </div>
 
@@ -146,7 +217,7 @@ export const CommitteeManager = () => {
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-900 text-white font-bold uppercase text-[10px]">
               <tr>
-                <th className="py-3 px-4 w-14">Photo</th>
+                <th className="py-3 px-4 w-16 text-center">Photo</th>
                 <th className="py-3 px-4">Member Name</th>
                 <th className="py-3 px-3">Designation</th>
                 <th className="py-3 px-3">Committee Group</th>
@@ -156,56 +227,81 @@ export const CommitteeManager = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {members.map((m) => (
-                <tr key={m.id} className="hover:bg-slate-50 transition">
-                  <td className="py-3 px-4">
-                    <img
-                      src={m.effective_photo || m.photo_url || '/placeholder-person.jpg'}
-                      alt=""
-                      className="w-9 h-9 rounded-full object-cover border"
-                    />
-                  </td>
-                  <td className="py-3 px-4">
-                    <span className="font-bold text-slate-900 block text-xs">{m.name}</span>
-                    {m.is_executive_officer && (
-                      <span className="text-[10px] text-amber-700 bg-amber-50 px-1.5 py-0.2 rounded font-bold">
-                        Executive Board
-                      </span>
-                    )}
-                  </td>
-                  <td className="py-3 px-3 font-semibold text-slate-700">{m.designation}</td>
-                  <td className="py-3 px-3 text-slate-600">{m.category_name}</td>
-                  <td className="py-3 px-3 font-mono text-slate-500">{m.term_start} – {m.term_end}</td>
-                  <td className="py-3 px-3 text-center">
-                    <Badge variant={m.is_active ? 'success' : 'default'} size="sm">
-                      {m.is_active ? 'Active' : 'Archived'}
-                    </Badge>
-                  </td>
-                  <td className="py-3 px-4 text-right">
-                    <div className="flex items-center justify-end space-x-2">
-                      <button
-                        onClick={() => handleToggleArchive(m.id)}
-                        title={m.is_active ? 'Archive member' : 'Restore member'}
-                        className="p-1.5 text-slate-500 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition"
-                      >
-                        <Archive size={14} />
-                      </button>
-                      <button
-                        onClick={() => handleOpenEdit(m)}
-                        className="p-1.5 text-slate-500 hover:text-gdfa-navy hover:bg-slate-100 rounded-lg transition"
-                      >
-                        <Edit2 size={14} />
-                      </button>
-                      <button
-                        onClick={() => handleDelete(m.id)}
-                        className="p-1.5 text-slate-500 hover:text-gdfa-red hover:bg-red-50 rounded-lg transition"
-                      >
-                        <Trash2 size={14} />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
+              {members.map((m) => {
+                const photoSrc = m.effective_photo || m.photo_url || m.photo;
+                return (
+                  <tr key={m.id} className="hover:bg-slate-50 transition group">
+                    <td className="py-3 px-4 text-center">
+                      <div className="relative inline-block">
+                        {photoSrc ? (
+                          <img
+                            src={photoSrc}
+                            alt={m.name}
+                            className="w-10 h-10 rounded-full object-cover border-2 border-slate-200 shadow-xs mx-auto"
+                            onError={(e) => {
+                              e.currentTarget.onerror = null;
+                              e.currentTarget.src = '/placeholder-person.jpg';
+                            }}
+                          />
+                        ) : (
+                          <div className="w-10 h-10 rounded-full bg-slate-100 border border-dashed border-slate-300 flex items-center justify-center text-slate-400 mx-auto">
+                            <Camera size={14} />
+                          </div>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleOpenEdit(m)}
+                          title="Change Photo"
+                          className="absolute -bottom-1 -right-1 bg-white hover:bg-gdfa-gold text-slate-700 hover:text-gdfa-navy p-1 rounded-full border border-slate-200 shadow-xs opacity-0 group-hover:opacity-100 transition"
+                        >
+                          <Camera size={10} />
+                        </button>
+                      </div>
+                    </td>
+                    <td className="py-3 px-4">
+                      <span className="font-bold text-slate-900 block text-xs">{m.name}</span>
+                      {m.is_executive_officer && (
+                        <span className="inline-block mt-0.5 text-[9px] uppercase tracking-wider text-amber-800 bg-amber-100/80 px-1.5 py-0.5 rounded font-bold">
+                          Executive Committee
+                        </span>
+                      )}
+                    </td>
+                    <td className="py-3 px-3 font-semibold text-slate-700">{m.designation}</td>
+                    <td className="py-3 px-3 text-slate-600">{m.category_name}</td>
+                    <td className="py-3 px-3 font-mono text-slate-500">{m.term_start} – {m.term_end}</td>
+                    <td className="py-3 px-3 text-center">
+                      <Badge variant={m.is_active ? 'success' : 'default'} size="sm">
+                        {m.is_active ? 'Active' : 'Archived'}
+                      </Badge>
+                    </td>
+                    <td className="py-3 px-4 text-right">
+                      <div className="flex items-center justify-end space-x-2">
+                        <button
+                          onClick={() => handleToggleArchive(m.id)}
+                          title={m.is_active ? 'Archive member' : 'Restore member'}
+                          className="p-1.5 text-slate-500 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition"
+                        >
+                          <Archive size={14} />
+                        </button>
+                        <button
+                          onClick={() => handleOpenEdit(m)}
+                          title="Edit member details & photo"
+                          className="p-1.5 text-slate-500 hover:text-gdfa-navy hover:bg-slate-100 rounded-lg transition"
+                        >
+                          <Edit2 size={14} />
+                        </button>
+                        <button
+                          onClick={() => handleDelete(m.id)}
+                          title="Delete member"
+                          className="p-1.5 text-slate-500 hover:text-gdfa-red hover:bg-red-50 rounded-lg transition"
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -216,10 +312,108 @@ export const CommitteeManager = () => {
         <Modal
           isOpen={modalOpen}
           onClose={() => setModalOpen(false)}
-          title={editingMember ? 'Edit Committee Member' : 'Add Committee Member'}
-          maxWidth="max-w-lg"
+          title={editingMember ? `Edit Member: ${editingMember.name}` : 'Add New Committee Member'}
+          maxWidth="max-w-xl"
         >
-          <form onSubmit={handleSave} className="space-y-4">
+          <form onSubmit={handleSave} className="space-y-5">
+            {/* Photo Upload & Preview Section */}
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+              <label className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-2">
+                Member Profile Photo
+              </label>
+
+              <div className="flex flex-col sm:flex-row items-center gap-4">
+                {/* Photo Preview Circle */}
+                <div className="relative group shrink-0">
+                  {photoPreview ? (
+                    <img
+                      src={photoPreview}
+                      alt="Preview"
+                      className="w-20 h-20 rounded-full object-cover border-4 border-white shadow-md"
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = '/placeholder-person.jpg';
+                      }}
+                    />
+                  ) : (
+                    <div className="w-20 h-20 rounded-full bg-slate-200 border-2 border-dashed border-slate-400 flex flex-col items-center justify-center text-slate-400">
+                      <Camera size={22} />
+                      <span className="text-[9px] mt-0.5 font-bold uppercase">No Photo</span>
+                    </div>
+                  )}
+
+                  {photoPreview && (
+                    <button
+                      type="button"
+                      onClick={handleClearPhoto}
+                      title="Remove Photo"
+                      className="absolute -top-1 -right-1 bg-red-600 hover:bg-red-700 text-white rounded-full p-1 shadow transition"
+                    >
+                      <X size={12} />
+                    </button>
+                  )}
+                </div>
+
+                {/* Photo Upload Actions */}
+                <div className="flex-1 space-y-2 w-full text-center sm:text-left">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/jpg"
+                      onChange={handleFileSelect}
+                      className="hidden"
+                      id="committee-photo-upload"
+                    />
+                    <label
+                      htmlFor="committee-photo-upload"
+                      className="inline-flex items-center gap-1.5 bg-gdfa-navy hover:bg-gdfa-blue text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer shadow-xs transition"
+                    >
+                      <Upload size={13} />
+                      <span>Upload Photo from Device</span>
+                    </label>
+
+                    {/* Quick Preset for President Photo */}
+                    {(form.designation.toLowerCase().includes('president') ||
+                      form.name.toLowerCase().includes('jyoditya')) && (
+                      <button
+                        type="button"
+                        onClick={handleUsePresidentPhoto}
+                        className="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-xs transition"
+                      >
+                        <Sparkles size={13} />
+                        <span>Use Official President Photo</span>
+                      </button>
+                    )}
+                  </div>
+
+                  <p className="text-[11px] text-slate-500">
+                    Supports JPG, PNG or WEBP (Max 5MB). Photo will be centered and cropped into circle.
+                  </p>
+
+                  {/* Or External Photo URL */}
+                  <div className="pt-1">
+                    <div className="relative">
+                      <span className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">
+                        <ImageIcon size={13} />
+                      </span>
+                      <input
+                        type="text"
+                        placeholder="Or enter direct photo URL / path (e.g. /images/...)"
+                        value={form.photo_url}
+                        onChange={(e) => {
+                          setForm({ ...form, photo_url: e.target.value });
+                          if (!photoFile) setPhotoPreview(e.target.value);
+                        }}
+                        className="w-full pl-8 pr-3 py-1.5 bg-white border border-slate-200 text-xs rounded-xl outline-hidden focus:border-gdfa-blue"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Member Details */}
             <div>
               <label className="block text-xs font-bold uppercase text-slate-700 mb-1">Full Name *</label>
               <input
@@ -227,7 +421,7 @@ export const CommitteeManager = () => {
                 required
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl p-2.5 outline-hidden"
+                className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl p-2.5 outline-hidden focus:border-gdfa-blue"
               />
             </div>
 
@@ -239,8 +433,8 @@ export const CommitteeManager = () => {
                   required
                   value={form.designation}
                   onChange={(e) => setForm({ ...form, designation: e.target.value })}
-                  placeholder="e.g. Vice President"
-                  className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl p-2.5 outline-hidden"
+                  placeholder="e.g. President, Vice President"
+                  className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl p-2.5 outline-hidden focus:border-gdfa-blue"
                 />
               </div>
 
@@ -249,7 +443,7 @@ export const CommitteeManager = () => {
                 <select
                   value={form.committee_category}
                   onChange={(e) => setForm({ ...form, committee_category: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl p-2.5 outline-hidden"
+                  className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl p-2.5 outline-hidden focus:border-gdfa-blue"
                 >
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -267,7 +461,7 @@ export const CommitteeManager = () => {
                   type="text"
                   value={form.term_start}
                   onChange={(e) => setForm({ ...form, term_start: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl p-2.5 outline-hidden"
+                  className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl p-2.5 outline-hidden focus:border-gdfa-blue"
                 />
               </div>
 
@@ -277,19 +471,9 @@ export const CommitteeManager = () => {
                   type="text"
                   value={form.term_end}
                   onChange={(e) => setForm({ ...form, term_end: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl p-2.5 outline-hidden"
+                  className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl p-2.5 outline-hidden focus:border-gdfa-blue"
                 />
               </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase text-slate-700 mb-1">Profile Photo URL</label>
-              <input
-                type="url"
-                value={form.photo_url}
-                onChange={(e) => setForm({ ...form, photo_url: e.target.value })}
-                className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl p-2.5 outline-hidden"
-              />
             </div>
 
             <div>
@@ -298,7 +482,7 @@ export const CommitteeManager = () => {
                 rows={3}
                 value={form.bio}
                 onChange={(e) => setForm({ ...form, bio: e.target.value })}
-                className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl p-2.5 outline-hidden"
+                className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl p-2.5 outline-hidden focus:border-gdfa-blue"
               />
             </div>
 
@@ -310,7 +494,7 @@ export const CommitteeManager = () => {
                   onChange={(e) => setForm({ ...form, is_executive_officer: e.target.checked })}
                   className="rounded border-slate-300 text-gdfa-accent"
                 />
-                <span>Executive Council Spotlight</span>
+                <span>Executive Committee Spotlight</span>
               </label>
 
               <label className="flex items-center space-x-2 text-xs font-semibold text-slate-700 cursor-pointer">
@@ -328,15 +512,24 @@ export const CommitteeManager = () => {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg"
+                disabled={saving}
+                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg transition"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 bg-gdfa-navy hover:bg-gdfa-blue text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-xs"
+                disabled={saving}
+                className="inline-flex items-center gap-1.5 px-5 py-2 bg-gdfa-navy hover:bg-gdfa-blue text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-xs transition disabled:opacity-50"
               >
-                Save Member
+                {saving ? (
+                  <span>Saving...</span>
+                ) : (
+                  <>
+                    <CheckCircle2 size={14} />
+                    <span>Save Member</span>
+                  </>
+                )}
               </button>
             </div>
           </form>
@@ -345,4 +538,3 @@ export const CommitteeManager = () => {
     </div>
   );
 };
-

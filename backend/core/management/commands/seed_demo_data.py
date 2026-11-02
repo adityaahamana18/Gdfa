@@ -164,11 +164,13 @@ class Command(BaseCommand):
 
         CommitteeMember.objects.all().delete()
         for name, desig, cat, bio, exec_officer, order in members_data:
+            photo_url = '/images/president-jyoditya-bhadoriya.jpg' if desig == 'President' else ''
             CommitteeMember.objects.create(
                 name=name,
                 designation=desig,
                 committee_category=cat,
                 bio=bio,
+                photo_url=photo_url,
                 is_executive_officer=exec_officer,
                 display_order=order,
                 term_start='2024',
