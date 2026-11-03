@@ -193,10 +193,17 @@ export const Footer = ({ settings }) => {
             <button
               type="button"
               onClick={() => setDevModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-gdfa-red text-white text-xs font-bold border border-white/15 hover:border-gdfa-red transition shadow-xs group cursor-pointer"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 hover:bg-gdfa-red text-white text-xs font-bold border border-white/15 hover:border-gdfa-red transition shadow-xs group cursor-pointer"
               title="View Developer Profile: Aditya Ahamana"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <img
+                src="/images/aditya-ahamana.jpg"
+                alt="Aditya Ahamana"
+                className="w-5 h-5 rounded-full object-cover border border-white/50 group-hover:scale-110 transition-transform"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
+              />
               <span className="group-hover:underline">Aditya Ahamana</span>
               <Sparkles size={11} className="text-amber-400 group-hover:rotate-12 transition-transform" />
             </button>
