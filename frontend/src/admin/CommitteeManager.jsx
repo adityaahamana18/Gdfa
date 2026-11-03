@@ -94,7 +94,42 @@ export const CommitteeManager = () => {
     setModalOpen(true);
   };
 
-  const handleFileSelect = (e) => {
+  const compressImageToDataUrl = (file, maxWidth = 600, maxHeight = 600, quality = 0.85) => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = (event) => {
+        const img = new Image();
+        img.src = event.target.result;
+        img.onload = () => {
+          let width = img.width;
+          let height = img.height;
+          if (width > height) {
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+          } else {
+            if (height > maxHeight) {
+              width = Math.round((width * maxHeight) / height);
+              height = maxHeight;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL('image/jpeg', quality);
+          resolve(dataUrl);
+        };
+        img.onerror = (err) => reject(err);
+      };
+      reader.onerror = (err) => reject(err);
+    });
+  };
+
+  const handleFileSelect = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -103,17 +138,23 @@ export const CommitteeManager = () => {
       return;
     }
 
-    if (file.size > 5 * 1024 * 1024) {
-      alert('Image file size must be less than 5MB.');
-      return;
+    try {
+      // Compress and convert to persistent Base64 Data URI that saves directly into PostgreSQL
+      const compressedDataUrl = await compressImageToDataUrl(file, 600, 600, 0.85);
+      setPhotoFile(file);
+      setPhotoPreview(compressedDataUrl);
+      setForm((prev) => ({ ...prev, photo_url: compressedDataUrl }));
+    } catch (err) {
+      console.error('Compression error:', err);
+      const reader = new FileReader();
+      reader.onload = (uploadEvent) => {
+        const rawData = uploadEvent.target.result;
+        setPhotoFile(file);
+        setPhotoPreview(rawData);
+        setForm((prev) => ({ ...prev, photo_url: rawData }));
+      };
+      reader.readAsDataURL(file);
     }
-
-    setPhotoFile(file);
-    const reader = new FileReader();
-    reader.onload = (uploadEvent) => {
-      setPhotoPreview(uploadEvent.target.result);
-    };
-    reader.readAsDataURL(file);
   };
 
   const handleUsePresidentPhoto = () => {
@@ -152,25 +193,20 @@ export const CommitteeManager = () => {
     e.preventDefault();
     setSaving(true);
     try {
-      let payload;
-      if (photoFile) {
-        payload = new FormData();
-        payload.append('name', form.name);
-        payload.append('designation', form.designation);
-        payload.append('committee_category', form.committee_category);
-        payload.append('bio', form.bio || '');
-        payload.append('term_start', form.term_start || '2024');
-        payload.append('term_end', form.term_end || '2028');
-        payload.append('is_executive_officer', form.is_executive_officer ? 'true' : 'false');
-        payload.append('is_active', form.is_active ? 'true' : 'false');
-        payload.append('display_order', form.display_order || 0);
-        payload.append('photo', photoFile);
-        if (form.photo_url) {
-          payload.append('photo_url', form.photo_url);
-        }
-      } else {
-        payload = { ...form };
-      }
+      // Send JSON payload with permanent photo_url (Base64 or static CDN path)
+      // This is persistently saved in Neon PostgreSQL and never wiped on container restarts
+      const payload = {
+        name: form.name,
+        designation: form.designation,
+        committee_category: form.committee_category,
+        bio: form.bio || '',
+        term_start: form.term_start || '2024',
+        term_end: form.term_end || '2028',
+        is_executive_officer: Boolean(form.is_executive_officer),
+        is_active: Boolean(form.is_active),
+        display_order: parseInt(form.display_order, 10) || 0,
+        photo_url: form.photo_url || '',
+      };
 
       if (editingMember) {
         await governanceService.updateMember(editingMember.id, payload);
