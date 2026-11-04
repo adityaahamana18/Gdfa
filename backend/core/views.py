@@ -1,3 +1,4 @@
+import os
 from rest_framework import viewsets, permissions, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -150,6 +151,113 @@ class AuthLogoutView(APIView):
         except Exception:
             pass
         return Response({'message': 'Logged out successfully.'})
+
+
+class AuthPasswordResetView(APIView):
+    """
+    Public administrative recovery view to reset forgotten password using Secretariat Authorization Key.
+    """
+    permission_classes = [permissions.AllowAny]
+    throttle_classes = [LoginRateThrottle]
+
+    def post(self, request):
+        login_id = (request.data.get('username') or request.data.get('email') or '').strip()
+        security_key = (request.data.get('security_key') or '').strip()
+        new_password = (request.data.get('new_password') or '').strip()
+        confirm_password = (request.data.get('confirm_password') or '').strip()
+
+        if not login_id:
+            return Response({'error': 'Please enter your registered administrative username or email.'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        if not security_key:
+            return Response({'error': 'Please enter the Secretariat Security Recovery Key.'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        if not new_password:
+            return Response({'error': 'Please enter a new password.'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        if len(new_password) < 6:
+            return Response({'error': 'Password must be at least 6 characters long.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        if new_password != confirm_password:
+            return Response({'error': 'Passwords do not match. Please verify and re-type.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Authorized Secretariat Recovery Keys
+        valid_keys = [
+            'GDFA@GWL2026',
+            'GDFA-2026',
+            'GDFA2026',
+            os.getenv('ADMIN_RESET_KEY', ''),
+            os.getenv('DJANGO_SECRET_KEY', '')
+        ]
+        valid_keys = [k for k in valid_keys if k]
+
+        if security_key not in valid_keys:
+            return Response({'error': 'Invalid Secretariat Security Authorization Key. Please contact the Chief Administrator.'}, status=status.HTTP_403_FORBIDDEN)
+
+        # Find user by username or email
+        user = User.objects.filter(username__iexact=login_id).first()
+        if not user and '@' in login_id:
+            user = User.objects.filter(email__iexact=login_id).first()
+        if not user:
+            user = User.objects.filter(email__iexact=login_id).first()
+
+        if not user:
+            return Response({'error': f'No administrative account found for "{login_id}". Please verify your credentials.'}, status=status.HTTP_404_NOT_FOUND)
+
+        if not user.is_active:
+            return Response({'error': 'This administrator account is deactivated. Contact the system administrator.'}, status=status.HTTP_403_FORBIDDEN)
+
+        # Set new password securely with PBKDF2 hash
+        user.set_password(new_password)
+        user.save()
+
+        # Invalidate existing auth tokens so compromised sessions are terminated
+        Token.objects.filter(user=user).delete()
+        log_action(user, AuditLog.Action.UPDATE, 'User', user.id, f"Password reset for {user.username} via Security Key", request=request)
+
+        return Response({
+            'status': 'success',
+            'message': f'Password for {user.username} has been successfully reset! You can now sign in with your new password.'
+        })
+
+
+class AuthChangePasswordView(APIView):
+    """
+    Authenticated view for an active admin to change their own password.
+    """
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        user = request.user
+        old_password = request.data.get('old_password', '')
+        new_password = (request.data.get('new_password') or '').strip()
+        confirm_password = (request.data.get('confirm_password') or '').strip()
+
+        if not old_password:
+            return Response({'error': 'Current password is required.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        if not user.check_password(old_password):
+            return Response({'error': 'Current password does not match.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        if not new_password or len(new_password) < 6:
+            return Response({'error': 'New password must be at least 6 characters.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        if new_password != confirm_password:
+            return Response({'error': 'New passwords do not match.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        user.set_password(new_password)
+        user.save()
+
+        # Regenerate fresh token
+        Token.objects.filter(user=user).delete()
+        new_token = Token.objects.create(user=user)
+        log_action(user, AuditLog.Action.UPDATE, 'User', user.id, f"Password changed for {user.username}", request=request)
+
+        return Response({
+            'status': 'success',
+            'token': new_token.key,
+            'message': 'Your password has been changed successfully.'
+        })
 
 
 class UserViewSet(viewsets.ModelViewSet):

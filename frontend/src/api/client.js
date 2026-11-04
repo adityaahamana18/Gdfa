@@ -104,6 +104,8 @@ export const authService = {
   login: (username, password) => api.post('/auth/login/', { username, email: username, password }),
   getMe: () => api.get('/auth/me/'),
   logout: () => api.post('/auth/logout/'),
+  resetPassword: (payload) => api.post('/auth/reset-password/', payload),
+  changePassword: (payload) => api.post('/auth/change-password/', payload),
 };
 
 export const siteService = {

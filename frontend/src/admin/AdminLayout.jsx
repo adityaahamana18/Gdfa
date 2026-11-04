@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { authService } from '../api/client';
 import { 
   LayoutDashboard, Sliders, Newspaper, Trophy, Users2, ShieldAlert, 
   FolderDown, MessageSquareText, Settings, UserCog, History, LogOut, 
-  Menu, X, ExternalLink, ShieldCheck, ChevronRight
+  Menu, X, ExternalLink, ShieldCheck, ChevronRight, KeyRound, Lock, Eye, EyeOff, CheckCircle2, AlertCircle
 } from 'lucide-react';
 import { Badge } from '../components/common/Badge';
+import { Modal } from '../components/common/Modal';
 
 export const AdminLayout = () => {
   const { user, logout, isSuperAdmin, canManageContent, canManageCompetitions, canManageCommittee } = useAuth();
@@ -14,9 +16,58 @@ export const AdminLayout = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
+  // Change Password state
+  const [changePassOpen, setChangePassOpen] = useState(false);
+  const [oldPassword, setOldPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [passError, setPassError] = useState('');
+  const [passSuccess, setPassSuccess] = useState('');
+  const [passLoading, setPassLoading] = useState(false);
+
   const handleLogout = async () => {
     await logout();
     navigate('/admin-portal/login');
+  };
+
+  const handleChangePassword = async (e) => {
+    e.preventDefault();
+    setPassError('');
+    setPassSuccess('');
+
+    if (newPassword.length < 6) {
+      setPassError('New password must be at least 6 characters.');
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      setPassError('New passwords do not match. Please verify.');
+      return;
+    }
+
+    setPassLoading(true);
+
+    try {
+      const res = await authService.changePassword({
+        old_password: oldPassword,
+        new_password: newPassword,
+        confirm_password: confirmPassword,
+      });
+
+      setPassSuccess(res?.message || 'Password changed successfully!');
+      setOldPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
+      setTimeout(() => {
+        setChangePassOpen(false);
+        setPassSuccess('');
+      }, 1800);
+    } catch (err) {
+      setPassError(err.message || 'Failed to change password. Please verify your current password.');
+    } finally {
+      setPassLoading(false);
+    }
   };
 
   const navItems = [
@@ -99,13 +150,27 @@ export const AdminLayout = () => {
             </div>
           </div>
 
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 bg-slate-900 hover:bg-rose-950/60 hover:text-rose-300 text-slate-400 text-xs font-bold py-2 rounded-lg border border-slate-800 transition"
-          >
-            <LogOut size={13} />
-            <span>Sign Out</span>
-          </button>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              onClick={() => {
+                setPassError('');
+                setPassSuccess('');
+                setChangePassOpen(true);
+              }}
+              className="flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-slate-300 text-[11px] font-bold py-2 px-2 rounded-lg border border-slate-800 transition cursor-pointer"
+              title="Change Account Password"
+            >
+              <KeyRound size={12} className="text-gdfa-gold" />
+              <span>Password</span>
+            </button>
+            <button
+              onClick={handleLogout}
+              className="flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-rose-950/60 hover:text-rose-300 text-slate-400 text-[11px] font-bold py-2 px-2 rounded-lg border border-slate-800 transition cursor-pointer"
+            >
+              <LogOut size={12} />
+              <span>Sign Out</span>
+            </button>
+          </div>
         </div>
       </aside>
 
@@ -161,10 +226,22 @@ export const AdminLayout = () => {
                   </Link>
                 );
               })}
-            <div className="pt-3 border-t border-slate-800">
+            <div className="pt-3 border-t border-slate-800 grid grid-cols-2 gap-2">
+              <button
+                onClick={() => {
+                  setSidebarOpen(false);
+                  setPassError('');
+                  setPassSuccess('');
+                  setChangePassOpen(true);
+                }}
+                className="flex items-center justify-center gap-1.5 bg-slate-900 text-amber-300 text-xs font-semibold py-2.5 rounded-lg"
+              >
+                <KeyRound size={14} />
+                <span>Password</span>
+              </button>
               <button
                 onClick={handleLogout}
-                className="w-full flex items-center justify-center gap-2 bg-slate-900 text-rose-400 text-xs font-semibold py-2.5 rounded-lg"
+                className="flex items-center justify-center gap-1.5 bg-slate-900 text-rose-400 text-xs font-semibold py-2.5 rounded-lg"
               >
                 <LogOut size={14} />
                 <span>Sign Out</span>
@@ -178,6 +255,106 @@ export const AdminLayout = () => {
           <Outlet />
         </main>
       </div>
+
+      {/* In-Portal Change Password Modal */}
+      <Modal
+        isOpen={changePassOpen}
+        onClose={() => setChangePassOpen(false)}
+        title="Change Secretariat Account Password"
+        maxWidth="max-w-md"
+      >
+        <form onSubmit={handleChangePassword} className="space-y-4">
+          {passError && (
+            <div className="bg-rose-50 border border-rose-200 text-gdfa-red p-3 rounded-xl text-xs flex items-center gap-2">
+              <AlertCircle size={15} className="shrink-0" />
+              <span>{passError}</span>
+            </div>
+          )}
+
+          {passSuccess && (
+            <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 p-3 rounded-xl text-xs flex items-center gap-2">
+              <CheckCircle2 size={15} className="shrink-0 text-emerald-600" />
+              <span>{passSuccess}</span>
+            </div>
+          )}
+
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Current Password
+            </label>
+            <div className="relative">
+              <Lock size={15} className="absolute left-3.5 top-3 text-slate-400" />
+              <input
+                type={showPassword ? 'text' : 'password'}
+                required
+                value={oldPassword}
+                onChange={(e) => setOldPassword(e.target.value)}
+                placeholder="Enter current password"
+                className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl pl-9 pr-9 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-red transition"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-3 text-slate-400 hover:text-slate-600 transition cursor-pointer"
+                aria-label="Toggle password visibility"
+              >
+                {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              New Password (min. 6 characters)
+            </label>
+            <div className="relative">
+              <Lock size={15} className="absolute left-3.5 top-3 text-slate-400" />
+              <input
+                type={showPassword ? 'text' : 'password'}
+                required
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="Enter new password"
+                className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl pl-9 pr-3 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-red transition"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Confirm New Password
+            </label>
+            <div className="relative">
+              <Lock size={15} className="absolute left-3.5 top-3 text-slate-400" />
+              <input
+                type={showPassword ? 'text' : 'password'}
+                required
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Re-type new password"
+                className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl pl-9 pr-3 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-red transition"
+              />
+            </div>
+          </div>
+
+          <div className="pt-2 flex justify-end gap-2 border-t border-slate-100">
+            <button
+              type="button"
+              onClick={() => setChangePassOpen(false)}
+              className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={passLoading}
+              className="px-5 py-2 rounded-xl text-xs font-black uppercase tracking-wider bg-gdfa-navy hover:bg-gdfa-blue text-white shadow-md transition disabled:opacity-50 cursor-pointer"
+            >
+              {passLoading ? 'Updating...' : 'Update Password'}
+            </button>
+          </div>
+        </form>
+      </Modal>
     </div>
   );
 };
