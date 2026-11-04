@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { governanceService, siteService } from '../api/client';
+import { SEO } from '../components/common/SEO';
 import { 
   Users, Award, Shield, Mail, Phone, CheckCircle2, 
   Crown, Star, Briefcase, FileCheck, ArrowRight, Sparkles 
@@ -122,6 +123,26 @@ const CommitteeMemberCard = ({ member, settings }) => {
           <p className="text-xs text-slate-600 leading-relaxed line-clamp-2 pt-0.5">
             {bioText}
           </p>
+
+          {isSecretary && (
+            <Link
+              to="/secretary-vinay-kadam"
+              className="inline-flex items-center gap-1 text-[11px] font-bold text-gdfa-red hover:text-gdfa-crimson pt-1 underline"
+            >
+              <span>View Full Secretary Profile</span>
+              <ArrowRight size={11} />
+            </Link>
+          )}
+
+          {isPresident && (
+            <Link
+              to="/president"
+              className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 hover:text-amber-900 pt-1 underline"
+            >
+              <span>View Full President Profile</span>
+              <ArrowRight size={11} />
+            </Link>
+          )}
         </div>
 
         {/* Bottom Baseline Bar */}
@@ -193,6 +214,18 @@ export const Governance = () => {
 
   return (
     <div className="space-y-8 sm:space-y-12 pb-24 overflow-x-hidden">
+      <SEO
+        title="GDFA Executive Committee & Governance Council | Gwalior District Football Association"
+        description="Official Executive Committee and governance roster of the Gwalior District Football Association (GDFA). Elected council office bearers governing football in Gwalior."
+        canonical="https://www.gdfa.in/governance"
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: "GDFA Office Bearers", url: "/office-bearers" },
+          { name: "Executive Committee", url: "/governance" }
+        ]}
+        keywords="GDFA Executive Committee, GDFA Governance, GDFA Office Bearers, GDFA Secretary, GDFA President, Vinay Kadam, Jyoditya Bhadoriya"
+      />
+
       {/* 1. Header Banner with 2D Tactical Field Overlay */}
       <section className="bg-gdfa-dark text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b border-white/10 relative overflow-hidden">
         {/* Stadium gradients */}

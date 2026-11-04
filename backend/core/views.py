@@ -22,22 +22,25 @@ SITEMAP_XML_CONTENT = """<?xml version="1.0" encoding="UTF-8"?>
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-  <url><loc>https://gdfa.in/</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://gdfa.in/about</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://gdfa.in/governance</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://gdfa.in/constitution</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gdfa.in/competitions</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://gdfa.in/matches</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://gdfa.in/clubs</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://gdfa.in/officials</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gdfa.in/news</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://gdfa.in/news/gwalior-under-15-football-league-2026-inaugurated</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gdfa.in/gallery</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gdfa.in/documents</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gdfa.in/get-involved</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://gdfa.in/contact</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://gdfa.in/privacy-policy</loc><lastmod>2026-11-05</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://gdfa.in/terms</loc><lastmod>2026-11-05</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://www.gdfa.in/</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.gdfa.in/secretary-vinay-kadam</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.gdfa.in/president</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.gdfa.in/office-bearers</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://www.gdfa.in/governance</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://www.gdfa.in/about</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://www.gdfa.in/constitution</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://www.gdfa.in/competitions</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>0.90</priority></url>
+  <url><loc>https://www.gdfa.in/matches</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>0.90</priority></url>
+  <url><loc>https://www.gdfa.in/clubs</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.gdfa.in/officials</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://www.gdfa.in/news</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>0.90</priority></url>
+  <url><loc>https://www.gdfa.in/news/gwalior-under-15-football-league-2026-inaugurated</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://www.gdfa.in/gallery</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://www.gdfa.in/documents</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://www.gdfa.in/get-involved</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.gdfa.in/contact</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.gdfa.in/privacy-policy</loc><lastmod>2026-11-05</lastmod><changefreq>yearly</changefreq><priority>0.40</priority></url>
+  <url><loc>https://www.gdfa.in/terms</loc><lastmod>2026-11-05</lastmod><changefreq>yearly</changefreq><priority>0.40</priority></url>
 </urlset>"""
 
 @require_GET
@@ -52,25 +55,28 @@ def sitemap_view(request):
                 '        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"',
                 '        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9',
                 '        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">',
-                '  <url><loc>https://gdfa.in/</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>',
-                '  <url><loc>https://gdfa.in/about</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>',
-                '  <url><loc>https://gdfa.in/governance</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>',
-                '  <url><loc>https://gdfa.in/constitution</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>',
-                '  <url><loc>https://gdfa.in/competitions</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>',
-                '  <url><loc>https://gdfa.in/matches</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>',
-                '  <url><loc>https://gdfa.in/clubs</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>',
-                '  <url><loc>https://gdfa.in/officials</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>',
-                '  <url><loc>https://gdfa.in/news</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>',
-                '  <url><loc>https://gdfa.in/gallery</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>',
-                '  <url><loc>https://gdfa.in/documents</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>',
-                '  <url><loc>https://gdfa.in/get-involved</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>',
-                '  <url><loc>https://gdfa.in/contact</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>',
-                '  <url><loc>https://gdfa.in/privacy-policy</loc><lastmod>2026-11-05</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>',
-                '  <url><loc>https://gdfa.in/terms</loc><lastmod>2026-11-05</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>'
+                '  <url><loc>https://www.gdfa.in/</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>',
+                '  <url><loc>https://www.gdfa.in/secretary-vinay-kadam</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>',
+                '  <url><loc>https://www.gdfa.in/president</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>',
+                '  <url><loc>https://www.gdfa.in/office-bearers</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>',
+                '  <url><loc>https://www.gdfa.in/governance</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>',
+                '  <url><loc>https://www.gdfa.in/about</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>',
+                '  <url><loc>https://www.gdfa.in/constitution</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>',
+                '  <url><loc>https://www.gdfa.in/competitions</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>0.90</priority></url>',
+                '  <url><loc>https://www.gdfa.in/matches</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>0.90</priority></url>',
+                '  <url><loc>https://www.gdfa.in/clubs</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>',
+                '  <url><loc>https://www.gdfa.in/officials</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>',
+                '  <url><loc>https://www.gdfa.in/news</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>0.90</priority></url>',
+                '  <url><loc>https://www.gdfa.in/gallery</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.80</priority></url>',
+                '  <url><loc>https://www.gdfa.in/documents</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.80</priority></url>',
+                '  <url><loc>https://www.gdfa.in/get-involved</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>',
+                '  <url><loc>https://www.gdfa.in/contact</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>',
+                '  <url><loc>https://www.gdfa.in/privacy-policy</loc><lastmod>2026-11-05</lastmod><changefreq>yearly</changefreq><priority>0.40</priority></url>',
+                '  <url><loc>https://www.gdfa.in/terms</loc><lastmod>2026-11-05</lastmod><changefreq>yearly</changefreq><priority>0.40</priority></url>'
             ]
             for a in articles:
                 last_mod = (a.updated_at or a.published_at).strftime('%Y-%m-%d')
-                xml_lines.append(f'  <url><loc>https://gdfa.in/news/{a.slug}</loc><lastmod>{last_mod}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>')
+                xml_lines.append(f'  <url><loc>https://www.gdfa.in/news/{a.slug}</loc><lastmod>{last_mod}</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>')
             xml_lines.append('</urlset>')
             return HttpResponse('\n'.join(xml_lines), content_type='application/xml')
     except Exception:
@@ -79,7 +85,7 @@ def sitemap_view(request):
 
 @require_GET
 def robots_view(request):
-    content = "User-agent: *\nAllow: /\nDisallow: /admin-portal/\nDisallow: /api/\n\nSitemap: https://gdfa.in/sitemap.xml\nSitemap: https://gdfa.in/sitemap.xmz\n"
+    content = "User-agent: *\nAllow: /\nDisallow: /admin-portal/\nDisallow: /api/\n\nSitemap: https://www.gdfa.in/sitemap.xml\nSitemap: https://www.gdfa.in/sitemap.xmz\n"
     return HttpResponse(content, content_type='text/plain')
 
 class LoginRateThrottle(AnonRateThrottle):

@@ -136,15 +136,25 @@ export const Footer = ({ settings }) => {
             </ul>
           </div>
 
-          {/* Col 4: Organization & Documents */}
+          {/* Col 4: Organization & Leadership */}
           <div className="space-y-3">
             <h4 className="text-white text-xs font-extrabold uppercase tracking-widest border-b border-white/10 pb-2">
-              Governance
+              GDFA Leadership
             </h4>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <Link to="/about" onClick={handleScrollTop} className="text-slate-300 hover:text-white transition">
-                  About GDFA History
+                <Link to="/office-bearers" onClick={handleScrollTop} className="text-slate-300 hover:text-white transition font-medium">
+                  GDFA Office Bearers
+                </Link>
+              </li>
+              <li>
+                <Link to="/secretary-vinay-kadam" onClick={handleScrollTop} className="text-slate-300 hover:text-gdfa-gold transition font-medium">
+                  Vinay Kadam – Secretary
+                </Link>
+              </li>
+              <li>
+                <Link to="/president" onClick={handleScrollTop} className="text-slate-300 hover:text-gdfa-gold transition font-medium">
+                  GDFA President Profile
                 </Link>
               </li>
               <li>
@@ -153,8 +163,13 @@ export const Footer = ({ settings }) => {
                 </Link>
               </li>
               <li>
+                <Link to="/about" onClick={handleScrollTop} className="text-slate-300 hover:text-white transition">
+                  About GDFA History
+                </Link>
+              </li>
+              <li>
                 <Link to="/constitution" onClick={handleScrollTop} className="text-slate-300 hover:text-white transition">
-                  Constitution & Statues
+                  Constitution & Statutes
                 </Link>
               </li>
               <li>

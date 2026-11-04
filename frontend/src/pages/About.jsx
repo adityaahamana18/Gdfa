@@ -5,6 +5,7 @@ import { contentService, siteService } from '../api/client';
 import { Award, Shield, Target, Users, BookOpen, Clock, ArrowRight, CheckCircle2, Trophy, Flag, Sparkles } from 'lucide-react';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
 import { InfiniteMarquee } from '../components/common/InfiniteMarquee';
+import { SEO } from '../components/common/SEO';
 import { Reveal, StaggerContainer, StaggerItem, TacticalPitchGraphics, MOTION_EASE } from '../components/motion/Motion';
 
 export const About = () => {
@@ -60,6 +61,17 @@ export const About = () => {
 
   return (
     <div className="space-y-8 sm:space-y-12 pb-20">
+      <SEO
+        title="About GDFA – Heritage, Charter & Governance | Gwalior District Football Association"
+        description="Discover the 70+ year legacy of the Gwalior District Football Association (GDFA). Founded in 1952, governing football tournaments, club development, and youth pathways in Gwalior, MP."
+        canonical="https://www.gdfa.in/about"
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: "About GDFA", url: "/about" }
+        ]}
+        keywords="About GDFA, Gwalior District Football Association History, GDFA Foundation 1952, MPFA Affiliation, Captain Roop Singh Stadium Gwalior"
+      />
+
       {/* Editorial Header Banner with 2D Tactical Field Overlay */}
       <section className="bg-gdfa-dark text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b border-white/10 relative overflow-hidden">
         {/* Subtle dark stadium gradients */}

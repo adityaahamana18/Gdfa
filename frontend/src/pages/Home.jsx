@@ -4,7 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Trophy, Calendar, Users, ArrowRight, ChevronLeft, ChevronRight, 
   MapPin, Shield, CheckCircle2, Award, FileText, Play, Pause, ExternalLink,
-  Sparkles, Clock, ArrowUpRight, Flame, ChevronRight as ChevronIcon
+  Sparkles, Clock, ArrowUpRight, Flame, ChevronRight as ChevronIcon,
+  Crown, Briefcase
 } from 'lucide-react';
 import { 
   contentService, footballService, governanceService, siteService 
@@ -12,6 +13,7 @@ import {
 import { Badge } from '../components/common/Badge';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
 import { InfiniteMarquee } from '../components/common/InfiniteMarquee';
+import { SEO } from '../components/common/SEO';
 import { 
   Reveal, 
   StaggerContainer, 
@@ -279,6 +281,15 @@ export const Home = () => {
 
   return (
     <div className="space-y-16 sm:space-y-24 pb-20 overflow-x-hidden">
+      <SEO
+        title="GDFA – Gwalior District Football Association | Official Website"
+        description="Official website of the Gwalior District Football Association (GDFA). Governing district football, official leagues, club affiliations, referee accreditation, and executive leadership in Gwalior, Madhya Pradesh."
+        canonical="https://www.gdfa.in/"
+        ogType="website"
+        ogImage="/logo.png"
+        keywords="GDFA, GDFA Gwalior, Gwalior District Football Association, GDFA Secretary, GDFA Secretary Vinay Kadam, Vinay Kadam, GDFA President, GDFA Office Bearers, GDFA Football Association, MPFA, AIFF"
+      />
+
       {/* ========================================================
           1. CINEMATIC FOOTBALL HERO BANNER (TEXT OVERLAID ON IMAGE)
          ======================================================== */}
@@ -1037,40 +1048,84 @@ export const Home = () => {
                   Over seventy years, GDFA has organized landmark tournaments including the historic Captain Roop Singh Gold Cup and Scindia Memorial Trophy, cultivating generations of athletes who have represented Madhya Pradesh and Indian national squads.
                 </p>
 
-                {/* Official President Directive Quote & Leadership Spotlight */}
-                <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-50 via-white to-amber-50/30 border border-slate-200/80 border-l-4 border-l-gdfa-red shadow-xs my-3 flex flex-col sm:flex-row items-center sm:items-start gap-4">
-                  <div className="relative shrink-0">
-                    <div className="w-20 sm:w-24 aspect-[3/4] rounded-2xl overflow-hidden ring-2 ring-amber-400 shadow-md bg-slate-900 relative flex items-center justify-center">
-                      <img 
-                        src="/images/president-jyoditya-bhadoriya.jpg" 
-                        alt=""
-                        aria-hidden="true"
-                        className="absolute inset-0 w-full h-full object-cover blur-sm scale-110 opacity-30 pointer-events-none"
-                      />
-                      <img 
-                        src="/images/president-jyoditya-bhadoriya.jpg" 
-                        alt="Mr. Jyoditya Bhadoriya - President GDFA" 
-                        className="relative z-10 w-full h-full object-contain p-0.5"
-                        onError={(e) => {
-                          e.currentTarget.onerror = null;
-                          e.currentTarget.src = '/placeholder-person.jpg';
-                        }}
-                      />
+                {/* Official Leadership Spotlight: President & Secretary */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                  {/* President Directive */}
+                  <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-50 via-white to-amber-50/30 border border-slate-200/80 border-l-4 border-l-amber-500 shadow-xs flex flex-col xs:flex-row items-center xs:items-start gap-4">
+                    <div className="relative shrink-0">
+                      <div className="w-20 sm:w-22 aspect-[3/4] rounded-2xl overflow-hidden ring-2 ring-amber-400 shadow-md bg-slate-900 relative flex items-center justify-center">
+                        <img 
+                          src="/images/president-jyoditya-bhadoriya.jpg" 
+                          alt="Mr. Jyoditya Bhadoriya – President GDFA" 
+                          className="w-full h-full object-cover"
+                          loading="lazy"
+                          onError={(e) => {
+                            e.currentTarget.onerror = null;
+                            e.currentTarget.src = '/placeholder-person.jpg';
+                          }}
+                        />
+                      </div>
+                      <span className="absolute -bottom-1.5 -right-1.5 bg-amber-500 text-white rounded-full p-1 shadow-xs z-20" title="GDFA President">
+                        <Crown size={12} />
+                      </span>
                     </div>
-                    <span className="absolute -bottom-1.5 -right-1.5 bg-amber-500 text-white rounded-full p-1 shadow-xs z-20" title="President • GDFA">
-                      <Award size={12} />
-                    </span>
-                  </div>
-                  <div className="space-y-1 text-center sm:text-left flex-1 min-w-0">
-                    <span className="text-[10px] text-gdfa-red font-black uppercase tracking-widest block">Official Executive Directive</span>
-                    <p className="text-xs text-slate-700 italic leading-relaxed font-serif">
-                      "{settings?.president_message || 'On behalf of the Gwalior District Football Association, I warmly welcome all players, coaches, referees, club officials and supporters to our official portal. Our mission is clear: to establish a modern, transparent and merit-driven football ecosystem in Gwalior that empowers players from grassroots to state and national honours.'}"
-                    </p>
-                    <div className="pt-1">
-                      <span className="text-xs font-heading font-black text-gdfa-navy block">Mr. Jyoditya Bhadoriya</span>
-                      <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wider block">President • Gwalior District Football Association</span>
+                    <div className="space-y-1 text-center xs:text-left flex-1 min-w-0">
+                      <span className="text-[10px] text-amber-700 font-black uppercase tracking-widest block">Executive Board Chair</span>
+                      <p className="text-[11px] text-slate-700 italic leading-relaxed font-serif line-clamp-3">
+                        "{settings?.president_message || 'Our mission is to establish a modern, transparent and merit-driven football ecosystem in Gwalior that empowers players from grassroots to state and national honours.'}"
+                      </p>
+                      <div className="pt-1">
+                        <span className="text-xs font-heading font-black text-gdfa-navy block">Mr. Jyoditya Bhadoriya</span>
+                        <Link to="/president" className="text-[10px] font-bold text-amber-800 hover:text-gdfa-red uppercase tracking-wider inline-flex items-center gap-1 transition">
+                          <span>GDFA President Profile</span>
+                          <ArrowRight size={10} />
+                        </Link>
+                      </div>
                     </div>
                   </div>
+
+                  {/* Secretary Directive */}
+                  <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-50 via-white to-red-50/30 border border-slate-200/80 border-l-4 border-l-gdfa-red shadow-xs flex flex-col xs:flex-row items-center xs:items-start gap-4">
+                    <div className="relative shrink-0">
+                      <div className="w-20 sm:w-22 aspect-[3/4] rounded-2xl overflow-hidden ring-2 ring-red-400 shadow-md bg-slate-900 relative flex items-center justify-center">
+                        <img 
+                          src="/images/secretary-vinay-kadam.jpg" 
+                          alt="Mr. Vinay Kadam – Secretary GDFA" 
+                          className="w-full h-full object-cover"
+                          loading="lazy"
+                          onError={(e) => {
+                            e.currentTarget.onerror = null;
+                            e.currentTarget.src = '/placeholder-person.jpg';
+                          }}
+                        />
+                      </div>
+                      <span className="absolute -bottom-1.5 -right-1.5 bg-gdfa-red text-white rounded-full p-1 shadow-xs z-20" title="GDFA Secretary">
+                        <Briefcase size={12} />
+                      </span>
+                    </div>
+                    <div className="space-y-1 text-center xs:text-left flex-1 min-w-0">
+                      <span className="text-[10px] text-gdfa-red font-black uppercase tracking-widest block">District Secretariat Head</span>
+                      <p className="text-[11px] text-slate-700 italic leading-relaxed font-serif line-clamp-3">
+                        "{settings?.secretary_message || 'Through structured district leagues, grassroots coaching clinics, and transparent administration, GDFA strives to elevate Gwalior football.'}"
+                      </p>
+                      <div className="pt-1">
+                        <span className="text-xs font-heading font-black text-gdfa-navy block">Mr. Vinay Kadam</span>
+                        <Link to="/secretary-vinay-kadam" className="text-[10px] font-bold text-gdfa-red hover:text-gdfa-crimson uppercase tracking-wider inline-flex items-center gap-1 transition">
+                          <span>GDFA Secretary Vinay Kadam Profile</span>
+                          <ArrowRight size={10} />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Office Bearers Quick Link Bar */}
+                <div className="flex items-center justify-between p-3 bg-slate-100 rounded-xl border border-slate-200 text-xs">
+                  <span className="font-bold text-slate-700">Official Leadership Directory:</span>
+                  <Link to="/office-bearers" className="font-extrabold text-gdfa-red hover:underline inline-flex items-center gap-1">
+                    <span>View All GDFA Office Bearers & Committee Members</span>
+                    <ArrowRight size={12} />
+                  </Link>
                 </div>
 
                 {/* 4 Strategic Pillars */}
