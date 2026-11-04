@@ -257,7 +257,6 @@ export const CommitteeManager = () => {
                 <th className="py-3 px-4">Member Name</th>
                 <th className="py-3 px-3">Designation</th>
                 <th className="py-3 px-3">Committee Group</th>
-                <th className="py-3 px-3">Term of Office</th>
                 <th className="py-3 px-3 text-center">Status</th>
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
@@ -306,7 +305,6 @@ export const CommitteeManager = () => {
                     </td>
                     <td className="py-3 px-3 font-semibold text-slate-700">{m.designation}</td>
                     <td className="py-3 px-3 text-slate-600">{m.category_name}</td>
-                    <td className="py-3 px-3 font-mono text-slate-500">{m.term_start} – {m.term_end}</td>
                     <td className="py-3 px-3 text-center">
                       <Badge variant={m.is_active ? 'success' : 'default'} size="sm">
                         {m.is_active ? 'Active' : 'Archived'}
@@ -500,28 +498,6 @@ export const CommitteeManager = () => {
                     </option>
                   ))}
                 </select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold uppercase text-slate-700 mb-1">Term Start</label>
-                <input
-                  type="text"
-                  value={form.term_start}
-                  onChange={(e) => setForm({ ...form, term_start: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl p-2.5 outline-hidden focus:border-gdfa-blue"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase text-slate-700 mb-1">Term End</label>
-                <input
-                  type="text"
-                  value={form.term_end}
-                  onChange={(e) => setForm({ ...form, term_end: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl p-2.5 outline-hidden focus:border-gdfa-blue"
-                />
               </div>
             </div>
 

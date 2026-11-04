@@ -99,13 +99,6 @@ const CommitteeMemberCard = ({ member, settings }) => {
             </span>
           </div>
         )}
-
-        {/* Tenure Watermark Pill */}
-        <div className="absolute bottom-1.5 left-1.5 right-1.5 z-20 text-center">
-          <span className="text-[8.5px] sm:text-[9px] font-mono font-bold bg-slate-900/85 backdrop-blur-xs text-slate-200 px-1.5 py-0.5 rounded-md border border-white/10 block truncate">
-            {member.term_start || '2024'}–{member.term_end || '2028'}
-          </span>
-        </div>
       </div>
 
       {/* 2. Right Side: Details & Actions */}
