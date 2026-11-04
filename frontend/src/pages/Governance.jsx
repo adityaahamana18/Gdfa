@@ -65,57 +65,57 @@ const CommitteeMemberCard = ({ member, settings }) => {
   const bioText = member.bio || (isPresident ? settings?.president_message : isSecretary ? settings?.secretary_message : 'Elected executive member actively supporting grassroots coaching, tournament organization, and district football development.');
 
   return (
-    <div className="glass-card-interactive rounded-3xl p-5 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-gdfa-red/40 transition-all duration-300 flex flex-col justify-between group h-full bg-white">
-      <div className="space-y-3.5">
-        {/* Uniform Portrait Photo Frame - Exact Same 3:4 Aspect Ratio Across All Cards */}
-        <div className="w-full aspect-[3/4] rounded-2xl overflow-hidden bg-slate-950 ring-2 ring-slate-100 group-hover:ring-gdfa-red/40 transition-all relative flex items-center justify-center shadow-inner">
-          {photo ? (
-            <>
-              {/* Soft ambient backdrop blur */}
-              <img
-                src={photo}
-                alt=""
-                aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-35 pointer-events-none"
-              />
-              {/* Full uncropped photo */}
-              <img
-                src={photo}
-                alt={member.name}
-                className="relative z-10 w-full h-full object-contain p-2 transition-transform duration-300 group-hover:scale-102"
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src = '/placeholder-person.jpg';
-                }}
-              />
-            </>
-          ) : (
-            <div className="flex flex-col items-center justify-center text-slate-500 p-4">
-              <Shield size={36} className="text-slate-400 group-hover:text-gdfa-red transition-colors" />
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-2">
-                GDFA Council
-              </span>
-            </div>
-          )}
-
-          {/* Term pill */}
-          <div className="absolute top-2.5 right-2.5 z-20">
-            <span className="text-[9px] font-mono font-bold bg-slate-900/80 backdrop-blur-xs text-white px-2 py-0.5 rounded-full border border-white/10">
-              {member.term_start || '2024'}–{member.term_end || '2028'}
+    <div className="glass-card-interactive rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-gdfa-red/40 transition-all duration-300 flex flex-col xs:flex-row items-center xs:items-stretch gap-4 sm:gap-5 group h-full bg-white">
+      {/* 1. Left Side: Standard Fixed 3:4 Aspect-Ratio Photo Container */}
+      <div className="w-28 sm:w-32 aspect-[3/4] rounded-2xl overflow-hidden bg-slate-950 ring-2 ring-slate-100 group-hover:ring-gdfa-red/40 transition-all relative shrink-0 shadow-inner flex items-center justify-center">
+        {photo ? (
+          <>
+            {/* Ambient background blur */}
+            <img
+              src={photo}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-35 pointer-events-none"
+            />
+            {/* Full uncropped photo */}
+            <img
+              src={photo}
+              alt={member.name}
+              className="relative z-10 w-full h-full object-contain p-1.5 transition-transform duration-300 group-hover:scale-103"
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = '/placeholder-person.jpg';
+              }}
+            />
+          </>
+        ) : (
+          <div className="flex flex-col items-center justify-center text-slate-500 p-2">
+            <Shield size={30} className="text-slate-400 group-hover:text-gdfa-red transition-colors" />
+            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 mt-1.5">
+              GDFA
             </span>
           </div>
-        </div>
+        )}
 
-        {/* Member Designation & Name */}
-        <div className="space-y-1.5">
-          <div className="flex items-center gap-1.5">
-            <span className={`inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${badgeColor} truncate max-w-full`}>
+        {/* Tenure Watermark Pill */}
+        <div className="absolute bottom-1.5 left-1.5 right-1.5 z-20 text-center">
+          <span className="text-[8.5px] sm:text-[9px] font-mono font-bold bg-slate-900/85 backdrop-blur-xs text-slate-200 px-1.5 py-0.5 rounded-md border border-white/10 block truncate">
+            {member.term_start || '2024'}–{member.term_end || '2028'}
+          </span>
+        </div>
+      </div>
+
+      {/* 2. Right Side: Details & Actions */}
+      <div className="flex-1 min-w-0 flex flex-col justify-between py-0.5 space-y-2 text-center xs:text-left">
+        <div className="space-y-1">
+          <div className="flex items-center justify-center xs:justify-start gap-1.5">
+            <span className={`inline-flex items-center gap-1 text-[9.5px] sm:text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${badgeColor} truncate max-w-full`}>
               <RoleIcon size={11} className="shrink-0" />
               <span className="truncate">{member.designation}</span>
             </span>
           </div>
 
-          <h3 className="font-heading font-black text-slate-900 text-base sm:text-lg leading-snug tracking-tight group-hover:text-gdfa-red transition-colors truncate">
+          <h3 className="font-heading font-black text-slate-900 text-base sm:text-lg leading-tight tracking-tight group-hover:text-gdfa-red transition-colors truncate">
             {member.name}
           </h3>
 
@@ -123,19 +123,19 @@ const CommitteeMemberCard = ({ member, settings }) => {
             {councilLabel}
           </span>
 
-          <p className="text-xs text-slate-600 leading-relaxed line-clamp-2 min-h-[2rem] pt-0.5">
+          <p className="text-xs text-slate-600 leading-relaxed line-clamp-2 pt-0.5">
             {bioText}
           </p>
         </div>
-      </div>
 
-      {/* Card Footer: Uniform Baseline Across All Cards */}
-      <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-        <span className="flex items-center gap-1 font-bold text-emerald-700">
-          <CheckCircle2 size={13} className="shrink-0" />
-          <span>Accredited Officer</span>
-        </span>
-        <span className="font-mono text-slate-400 text-[10px]">GDFA Executive</span>
+        {/* Bottom Baseline Bar */}
+        <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] sm:text-[11px] text-slate-500">
+          <span className="flex items-center gap-1 font-bold text-emerald-700">
+            <CheckCircle2 size={12} className="shrink-0" />
+            <span>Accredited Officer</span>
+          </span>
+          <span className="font-mono text-slate-400 text-[10px]">GDFA Executive</span>
+        </div>
       </div>
     </div>
   );
@@ -339,7 +339,7 @@ export const Governance = () => {
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
               <Reveal direction="up">
                 <CommitteeMemberCard member={president} settings={settings} />
               </Reveal>
@@ -364,7 +364,7 @@ export const Governance = () => {
               </div>
             </Reveal>
 
-            <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6">
+            <StaggerContainer className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
               {vicePresidents.map((vp) => (
                 <StaggerItem key={vp.id}>
                   <CommitteeMemberCard member={vp} settings={settings} />
@@ -391,7 +391,7 @@ export const Governance = () => {
               </div>
             </Reveal>
 
-            <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6">
+            <StaggerContainer className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
               {showSecretaries && secretaries.map((sec) => (
                 <StaggerItem key={sec.id}>
                   <CommitteeMemberCard member={sec} settings={settings} />
@@ -423,7 +423,7 @@ export const Governance = () => {
               </div>
             </Reveal>
 
-            <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6">
+            <StaggerContainer className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
               {executiveMembers.map((m) => (
                 <StaggerItem key={m.id}>
                   <CommitteeMemberCard member={m} settings={settings} />
