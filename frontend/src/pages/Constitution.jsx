@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { contentService } from '../api/client';
 import { BookOpen, Shield, Download, FileText, CheckCircle2 } from 'lucide-react';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
+import { SEO } from '../components/common/SEO';
 
 export const Constitution = () => {
   const [page, setPage] = useState(null);
@@ -19,6 +20,16 @@ export const Constitution = () => {
 
   return (
     <div className="space-y-8 sm:space-y-12 pb-20">
+      <SEO
+        title="Constitution & Statutes | Gwalior District Football Association"
+        description="Official legal constitution, statutory frameworks, regulatory codes, and disciplinary bylaws governing the Gwalior District Football Association (GDFA)."
+        canonical="https://www.gdfa.in/constitution"
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: "Constitution", url: "/constitution" }
+        ]}
+        keywords="GDFA Constitution, Football Association Statutes, GDFA Bylaws, MP Societies Registration Act, District Football Rules"
+      />
       <section className="bg-gdfa-navy text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
         <div className="max-w-7xl mx-auto space-y-3 relative z-10">
           <div className="flex items-center space-x-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-gdfa-gold">

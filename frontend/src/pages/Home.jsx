@@ -282,11 +282,11 @@ export const Home = () => {
   return (
     <div className="space-y-16 sm:space-y-24 pb-20 overflow-x-hidden">
       <SEO
-        title="GDFA – Gwalior District Football Association | Official Website"
-        description="Official website of the Gwalior District Football Association (GDFA). Governing district football, official leagues, club affiliations, referee accreditation, and executive leadership in Gwalior, Madhya Pradesh."
+        title="GDFA | Gwalior District Football Association"
+        description="Official website of Gwalior District Football Association (GDFA). Governing district football, official leagues, club affiliations, and talent development in MP."
         canonical="https://www.gdfa.in/"
         ogType="website"
-        ogImage="/logo.png"
+        ogImage="/og-image.jpg"
         keywords="GDFA, GDFA Gwalior, Gwalior District Football Association, GDFA Secretary, GDFA Secretary Vinay Kadam, Vinay Kadam, GDFA President, GDFA Office Bearers, GDFA Football Association, MPFA, AIFF"
       />
 

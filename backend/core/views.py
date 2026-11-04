@@ -81,7 +81,7 @@ def sitemap_view(request):
 
 @require_GET
 def robots_view(request):
-    content = "User-agent: *\nAllow: /\nDisallow: /admin-portal/\nDisallow: /api/\n\nSitemap: https://www.gdfa.in/sitemap.xml\nSitemap: https://www.gdfa.in/sitemap.xmz\n"
+    content = "User-agent: *\nAllow: /\n\nSitemap: https://www.gdfa.in/sitemap.xml\n"
     return HttpResponse(content, content_type='text/plain')
 
 class LoginRateThrottle(AnonRateThrottle):

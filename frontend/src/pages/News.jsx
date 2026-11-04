@@ -4,6 +4,7 @@ import { contentService } from '../api/client';
 import { Calendar, Search, ArrowRight, Eye, Tag, Newspaper } from 'lucide-react';
 import { Badge } from '../components/common/Badge';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
+import { SEO } from '../components/common/SEO';
 
 export const News = () => {
   const [articles, setArticles] = useState([]);
@@ -38,6 +39,16 @@ export const News = () => {
 
   return (
     <div className="space-y-8 sm:space-y-12 pb-20">
+      <SEO
+        title="News & Press Releases | GDFA Official Media"
+        description="Stay updated with official news, district tournament match reports, trial notices, and press releases from Gwalior District Football Association."
+        canonical="https://www.gdfa.in/news"
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: "Press & News", url: "/news" }
+        ]}
+        keywords="GDFA News, Gwalior Football Announcements, District Tournament Reports, Football Trials Notice, GDFA Press Release"
+      />
       {/* Header Banner */}
       <section className="bg-gdfa-navy text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
         <div className="max-w-7xl mx-auto space-y-3 relative z-10">

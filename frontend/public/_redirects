@@ -1,2 +1,8 @@
-/*    /index.html   200
+# Redirect apex domain to www canonical
+https://gdfa.in/* https://www.gdfa.in/:splat 301!
+http://gdfa.in/* https://www.gdfa.in/:splat 301!
+http://www.gdfa.in/* https://www.gdfa.in/:splat 301!
+
+# SPA Routing Fallback
+/* /index.html 200
 

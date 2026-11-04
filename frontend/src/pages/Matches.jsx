@@ -4,6 +4,7 @@ import { footballService } from '../api/client';
 import { Calendar, MapPin, Trophy, Filter, Clock, FileText, ChevronRight, ArrowRight, Shield } from 'lucide-react';
 import { Badge } from '../components/common/Badge';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
+import { SEO } from '../components/common/SEO';
 
 export const Matches = () => {
   const [matches, setMatches] = useState([]);
@@ -53,6 +54,17 @@ export const Matches = () => {
 
   return (
     <div className="space-y-8 sm:space-y-12 pb-20">
+      <SEO
+        title="Fixtures, Results & Standings | GDFA Matches"
+        description="Follow official Gwalior football fixtures, live match results, scorecards, and district league standings organized by GDFA in Madhya Pradesh."
+        canonical="https://www.gdfa.in/matches"
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: "Competitions", url: "/competitions" },
+          { name: "Matches & Fixtures", url: "/matches" }
+        ]}
+        keywords="GDFA Match Center, Gwalior Football Schedule, Football Fixtures, GDFA Match Results, District League Standings"
+      />
       {/* Editorial Header Banner */}
       <section className="bg-gdfa-navy text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
         <div className="max-w-7xl mx-auto space-y-3 relative z-10">

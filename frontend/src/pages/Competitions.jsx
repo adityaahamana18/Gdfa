@@ -5,6 +5,7 @@ import { Trophy, Calendar, Users, ArrowRight, Shield, Award, CheckCircle, MapPin
 import { Badge } from '../components/common/Badge';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
 import { Modal } from '../components/common/Modal';
+import { SEO } from '../components/common/SEO';
 
 export const Competitions = () => {
   const [competitions, setCompetitions] = useState([]);
@@ -48,6 +49,16 @@ export const Competitions = () => {
 
   return (
     <div className="space-y-8 sm:space-y-12 pb-20">
+      <SEO
+        title="Football Events & Tournaments | GDFA"
+        description="Explore official football tournaments, district leagues, cup championships, and standings organized by Gwalior District Football Association (GDFA)."
+        canonical="https://www.gdfa.in/competitions"
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: "Competitions", url: "/competitions" }
+        ]}
+        keywords="GDFA Tournaments, Gwalior Football League, Captain Roop Singh Gold Cup, District Football Championship, GDFA Matches"
+      />
       {/* Header Banner */}
       <section className="bg-gdfa-navy text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
         <div className="max-w-7xl mx-auto space-y-3 relative z-10">
@@ -242,7 +253,7 @@ export const Competitions = () => {
                           }`}>
                             {row.position}
                           </span>
-                          <img src={row.club_logo || '/placeholder-club.png'} alt="" className="w-6 h-6 rounded-full object-contain shrink-0" />
+                          <img src={row.club_logo || '/placeholder-club.png'} alt={row.club_name || 'Club'} className="w-6 h-6 rounded-full object-contain shrink-0" />
                           <span className="font-bold text-xs text-slate-900 truncate">{row.club_name}</span>
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0 text-xs">
@@ -277,7 +288,7 @@ export const Competitions = () => {
                         <tr key={row.id} className="hover:bg-slate-50">
                           <td className="py-2.5 px-3 text-center font-bold">{row.position}</td>
                           <td className="py-2.5 px-3 font-bold text-slate-800 flex items-center gap-2">
-                            <img src={row.club_logo || '/placeholder-club.png'} alt="" className="w-5 h-5 rounded-full object-contain" />
+                            <img src={row.club_logo || '/placeholder-club.png'} alt={row.club_name || 'Club'} className="w-5 h-5 rounded-full object-contain" />
                             <span>{row.club_name}</span>
                           </td>
                           <td className="py-2.5 px-2 text-center">{row.played}</td>
@@ -337,7 +348,7 @@ export const Competitions = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3">
                   {compOverview.clubs?.map((entry) => (
                     <div key={entry.id} className="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center space-x-3">
-                      <img src={entry.club_logo || '/placeholder-club.png'} alt="" className="w-8 h-8 rounded-full object-contain bg-white p-1" />
+                      <img src={entry.club_logo || '/placeholder-club.png'} alt={entry.club_name || 'Club'} className="w-8 h-8 rounded-full object-contain bg-white p-1" />
                       <div className="truncate">
                         <h4 className="font-bold text-xs text-slate-800 truncate">{entry.club_name}</h4>
                         <span className="text-[10px] text-slate-400 font-semibold">{entry.group_name || 'Division 1'}</span>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Lock, User, Shield, AlertCircle, Eye, EyeOff, KeyRound } from 'lucide-react';
+import { SEO } from '../components/common/SEO';
 
 export const AdminLogin = () => {
   const [username, setUsername] = useState('');
@@ -33,6 +34,11 @@ export const AdminLogin = () => {
 
   return (
     <div className="min-h-screen bg-gdfa-dark flex items-center justify-center p-4 relative overflow-hidden">
+      <SEO
+        title="Admin Portal Login | GDFA"
+        description="Administrative portal login for Gwalior District Football Association officials."
+        noindex={true}
+      />
       {/* Ambient stadium lighting */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(230,57,70,0.18)_0%,rgba(10,17,40,0.92)_50%,#060B1A_100%)] pointer-events-none" />
       <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none" />

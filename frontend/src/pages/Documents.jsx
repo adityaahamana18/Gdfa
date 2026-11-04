@@ -4,6 +4,7 @@ import { contentService } from '../api/client';
 import { FileText, Download, Calendar, Search, Shield, ArrowDownToLine } from 'lucide-react';
 import { Badge } from '../components/common/Badge';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
+import { SEO } from '../components/common/SEO';
 
 export const Documents = () => {
   const [documents, setDocuments] = useState([]);
@@ -28,6 +29,16 @@ export const Documents = () => {
 
   return (
     <div className="space-y-8 sm:space-y-12 pb-16">
+      <SEO
+        title="Official Documents & Circulars | GDFA Downloads"
+        description="Download official tournament rulebooks, club affiliation forms, player transfer forms, and administrative circulars from GDFA Gwalior."
+        canonical="https://www.gdfa.in/documents"
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: "Documents", url: "/documents" }
+        ]}
+        keywords="GDFA Documents, Tournament Regulations PDF, Club Affiliation Form, AIFF CRS Transfer, Football Circulars Gwalior"
+      />
       {/* Header Banner */}
       <section className="bg-gdfa-navy text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
         <div className="max-w-7xl mx-auto space-y-3 relative z-10">

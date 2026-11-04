@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { Badge } from '../components/common/Badge';
 import { Modal } from '../components/common/Modal';
+import { SEO } from '../components/common/SEO';
 
 export const AdminLayout = () => {
   const { user, logout, isSuperAdmin, canManageContent, canManageCompetitions, canManageCommittee } = useAuth();
@@ -93,6 +94,11 @@ export const AdminLayout = () => {
 
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
+      <SEO
+        title="Admin Control Center | GDFA"
+        description="Administrative management portal for Gwalior District Football Association officials."
+        noindex={true}
+      />
       {/* Sidebar - Desktop */}
       <aside className="hidden md:flex flex-col w-64 bg-gdfa-navy text-slate-300 border-r border-slate-800 shrink-0 select-none">
         {/* Brand Header */}

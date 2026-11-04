@@ -5,6 +5,7 @@ import { Shield, MapPin, Calendar, Mail, Phone, ExternalLink, Award, Users } fro
 import { Badge } from '../components/common/Badge';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
 import { Modal } from '../components/common/Modal';
+import { SEO } from '../components/common/SEO';
 
 export const Clubs = () => {
   const [clubs, setClubs] = useState([]);
@@ -30,6 +31,16 @@ export const Clubs = () => {
 
   return (
     <div className="space-y-8 sm:space-y-12 pb-20">
+      <SEO
+        title="Affiliated Clubs & Academies | GDFA Gwalior"
+        description="Directory of official accredited football clubs and youth academies affiliated with Gwalior District Football Association (GDFA) in Madhya Pradesh."
+        canonical="https://www.gdfa.in/clubs"
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: "Clubs & Academies", url: "/clubs" }
+        ]}
+        keywords="GDFA Clubs, Gwalior Football Clubs, Accredited Football Academies, Club Affiliation, Youth Football Gwalior"
+      />
       {/* Header Banner */}
       <section className="bg-gdfa-navy text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-5 sm:gap-6 relative z-10">
@@ -181,7 +192,7 @@ export const Clubs = () => {
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-200 text-center sm:text-left">
               <div className="w-16 h-16 rounded-full bg-white border-2 border-gdfa-gold p-2 flex items-center justify-center shrink-0 shadow-xs">
-                <img src={selectedClub.effective_logo || selectedClub.logo_url} alt="" className="max-h-full object-contain" />
+                <img src={selectedClub.effective_logo || selectedClub.logo_url} alt={selectedClub.name || 'Football Club Crest'} className="max-h-full object-contain" />
               </div>
               <div className="space-y-1">
                 <Badge variant={selectedClub.affiliation_status === 'AFFILIATED' ? 'success' : 'warning'} size="sm">

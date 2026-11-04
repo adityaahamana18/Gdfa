@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { enquiryService } from '../api/client';
 import { Shield, Send, CheckCircle2, AlertCircle, ArrowRight } from 'lucide-react';
+import { SEO } from '../components/common/SEO';
 
 export const GetInvolved = () => {
   const [formData, setFormData] = useState({
@@ -69,6 +70,16 @@ export const GetInvolved = () => {
 
   return (
     <div className="space-y-6 sm:space-y-12 pb-16">
+      <SEO
+        title="Player Trials, Club Registration & Affiliation | GDFA"
+        description="Register for youth football trials, apply for club affiliation, or sign up for coach and referee seminars with Gwalior District Football Association."
+        canonical="https://www.gdfa.in/get-involved"
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: "Get Involved", url: "/get-involved" }
+        ]}
+        keywords="Football Trials Gwalior, GDFA Player Registration, Club Affiliation Application, Referee Clinic Registration, Youth Football Academy Entry"
+      />
       {/* Header Banner */}
       <section className="bg-gdfa-navy text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
         {/* Subtle background photo with high-contrast overlay */}

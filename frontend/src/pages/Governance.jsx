@@ -195,12 +195,11 @@ export const Governance = () => {
   return (
     <div className="space-y-8 sm:space-y-12 pb-24 overflow-x-hidden">
       <SEO
-        title="GDFA Executive Committee & Governance Council | Gwalior District Football Association"
-        description="Official Executive Committee and governance roster of the Gwalior District Football Association (GDFA). Elected council office bearers governing football in Gwalior."
+        title="GDFA Office Bearers | Leadership Team"
+        description="Official Executive Committee and office bearers of Gwalior District Football Association (GDFA). Governing district football under MPFA & AIFF charter."
         canonical="https://www.gdfa.in/governance"
         breadcrumbs={[
           { name: "Home", url: "/" },
-          { name: "GDFA Office Bearers", url: "/office-bearers" },
           { name: "Executive Committee", url: "/governance" }
         ]}
         keywords="GDFA Executive Committee, GDFA Governance, GDFA Office Bearers, GDFA Secretary, GDFA President, Vinay Kadam, Jyoditya Bhadoriya"

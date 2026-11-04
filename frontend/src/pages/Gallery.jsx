@@ -5,6 +5,7 @@ import { Image, Video, Calendar, Eye, X, ChevronRight } from 'lucide-react';
 import { Badge } from '../components/common/Badge';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
 import { Modal } from '../components/common/Modal';
+import { SEO } from '../components/common/SEO';
 
 export const Gallery = () => {
   const [albums, setAlbums] = useState([]);
@@ -23,6 +24,16 @@ export const Gallery = () => {
 
   return (
     <div className="space-y-8 sm:space-y-12 pb-20">
+      <SEO
+        title="Official Photo Gallery & Visual Media | GDFA"
+        description="Official matchday photography, tournament ceremonies, and grassroots festival photo albums from Gwalior District Football Association."
+        canonical="https://www.gdfa.in/gallery"
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: "Media Gallery", url: "/gallery" }
+        ]}
+        keywords="GDFA Photos, Gwalior Football Images, Tournament Ceremonies, Matchday Gallery, Trophy Presentations"
+      />
       {/* Header Banner */}
       <section className="bg-gdfa-navy text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
         <div className="max-w-7xl mx-auto space-y-3 relative z-10">

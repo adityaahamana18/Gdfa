@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { siteService, enquiryService } from '../api/client';
 import { Clock, Send, CheckCircle2, AlertCircle, Shield, Award, Users, Check, Phone, Mail, MapPin, ArrowRight, PhoneCall } from 'lucide-react';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
+import { SEO } from '../components/common/SEO';
 
 export const Contact = () => {
   const [settings, setSettings] = useState(null);
@@ -65,8 +66,41 @@ export const Contact = () => {
 
   if (loading) return <LoadingSpinner fullPage text="Loading Secretariat Contact Details..." />;
 
+  const contactSchema = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact GDFA Secretariat",
+    "description": "Direct communication desk and official address of Gwalior District Football Association.",
+    "url": "https://www.gdfa.in/contact",
+    "mainEntity": {
+      "@type": "SportsOrganization",
+      "name": "Gwalior District Football Association",
+      "telephone": settings?.phone || "+91 9806123123",
+      "email": settings?.email || "gdfagwalior@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": settings?.address || "Captain Roop Singh Stadium",
+        "addressLocality": "Gwalior",
+        "addressRegion": "Madhya Pradesh",
+        "postalCode": "474002",
+        "addressCountry": "IN"
+      }
+    }
+  };
+
   return (
     <div className="space-y-8 sm:space-y-14 pb-20">
+      <SEO
+        title="Contact GDFA | Gwalior District Football Association"
+        description="Get in touch with the Gwalior District Football Association secretariat for club affiliations, player trials, tournament entries, and official inquiries."
+        canonical="https://www.gdfa.in/contact"
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: "Contact Secretariat", url: "/contact" }
+        ]}
+        schema={contactSchema}
+        keywords="Contact GDFA, GDFA Office Gwalior, Captain Roop Singh Stadium Gwalior, GDFA Phone Number, Football Association Secretariat Email"
+      />
       {/* Header Banner with Rich Stadium Contrast */}
       <section className="bg-gdfa-navy text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
         {/* Subtle background photo with high-contrast overlay */}

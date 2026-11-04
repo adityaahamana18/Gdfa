@@ -62,8 +62,8 @@ export const About = () => {
   return (
     <div className="space-y-8 sm:space-y-12 pb-20">
       <SEO
-        title="About GDFA – Heritage, Charter & Governance | Gwalior District Football Association"
-        description="Discover the 70+ year legacy of the Gwalior District Football Association (GDFA). Founded in 1952, governing football tournaments, club development, and youth pathways in Gwalior, MP."
+        title="About GDFA | Gwalior District Football Association"
+        description="Discover the 70+ year legacy of the Gwalior District Football Association (GDFA). Founded in 1952, governing football tournaments and youth pathways in MP."
         canonical="https://www.gdfa.in/about"
         breadcrumbs={[
           { name: "Home", url: "/" },

@@ -10,10 +10,11 @@ export const SEO = ({
   description,
   canonical = 'https://www.gdfa.in/',
   ogType = 'website',
-  ogImage = 'https://www.gdfa.in/logo.png',
+  ogImage = 'https://www.gdfa.in/og-image.jpg',
   schema = null,
   breadcrumbs = null,
   keywords = 'GDFA, GDFA Gwalior, Gwalior District Football Association, GDFA Secretary, GDFA Secretary Vinay Kadam, Vinay Kadam, GDFA President, GDFA Office Bearers, MPFA, AIFF',
+  noindex = false,
 }) => {
   useEffect(() => {
     // 1. Update Title
@@ -40,7 +41,7 @@ export const SEO = ({
     if (keywords) {
       setMetaTag('name', 'keywords', keywords);
     }
-    setMetaTag('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+    setMetaTag('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
 
     // 3. Set Canonical Link
     if (canonical) {
@@ -63,7 +64,13 @@ export const SEO = ({
     if (ogImage) {
       const fullImg = ogImage.startsWith('http') ? ogImage : `https://www.gdfa.in${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
       setMetaTag('property', 'og:image', fullImg);
+      setMetaTag('property', 'og:image:secure_url', fullImg);
       setMetaTag('property', 'og:image:alt', title || 'GDFA Official');
+      if (fullImg.includes('og-image.jpg')) {
+        setMetaTag('property', 'og:image:width', '1200');
+        setMetaTag('property', 'og:image:height', '630');
+        setMetaTag('property', 'og:image:type', 'image/jpeg');
+      }
     }
 
     // 5. Set Twitter Card Tags
@@ -73,6 +80,7 @@ export const SEO = ({
     if (ogImage) {
       const fullImg = ogImage.startsWith('http') ? ogImage : `https://www.gdfa.in${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
       setMetaTag('name', 'twitter:image', fullImg);
+      setMetaTag('name', 'twitter:image:alt', title || 'GDFA Official');
     }
 
     // 6. Inject JSON-LD Structured Data
@@ -118,7 +126,7 @@ export const SEO = ({
     } else {
       scriptEl.textContent = '';
     }
-  }, [title, description, canonical, ogType, ogImage, schema, breadcrumbs, keywords]);
+  }, [title, description, canonical, ogType, ogImage, schema, breadcrumbs, keywords, noindex]);
 
   return null;
 };

@@ -1,11 +1,4 @@
-# Official robots.txt for Gwalior District Football Association (GDFA)
-# Primary Canonical Host: https://www.gdfa.in/
-
 User-agent: *
 Allow: /
-Disallow: /admin-portal/
-Disallow: /api/
 
-# Sitemaps
 Sitemap: https://www.gdfa.in/sitemap.xml
-Sitemap: https://www.gdfa.in/sitemap.xmz

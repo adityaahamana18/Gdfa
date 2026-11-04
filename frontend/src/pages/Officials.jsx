@@ -4,6 +4,7 @@ import { footballService } from '../api/client';
 import { Award, Shield, UserCheck, Calendar, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Badge } from '../components/common/Badge';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
+import { SEO } from '../components/common/SEO';
 
 export const Officials = () => {
   const [officials, setOfficials] = useState([]);
@@ -25,6 +26,16 @@ export const Officials = () => {
 
   return (
     <div className="space-y-8 sm:space-y-12 pb-20">
+      <SEO
+        title="Accredited Coaches, Referees & Officials | GDFA"
+        description="Official directory of certified AIFF referees, licensed football coaches, and district talent scouting programs under GDFA Gwalior, Madhya Pradesh."
+        canonical="https://www.gdfa.in/officials"
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: "Technical & Officials", url: "/officials" }
+        ]}
+        keywords="GDFA Match Officials, AIFF Referees Gwalior, Certified Football Coaches, Match Commissioner, Football Scouting Trials"
+      />
       {/* Header Banner */}
       <section className="bg-gdfa-navy text-white py-10 sm:py-16 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-5 sm:gap-6 relative z-10">

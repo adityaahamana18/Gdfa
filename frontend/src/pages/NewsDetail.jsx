@@ -4,6 +4,7 @@ import { contentService } from '../api/client';
 import { Calendar, User, Eye, ArrowLeft, Share2, Tag, Shield } from 'lucide-react';
 import { Badge } from '../components/common/Badge';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
+import { SEO } from '../components/common/SEO';
 
 export const NewsDetail = () => {
   const { slug } = useParams();
@@ -20,8 +21,45 @@ export const NewsDetail = () => {
   if (loading) return <LoadingSpinner fullPage text="Retrieving article..." />;
   if (!article) return <div className="text-center py-20 text-slate-500">Article not found.</div>;
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    "headline": article.title,
+    "description": article.summary || article.title,
+    "image": article.cover_image || "https://www.gdfa.in/og-image.jpg",
+    "datePublished": article.published_at || article.created_at,
+    "dateModified": article.updated_at || article.published_at || article.created_at,
+    "author": {
+      "@type": "Person",
+      "name": article.author_name || "GDFA Media Officer"
+    },
+    "publisher": {
+      "@type": "SportsOrganization",
+      "name": "Gwalior District Football Association",
+      "logo": "https://www.gdfa.in/logo.png"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `https://www.gdfa.in/news/${article.slug}`
+    }
+  };
+
   return (
     <article className="space-y-6 sm:space-y-10 pb-20">
+      <SEO
+        title={`${article.title} | GDFA Official News`}
+        description={article.summary ? (article.summary.length > 160 ? article.summary.slice(0, 157) + '...' : article.summary) : 'Official press release and announcement published by Gwalior District Football Association.'}
+        canonical={`https://www.gdfa.in/news/${article.slug}`}
+        ogType="article"
+        ogImage={article.cover_image || "/og-image.jpg"}
+        schema={articleSchema}
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: "News", url: "/news" },
+          { name: article.title, url: `/news/${article.slug}` }
+        ]}
+        keywords={`GDFA News, ${article.title}, Gwalior District Football, ${article.category_name || 'Football News'}`}
+      />
       {/* Banner */}
       <section className="bg-gdfa-navy text-white py-10 sm:py-14 px-3.5 sm:px-6 lg:px-8 border-b-4 border-gdfa-red relative overflow-hidden">
         <div className="max-w-4xl mx-auto space-y-3 sm:space-y-4">

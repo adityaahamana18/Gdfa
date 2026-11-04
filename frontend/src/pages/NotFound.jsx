@@ -1,10 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Shield, Home, ArrowLeft } from 'lucide-react';
+import { SEO } from '../components/common/SEO';
 
 export const NotFound = () => {
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4 py-16">
+      <SEO
+        title="404 Page Not Found | GDFA"
+        description="The requested page could not be located in the GDFA database registry."
+        noindex={true}
+      />
       <div className="max-w-md w-full text-center bg-white p-10 rounded-3xl border border-slate-200 shadow-sm space-y-5">
         <div className="w-16 h-16 rounded-2xl bg-red-50 text-gdfa-red mx-auto flex items-center justify-center font-black text-2xl">
           404
