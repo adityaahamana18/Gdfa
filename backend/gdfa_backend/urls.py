@@ -8,6 +8,7 @@ from core.views import (
     health_check, sitemap_view, robots_view,
     AuthLoginView, AuthMeView, AuthLogoutView,
     AuthPasswordResetView, AuthChangePasswordView,
+    AuthRequestOtpView, AuthVerifyOtpResetView,
     UserViewSet, SiteSettingView, AuditLogViewSet, DashboardStatsView
 )
 from content.views import (
@@ -74,6 +75,8 @@ urlpatterns = [
     path('api/auth/logout/', AuthLogoutView.as_view(), name='auth-logout'),
     path('api/auth/reset-password/', AuthPasswordResetView.as_view(), name='auth-reset-password'),
     path('api/auth/change-password/', AuthChangePasswordView.as_view(), name='auth-change-password'),
+    path('api/auth/request-otp/', AuthRequestOtpView.as_view(), name='auth-request-otp'),
+    path('api/auth/verify-otp-reset/', AuthVerifyOtpResetView.as_view(), name='auth-verify-otp-reset'),
     
     # System settings & stats
     path('api/settings/', SiteSettingView.as_view(), name='site-settings'),
