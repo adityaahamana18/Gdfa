@@ -18,32 +18,68 @@ from governance.models import CommitteeMember
 from enquiries.models import Enquiry
 
 SITEMAP_XML_CONTENT = """<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gdfagwalior.com/</loc><lastmod>2026-11-04</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://gdfagwalior.com/about</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://gdfagwalior.com/governance</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://gdfagwalior.com/constitution</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gdfagwalior.com/competitions</loc><lastmod>2026-11-04</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://gdfagwalior.com/matches</loc><lastmod>2026-11-04</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://gdfagwalior.com/clubs</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://gdfagwalior.com/officials</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gdfagwalior.com/news</loc><lastmod>2026-11-04</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://gdfagwalior.com/news/gwalior-under-15-football-league-2026-inaugurated</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gdfagwalior.com/gallery</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gdfagwalior.com/documents</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gdfagwalior.com/get-involved</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://gdfagwalior.com/contact</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://gdfagwalior.com/privacy-policy</loc><lastmod>2026-11-04</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://gdfagwalior.com/terms</loc><lastmod>2026-11-04</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+  <url><loc>https://gdfa.in/</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://gdfa.in/about</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gdfa.in/governance</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gdfa.in/constitution</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gdfa.in/competitions</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gdfa.in/matches</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gdfa.in/clubs</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gdfa.in/officials</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gdfa.in/news</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gdfa.in/news/gwalior-under-15-football-league-2026-inaugurated</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gdfa.in/gallery</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gdfa.in/documents</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gdfa.in/get-involved</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gdfa.in/contact</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gdfa.in/privacy-policy</loc><lastmod>2026-11-05</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://gdfa.in/terms</loc><lastmod>2026-11-05</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>"""
 
 @require_GET
 def sitemap_view(request):
+    try:
+        from content.models import NewsArticle
+        articles = NewsArticle.objects.filter(is_published=True).order_by('-published_at')[:50]
+        if articles.exists():
+            xml_lines = [
+                '<?xml version="1.0" encoding="UTF-8"?>',
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+                '        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"',
+                '        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9',
+                '        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">',
+                '  <url><loc>https://gdfa.in/</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>',
+                '  <url><loc>https://gdfa.in/about</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>',
+                '  <url><loc>https://gdfa.in/governance</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>',
+                '  <url><loc>https://gdfa.in/constitution</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>',
+                '  <url><loc>https://gdfa.in/competitions</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>',
+                '  <url><loc>https://gdfa.in/matches</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>',
+                '  <url><loc>https://gdfa.in/clubs</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>',
+                '  <url><loc>https://gdfa.in/officials</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>',
+                '  <url><loc>https://gdfa.in/news</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>',
+                '  <url><loc>https://gdfa.in/gallery</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>',
+                '  <url><loc>https://gdfa.in/documents</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>',
+                '  <url><loc>https://gdfa.in/get-involved</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>',
+                '  <url><loc>https://gdfa.in/contact</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>',
+                '  <url><loc>https://gdfa.in/privacy-policy</loc><lastmod>2026-11-05</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>',
+                '  <url><loc>https://gdfa.in/terms</loc><lastmod>2026-11-05</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>'
+            ]
+            for a in articles:
+                last_mod = (a.updated_at or a.published_at).strftime('%Y-%m-%d')
+                xml_lines.append(f'  <url><loc>https://gdfa.in/news/{a.slug}</loc><lastmod>{last_mod}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>')
+            xml_lines.append('</urlset>')
+            return HttpResponse('\n'.join(xml_lines), content_type='application/xml')
+    except Exception:
+        pass
     return HttpResponse(SITEMAP_XML_CONTENT, content_type='application/xml')
 
 @require_GET
 def robots_view(request):
-    content = "User-agent: *\nAllow: /\nDisallow: /admin-portal/\nDisallow: /api/\n\nSitemap: https://gdfagwalior.com/sitemap.xml\nSitemap: https://gdfagwalior.com/sitemap.xmz\n"
+    content = "User-agent: *\nAllow: /\nDisallow: /admin-portal/\nDisallow: /api/\n\nSitemap: https://gdfa.in/sitemap.xml\nSitemap: https://gdfa.in/sitemap.xmz\n"
     return HttpResponse(content, content_type='text/plain')
 
 class LoginRateThrottle(AnonRateThrottle):

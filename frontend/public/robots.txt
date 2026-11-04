@@ -5,6 +5,5 @@ Disallow: /admin-portal/
 Disallow: /api/
 
 # Sitemaps
-Sitemap: https://gdfagwalior.com/sitemap.xml
-Sitemap: https://gdfagwalior.com/sitemap.xmz
-
+Sitemap: https://gdfa.in/sitemap.xml
+Sitemap: https://gdfa.in/sitemap.xmz
