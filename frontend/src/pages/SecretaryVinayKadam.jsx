@@ -40,7 +40,7 @@ export const SecretaryVinayKadam = ({ settings }) => {
 
   const breadcrumbs = [
     { name: "Home", url: "/" },
-    { name: "GDFA Office Bearers", url: "/office-bearers" },
+    { name: "Executive Committee", url: "/governance" },
     { name: "Vinay Kadam (Secretary)", url: "/secretary-vinay-kadam" }
   ];
 
@@ -63,7 +63,7 @@ export const SecretaryVinayKadam = ({ settings }) => {
           <div className="max-w-7xl mx-auto flex items-center space-x-2">
             <Link to="/" className="hover:text-white transition">Home</Link>
             <span>/</span>
-            <Link to="/office-bearers" className="hover:text-white transition">GDFA Office Bearers</Link>
+            <Link to="/governance" className="hover:text-white transition">Executive Committee</Link>
             <span>/</span>
             <span className="text-gdfa-gold font-bold">Vinay Kadam (Secretary)</span>
           </div>
@@ -131,10 +131,10 @@ export const SecretaryVinayKadam = ({ settings }) => {
                 {/* Quick CTA Links */}
                 <div className="pt-3 flex flex-wrap items-center justify-center md:justify-start gap-3">
                   <Link
-                    to="/office-bearers"
+                    to="/governance"
                     className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-xl text-xs font-bold border border-white/20 transition"
                   >
-                    <span>View All Office Bearers</span>
+                    <span>Executive Committee</span>
                     <ArrowRight size={13} />
                   </Link>
                   <Link
@@ -249,21 +249,21 @@ export const SecretaryVinayKadam = ({ settings }) => {
           {/* Navigation to Leadership & Homepage */}
           <section className="bg-slate-100 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border border-slate-200">
             <div>
-              <h3 className="font-heading font-black text-sm text-slate-900 uppercase">Explore GDFA Leadership</h3>
+              <h3 className="font-heading font-black text-sm text-slate-900 uppercase">GDFA Administration</h3>
               <p className="text-xs text-slate-500">Learn more about the Executive Committee and governance charter of GDFA.</p>
             </div>
             <div className="flex items-center gap-3">
               <Link
-                to="/president"
+                to="/"
                 className="text-xs font-bold text-gdfa-navy hover:text-gdfa-red bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs transition"
               >
-                President Profile
+                GDFA Homepage
               </Link>
               <Link
-                to="/office-bearers"
+                to="/governance"
                 className="text-xs font-bold text-white bg-gdfa-navy hover:bg-gdfa-blue px-3.5 py-2 rounded-xl shadow-2xs transition"
               >
-                All Office Bearers
+                Executive Committee
               </Link>
             </div>
           </section>

@@ -123,26 +123,6 @@ const CommitteeMemberCard = ({ member, settings }) => {
           <p className="text-xs text-slate-600 leading-relaxed line-clamp-2 pt-0.5">
             {bioText}
           </p>
-
-          {isSecretary && (
-            <Link
-              to="/secretary-vinay-kadam"
-              className="inline-flex items-center gap-1 text-[11px] font-bold text-gdfa-red hover:text-gdfa-crimson pt-1 underline"
-            >
-              <span>View Full Secretary Profile</span>
-              <ArrowRight size={11} />
-            </Link>
-          )}
-
-          {isPresident && (
-            <Link
-              to="/president"
-              className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 hover:text-amber-900 pt-1 underline"
-            >
-              <span>View Full President Profile</span>
-              <ArrowRight size={11} />
-            </Link>
-          )}
         </div>
 
         {/* Bottom Baseline Bar */}

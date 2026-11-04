@@ -214,67 +214,17 @@ export const Navbar = ({ settings }) => {
                 </AnimatePresence>
               </div>
 
-              {/* Leadership & Office Bearers Dropdown */}
-              <div 
-                className="relative"
-                onMouseEnter={() => setActiveDropdown('leadership')}
-                onMouseLeave={() => setActiveDropdown(null)}
+              {/* Executive Committee - Top Level Direct Link */}
+              <Link
+                to="/governance"
+                className={`px-3 py-2 text-xs font-extrabold uppercase tracking-wider rounded-md transition ${
+                  isActive('/governance') 
+                    ? 'text-gdfa-red bg-red-50/80 shadow-2xs' 
+                    : 'text-slate-700 hover:text-gdfa-navy hover:bg-slate-50'
+                }`}
               >
-                <button
-                  type="button"
-                  onClick={() => setActiveDropdown(activeDropdown === 'leadership' ? null : 'leadership')}
-                  aria-expanded={activeDropdown === 'leadership'}
-                  className={`flex items-center gap-1 px-3 py-2 text-xs font-extrabold uppercase tracking-wider rounded-md transition ${
-                    isDropdownActive(['/office-bearers', '/secretary-vinay-kadam', '/president', '/governance'])
-                      ? 'text-gdfa-red bg-red-50/80 shadow-2xs' 
-                      : 'text-slate-700 hover:text-gdfa-navy hover:bg-slate-50'
-                  }`}
-                >
-                  <span>Leadership</span>
-                  <ChevronDown size={13} className={`transition-transform duration-200 ${activeDropdown === 'leadership' ? 'rotate-180' : ''}`} />
-                </button>
-
-                <AnimatePresence>
-                  {activeDropdown === 'leadership' && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 6, scale: 0.98 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                      transition={{ duration: 0.16, ease: MOTION_EASE }}
-                      className="absolute left-0 mt-1 w-64 bg-white rounded-xl shadow-xl border border-slate-100 py-2 z-50"
-                    >
-                      <Link
-                        to="/office-bearers"
-                        className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition"
-                      >
-                        <span className="block font-extrabold text-gdfa-navy">GDFA Office Bearers</span>
-                        <span className="block text-[10px] text-slate-400 font-normal">Complete leadership council directory</span>
-                      </Link>
-                      <Link
-                        to="/secretary-vinay-kadam"
-                        className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                      >
-                        <span className="block font-extrabold text-gdfa-red">Secretary Vinay Kadam</span>
-                        <span className="block text-[10px] text-slate-400 font-normal">Secretariat profile & contributions</span>
-                      </Link>
-                      <Link
-                        to="/president"
-                        className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                      >
-                        <span className="block font-extrabold text-amber-700">President Jyoditya Bhadoriya</span>
-                        <span className="block text-[10px] text-slate-400 font-normal">Executive board president profile</span>
-                      </Link>
-                      <Link
-                        to="/governance"
-                        className="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                      >
-                        <span className="block font-extrabold">Executive Committee</span>
-                        <span className="block text-[10px] text-slate-400 font-normal">Elected committee working council</span>
-                      </Link>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+                Executive Committee
+              </Link>
 
               {/* Competitions Dropdown */}
               <div 
@@ -510,61 +460,22 @@ export const Navbar = ({ settings }) => {
                 )}
               </div>
 
-              {/* Accordion: Leadership & Office Bearers */}
-              <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
-                <button
-                  type="button"
-                  onClick={() => setMobileAccordion(mobileAccordion === 'leadership' ? null : 'leadership')}
-                  className="w-full flex items-center justify-between p-3.5 text-xs font-heading font-black uppercase tracking-wider text-slate-900 bg-slate-50/70 hover:bg-slate-100 transition"
-                >
-                  <span className="flex items-center gap-2">
-                    <Users size={15} className="text-gdfa-navy" />
-                    <span>GDFA Leadership</span>
-                  </span>
-                  <ChevronDown
-                    size={16}
-                    className={`transition-transform duration-200 text-slate-500 ${
-                      mobileAccordion === 'leadership' ? 'rotate-180 text-gdfa-red' : ''
-                    }`}
-                  />
-                </button>
-                {mobileAccordion === 'leadership' && (
-                  <div className="p-2 space-y-1 bg-white border-t border-slate-100 animate-in fade-in duration-150">
-                    <Link
-                      to="/office-bearers"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition"
-                    >
-                      <span className="block text-slate-900 font-extrabold">GDFA Office Bearers</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">Complete leadership council directory</span>
-                    </Link>
-                    <Link
-                      to="/secretary-vinay-kadam"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                    >
-                      <span className="block text-gdfa-red font-extrabold">Secretary Vinay Kadam</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">Secretariat profile & contributions</span>
-                    </Link>
-                    <Link
-                      to="/president"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                    >
-                      <span className="block text-amber-700 font-extrabold">President Jyoditya Bhadoriya</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">Executive board president profile</span>
-                    </Link>
-                    <Link
-                      to="/governance"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-3 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-gdfa-red transition border-t border-slate-50"
-                    >
-                      <span className="block text-slate-900">Executive Committee</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">Elected committee working council</span>
-                    </Link>
-                  </div>
-                )}
-              </div>
+              {/* Direct Top-Level: Executive Committee */}
+              <Link
+                to="/governance"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center justify-between p-3.5 rounded-xl font-heading font-black text-xs uppercase tracking-wider transition ${
+                  isActive('/governance')
+                    ? 'bg-red-50 text-gdfa-red border border-red-200'
+                    : 'text-slate-800 hover:bg-slate-50 border border-slate-100'
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  <Users size={15} className="text-gdfa-navy" />
+                  <span>Executive Committee</span>
+                </span>
+                <ArrowRight size={14} className="text-slate-400" />
+              </Link>
 
               {/* Accordion 2: Competitions & Matches */}
               <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">

@@ -24,8 +24,6 @@ SITEMAP_XML_CONTENT = """<?xml version="1.0" encoding="UTF-8"?>
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url><loc>https://www.gdfa.in/</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://www.gdfa.in/secretary-vinay-kadam</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://www.gdfa.in/president</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://www.gdfa.in/office-bearers</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
   <url><loc>https://www.gdfa.in/governance</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
   <url><loc>https://www.gdfa.in/about</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
   <url><loc>https://www.gdfa.in/constitution</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
@@ -57,8 +55,6 @@ def sitemap_view(request):
                 '        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">',
                 '  <url><loc>https://www.gdfa.in/</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>',
                 '  <url><loc>https://www.gdfa.in/secretary-vinay-kadam</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>',
-                '  <url><loc>https://www.gdfa.in/president</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>',
-                '  <url><loc>https://www.gdfa.in/office-bearers</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>',
                 '  <url><loc>https://www.gdfa.in/governance</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>',
                 '  <url><loc>https://www.gdfa.in/about</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>',
                 '  <url><loc>https://www.gdfa.in/constitution</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>',

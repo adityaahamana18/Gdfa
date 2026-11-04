@@ -27,8 +27,6 @@ import { Documents } from './pages/Documents';
 import { GetInvolved } from './pages/GetInvolved';
 import { Contact } from './pages/Contact';
 import { SecretaryVinayKadam } from './pages/SecretaryVinayKadam';
-import { PresidentProfile } from './pages/PresidentProfile';
-import { OfficeBearers } from './pages/OfficeBearers';
 import { NotFound } from './pages/NotFound';
 
 // Admin Portal
@@ -143,9 +141,7 @@ export default function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/governance" element={<Governance />} />
-                <Route path="/office-bearers" element={<OfficeBearers settings={settings} />} />
                 <Route path="/secretary-vinay-kadam" element={<SecretaryVinayKadam settings={settings} />} />
-                <Route path="/president" element={<PresidentProfile settings={settings} />} />
                 <Route path="/constitution" element={<Constitution />} />
                 <Route path="/competitions" element={<Competitions />} />
                 <Route path="/matches" element={<Matches />} />
