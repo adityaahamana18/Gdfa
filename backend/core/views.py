@@ -4,7 +4,7 @@ from rest_framework.response import Response
 from rest_framework.authtoken.models import Token
 from rest_framework.throttling import AnonRateThrottle
 from django.contrib.auth import authenticate
-from django.http import JsonResponse
+from django.http import JsonResponse, HttpResponse
 from django.views.decorators.http import require_GET
 from .models import User, SiteSetting, AuditLog
 from .serializers import UserSerializer, UserCreateUpdateSerializer, SiteSettingSerializer, AuditLogSerializer
@@ -15,6 +15,35 @@ from content.models import NewsArticle, GalleryAlbum, Document
 from football.models import Match, Competition, Club
 from governance.models import CommitteeMember
 from enquiries.models import Enquiry
+
+SITEMAP_XML_CONTENT = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://gdfagwalior.com/</loc><lastmod>2026-11-04</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://gdfagwalior.com/about</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gdfagwalior.com/governance</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gdfagwalior.com/constitution</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gdfagwalior.com/competitions</loc><lastmod>2026-11-04</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gdfagwalior.com/matches</loc><lastmod>2026-11-04</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gdfagwalior.com/clubs</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gdfagwalior.com/officials</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gdfagwalior.com/news</loc><lastmod>2026-11-04</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gdfagwalior.com/news/gwalior-under-15-football-league-2026-inaugurated</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gdfagwalior.com/gallery</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gdfagwalior.com/documents</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gdfagwalior.com/get-involved</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gdfagwalior.com/contact</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gdfagwalior.com/privacy-policy</loc><lastmod>2026-11-04</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://gdfagwalior.com/terms</loc><lastmod>2026-11-04</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+</urlset>"""
+
+@require_GET
+def sitemap_view(request):
+    return HttpResponse(SITEMAP_XML_CONTENT, content_type='application/xml')
+
+@require_GET
+def robots_view(request):
+    content = "User-agent: *\nAllow: /\nDisallow: /admin-portal/\nDisallow: /api/\n\nSitemap: https://gdfagwalior.com/sitemap.xml\nSitemap: https://gdfagwalior.com/sitemap.xmz\n"
+    return HttpResponse(content, content_type='text/plain')
 
 class LoginRateThrottle(AnonRateThrottle):
     scope = 'login'

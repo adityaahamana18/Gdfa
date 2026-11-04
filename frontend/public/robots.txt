@@ -1,0 +1,9 @@
+# Official robots.txt for Gwalior District Football Association (GDFA)
+User-agent: *
+Allow: /
+Disallow: /admin-portal/
+Disallow: /api/
+
+# Sitemaps
+Sitemap: https://gdfagwalior.com/sitemap.xml
+Sitemap: https://gdfagwalior.com/sitemap.xmz

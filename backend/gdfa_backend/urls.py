@@ -5,7 +5,7 @@ from django.conf.urls.static import static
 from rest_framework.routers import DefaultRouter
 
 from core.views import (
-    health_check,
+    health_check, sitemap_view, robots_view,
     AuthLoginView, AuthMeView, AuthLogoutView,
     UserViewSet, SiteSettingView, AuditLogViewSet, DashboardStatsView
 )
@@ -59,6 +59,11 @@ urlpatterns = [
     # Production-ready Health Check endpoint for UptimeRobot / Render monitoring
     re_path(r'^health/?$', health_check, name='health-check'),
     re_path(r'^api/health/?$', health_check, name='api-health-check'),
+
+    # Sitemaps & Robots
+    re_path(r'^sitemap\.xml/?$', sitemap_view, name='sitemap-xml'),
+    re_path(r'^sitemap\.xmz/?$', sitemap_view, name='sitemap-xmz'),
+    re_path(r'^robots\.txt/?$', robots_view, name='robots-txt'),
 
     path('admin/', admin.site.urls),
     
