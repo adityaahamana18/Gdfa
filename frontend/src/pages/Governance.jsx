@@ -24,7 +24,8 @@ const getMemberPhoto = (member) => {
   if (member?.photo && typeof member.photo === 'string' && member.photo.trim()) return member.photo;
   const d = (member?.designation || '').toLowerCase();
   const n = (member?.name || '').toLowerCase();
-  if (d.includes('president') || n.includes('jyoditya')) {
+  // ONLY President (NOT Vice President) and Jyoditya Bhadoriya gets the president's official photo
+  if ((d.includes('president') && !d.includes('vice')) || n.includes('jyoditya')) {
     return '/images/president-jyoditya-bhadoriya.jpg';
   }
   return null;
@@ -89,10 +90,12 @@ const CommitteeMemberCard = ({ member, settings }) => {
             />
           </>
         ) : (
-          <div className="flex flex-col items-center justify-center text-slate-500 p-2">
-            <Shield size={30} className="text-slate-400 group-hover:text-gdfa-red transition-colors" />
-            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 mt-1.5">
-              GDFA
+          <div className="flex flex-col items-center justify-center text-slate-400 p-2 text-center select-none">
+            <div className="w-12 h-12 rounded-full bg-slate-800/90 border border-slate-700/80 flex items-center justify-center text-slate-300 shadow-inner group-hover:scale-105 transition-transform">
+              <Users size={22} className="text-slate-300 group-hover:text-gdfa-red transition-colors" />
+            </div>
+            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 mt-2">
+              GDFA Council
             </span>
           </div>
         )}

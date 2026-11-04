@@ -422,7 +422,8 @@ export const CommitteeManager = () => {
                     </label>
 
                     {/* Quick Preset for President Photo */}
-                    {(form.designation.toLowerCase().includes('president') ||
+                    {((form.designation.toLowerCase().includes('president') &&
+                      !form.designation.toLowerCase().includes('vice')) ||
                       form.name.toLowerCase().includes('jyoditya')) && (
                       <button
                         type="button"
