@@ -52,10 +52,12 @@ export const Footer = ({ settings }) => {
               </p>
             </div>
 
-            {/* Social links - with # fallback */}
+            {/* Social links */}
             <div className="flex items-center space-x-2 pt-2">
               <a
-                href="#"
+                href={settings?.facebook_url || '#'}
+                target={settings?.facebook_url ? "_blank" : undefined}
+                rel="noreferrer"
                 className="w-9 h-9 rounded-xl bg-white/10 hover:bg-gdfa-red flex items-center justify-center text-slate-300 hover:text-white transition font-bold text-xs border border-white/10 shadow-xs"
                 aria-label="Facebook"
                 title="Facebook"
@@ -63,7 +65,9 @@ export const Footer = ({ settings }) => {
                 FB
               </a>
               <a
-                href="#"
+                href={settings?.twitter_url || '#'}
+                target={settings?.twitter_url ? "_blank" : undefined}
+                rel="noreferrer"
                 className="w-9 h-9 rounded-xl bg-white/10 hover:bg-gdfa-red flex items-center justify-center text-slate-300 hover:text-white transition font-bold text-xs border border-white/10 shadow-xs"
                 aria-label="Twitter / X"
                 title="Twitter / X"
@@ -71,7 +75,9 @@ export const Footer = ({ settings }) => {
                 X
               </a>
               <a
-                href="#"
+                href={settings?.instagram_url || '#'}
+                target={settings?.instagram_url ? "_blank" : undefined}
+                rel="noreferrer"
                 className="w-9 h-9 rounded-xl bg-white/10 hover:bg-gdfa-red flex items-center justify-center text-slate-300 hover:text-white transition font-bold text-xs border border-white/10 shadow-xs"
                 aria-label="Instagram"
                 title="Instagram"
@@ -79,7 +85,9 @@ export const Footer = ({ settings }) => {
                 IG
               </a>
               <a
-                href="#"
+                href={settings?.youtube_url || '#'}
+                target={settings?.youtube_url ? "_blank" : undefined}
+                rel="noreferrer"
                 className="w-9 h-9 rounded-xl bg-white/10 hover:bg-gdfa-red flex items-center justify-center text-slate-300 hover:text-white transition font-bold text-xs border border-white/10 shadow-xs"
                 aria-label="YouTube"
                 title="YouTube"
@@ -165,12 +173,47 @@ export const Footer = ({ settings }) => {
             <div className="space-y-2.5 text-xs text-slate-300">
               <div className="flex items-start gap-2.5">
                 <Shield size={15} className="text-gdfa-red shrink-0 mt-0.5" />
-                <span className="leading-snug">Gwalior District Football Association (GDFA)</span>
+                <span className="leading-snug font-semibold text-white">GDFA Secretariat HQ</span>
               </div>
-              <div className="flex items-start gap-2.5 pt-1">
-                <Clock size={15} className="text-gdfa-gold shrink-0 mt-0.5" />
+
+              {settings?.office_address && (
+                <div className="flex items-start gap-2.5">
+                  <MapPin size={15} className="text-gdfa-gold shrink-0 mt-0.5" />
+                  <span className="leading-relaxed text-slate-300">{settings.office_address}</span>
+                </div>
+              )}
+
+              {settings?.phone && (
+                <div className="flex items-center gap-2.5">
+                  <Phone size={15} className="text-gdfa-red shrink-0" />
+                  <a 
+                    href={`tel:${settings.phone.replace(/\s+/g, '')}`}
+                    className="text-slate-300 hover:text-gdfa-gold transition font-medium underline-offset-2 hover:underline"
+                    title="Call GDFA Secretariat"
+                  >
+                    {settings.phone}
+                  </a>
+                </div>
+              )}
+
+              {settings?.email && (
+                <div className="flex items-center gap-2.5">
+                  <Mail size={15} className="text-gdfa-gold shrink-0" />
+                  <a 
+                    href={`mailto:${settings.email}`}
+                    className="text-slate-300 hover:text-gdfa-gold transition font-medium underline-offset-2 hover:underline break-all"
+                    title="Email GDFA Secretariat"
+                  >
+                    {settings.email}
+                  </a>
+                </div>
+              )}
+
+              <div className="flex items-start gap-2.5 pt-0.5">
+                <Clock size={15} className="text-slate-400 shrink-0 mt-0.5" />
                 <span>{settings?.office_hours || 'Mon–Sat: 10:00 AM – 06:00 PM IST'}</span>
               </div>
+
               <div className="pt-2">
                 <Link to="/contact" onClick={handleScrollTop} className="inline-flex items-center gap-1.5 text-gdfa-gold hover:text-white font-bold transition">
                   <span>Official Communication Desk</span>

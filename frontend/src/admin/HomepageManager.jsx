@@ -108,10 +108,14 @@ export const HomepageManager = () => {
     setSaving(true);
     setMsg('');
     try {
-      await siteService.updateSettings({
+      const updated = await siteService.updateSettings({
         announcement_ticker: tickerText,
         ticker_active: tickerActive,
       });
+      try {
+        localStorage.setItem('gdfa_settings_cache', JSON.stringify(updated));
+        window.dispatchEvent(new CustomEvent('gdfa_settings_updated', { detail: updated }));
+      } catch (storageErr) {}
       setMsg('Announcement ticker updated successfully!');
       setTimeout(() => setMsg(''), 4000);
     } catch (err) {

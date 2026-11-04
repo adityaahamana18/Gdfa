@@ -65,6 +65,13 @@ export default function App() {
   const location = useLocation();
 
   useEffect(() => {
+    const handleSettingsUpdated = (e) => {
+      if (e.detail) {
+        setSettings(e.detail);
+      }
+    };
+    window.addEventListener('gdfa_settings_updated', handleSettingsUpdated);
+
     siteService.getSettings()
       .then((data) => {
         if (data) {
@@ -75,6 +82,10 @@ export default function App() {
         }
       })
       .catch((err) => console.error(err));
+
+    return () => {
+      window.removeEventListener('gdfa_settings_updated', handleSettingsUpdated);
+    };
   }, []);
 
   const isAdminRoute = location.pathname.startsWith('/admin-portal');

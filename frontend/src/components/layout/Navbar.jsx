@@ -93,8 +93,30 @@ export const Navbar = ({ settings }) => {
             </span>
           </div>
 
-          {/* Official Portal Sign-in */}
-          <div className="flex items-center space-x-2 text-[10px] sm:text-xs shrink-0">
+          {/* Official Contact Hotline & Portal Sign-in */}
+          <div className="flex items-center space-x-2 sm:space-x-3 text-[10px] sm:text-xs shrink-0">
+            {settings?.phone && (
+              <a
+                href={`tel:${settings.phone.replace(/\s+/g, '')}`}
+                className="hidden lg:inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition font-medium text-[11px] px-2 py-0.5 rounded-full hover:bg-white/10"
+                title="Call GDFA Secretariat"
+              >
+                <Phone size={11} className="text-gdfa-red" />
+                <span>{settings.phone}</span>
+              </a>
+            )}
+
+            {settings?.email && (
+              <a
+                href={`mailto:${settings.email}`}
+                className="hidden 2xl:inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition font-medium text-[11px] px-2 py-0.5 rounded-full hover:bg-white/10"
+                title="Email GDFA Secretariat"
+              >
+                <Mail size={11} className="text-gdfa-gold" />
+                <span>{settings.email}</span>
+              </a>
+            )}
+
             <Link
               to={isAuthenticated ? '/admin-portal' : '/admin-portal/login'}
               className="inline-flex items-center gap-1 sm:gap-1.5 bg-gradient-to-r from-gdfa-red to-gdfa-crimson hover:from-gdfa-crimson hover:to-gdfa-red text-white px-2.5 sm:px-3 py-0.5 rounded-full font-black transition text-[9.5px] sm:text-[11px] uppercase tracking-wider shadow-xs"
@@ -546,6 +568,45 @@ export const Navbar = ({ settings }) => {
                 <ArrowRight size={14} className="text-slate-400" />
               </Link>
             </div>
+
+            {/* Mobile Secretariat Direct Contact Chips */}
+            {(settings?.phone || settings?.email) && (
+              <div className="p-4 bg-slate-100/70 border-t border-slate-200 space-y-2 shrink-0">
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 block">
+                  Secretariat Helpline
+                </span>
+                <div className="grid grid-cols-1 gap-2">
+                  {settings?.phone && (
+                    <a
+                      href={`tel:${settings.phone.replace(/\s+/g, '')}`}
+                      className="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-xs font-bold hover:border-gdfa-red transition shadow-2xs"
+                    >
+                      <div className="w-7 h-7 rounded-lg bg-red-50 text-gdfa-red flex items-center justify-center shrink-0">
+                        <Phone size={13} />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="block text-[9.5px] text-slate-400 font-bold uppercase tracking-wider">Direct Call</span>
+                        <span className="truncate block font-mono text-slate-800">{settings.phone}</span>
+                      </div>
+                    </a>
+                  )}
+                  {settings?.email && (
+                    <a
+                      href={`mailto:${settings.email}`}
+                      className="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-xs font-bold hover:border-gdfa-blue transition shadow-2xs"
+                    >
+                      <div className="w-7 h-7 rounded-lg bg-blue-50 text-gdfa-blue flex items-center justify-center shrink-0">
+                        <Mail size={13} />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="block text-[9.5px] text-slate-400 font-bold uppercase tracking-wider">Official Email</span>
+                        <span className="truncate block text-[11px] text-slate-800">{settings.email}</span>
+                      </div>
+                    </a>
+                  )}
+                </div>
+              </div>
+            )}
 
             {/* Bottom Admin Access Bar */}
             <div className="p-4 bg-slate-50 border-t border-slate-200 shrink-0">

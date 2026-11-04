@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { siteService, enquiryService } from '../api/client';
-import { Clock, Send, CheckCircle2, AlertCircle, Shield, Award, Users, Check } from 'lucide-react';
+import { Clock, Send, CheckCircle2, AlertCircle, Shield, Award, Users, Check, Phone, Mail, MapPin, ArrowRight, PhoneCall } from 'lucide-react';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
 
 export const Contact = () => {
@@ -94,6 +94,112 @@ export const Contact = () => {
         </div>
       </section>
 
+      {/* 3-Card Direct Secretariat Contacts Showcase */}
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          {/* Card 1: Official Telephone / Helpline */}
+          <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-gdfa-red/30 transition-all flex flex-col justify-between group">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-red-50 text-gdfa-red border border-red-100 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <Phone size={22} />
+                </div>
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                  Official Line
+                </span>
+              </div>
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
+                  Secretariat Telephone
+                </span>
+                <p className="font-heading font-black text-slate-900 text-lg sm:text-xl tracking-tight mt-0.5">
+                  {settings?.phone || '+91 9806123123'}
+                </p>
+              </div>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                Direct phone helpline for player registrations, affiliated clubs, and district tournament inquiries.
+              </p>
+            </div>
+            {settings?.phone && (
+              <div className="pt-4 mt-3 border-t border-slate-100">
+                <a
+                  href={`tel:${settings.phone.replace(/\s+/g, '')}`}
+                  className="inline-flex items-center gap-2 text-xs font-bold text-gdfa-red hover:text-gdfa-crimson transition group-hover:translate-x-1 duration-200"
+                >
+                  <PhoneCall size={14} />
+                  <span>Call Office Directly →</span>
+                </a>
+              </div>
+            )}
+          </div>
+
+          {/* Card 2: Official Electronic Mail */}
+          <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-gdfa-blue/30 transition-all flex flex-col justify-between group">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-blue-50 text-gdfa-blue border border-blue-100 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <Mail size={22} />
+                </div>
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
+                  Official Mail
+                </span>
+              </div>
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
+                  Secretariat Email Desk
+                </span>
+                <p className="font-heading font-black text-slate-900 text-base sm:text-lg tracking-tight mt-0.5 break-all">
+                  {settings?.email || 'footballer.vinay07@gmail.com'}
+                </p>
+              </div>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                Official electronic correspondence for federation clearances, NOCs, and administrative circulars.
+              </p>
+            </div>
+            {settings?.email && (
+              <div className="pt-4 mt-3 border-t border-slate-100">
+                <a
+                  href={`mailto:${settings.email}`}
+                  className="inline-flex items-center gap-2 text-xs font-bold text-gdfa-blue hover:text-gdfa-navy transition group-hover:translate-x-1 duration-200"
+                >
+                  <Mail size={14} />
+                  <span>Send Official Email →</span>
+                </a>
+              </div>
+            )}
+          </div>
+
+          {/* Card 3: Physical Headquarters & Operating Hours */}
+          <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-amber-400/30 transition-all flex flex-col justify-between sm:col-span-2 lg:col-span-1 group">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <MapPin size={22} />
+                </div>
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
+                  Secretariat HQ
+                </span>
+              </div>
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
+                  Physical Office Address
+                </span>
+                <p className="font-heading font-black text-slate-900 text-sm sm:text-base tracking-tight mt-0.5">
+                  {settings?.office_address || '12/86 Birla Nagar, Gwalior (M.P.) 474004'}
+                </p>
+              </div>
+              <div className="flex items-center gap-2 text-xs text-slate-600 bg-slate-50 border border-slate-100 rounded-xl p-2.5">
+                <Clock size={15} className="text-amber-600 shrink-0" />
+                <span>{settings?.office_hours || 'Monday – Saturday: 10:00 AM – 06:00 PM IST'}</span>
+              </div>
+            </div>
+            <div className="pt-4 mt-3 border-t border-slate-100 text-[11px] text-slate-500 font-medium">
+              MPFA / AIFF Affiliated District Secretariat
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Main Grid: Visual Media Showcase & Interactive Form */}
       <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
@@ -167,15 +273,50 @@ export const Contact = () => {
               </div>
 
               <div className="space-y-3.5 text-xs text-slate-700">
-                <div className="flex items-start gap-3">
-                  <Shield size={16} className="text-gdfa-red shrink-0 mt-0.5" />
-                  <div>
-                    <span className="block font-bold text-slate-900 mb-0.5">Digital Inquiry Registry:</span>
-                    <span className="text-slate-600 leading-relaxed">
-                      All communications submitted through this form are logged in the official secretariat database and routed to administrative officials.
-                    </span>
+                {/* Physical Address */}
+                {settings?.office_address && (
+                  <div className="flex items-start gap-3">
+                    <MapPin size={16} className="text-amber-600 shrink-0 mt-0.5" />
+                    <div>
+                      <span className="block font-bold text-slate-900 mb-0.5">Physical Secretariat HQ:</span>
+                      <span className="text-slate-600 leading-relaxed font-medium">
+                        {settings.office_address}
+                      </span>
+                    </div>
                   </div>
-                </div>
+                )}
+
+                {/* Direct Phone */}
+                {settings?.phone && (
+                  <div className="flex items-start gap-3 pt-2 border-t border-slate-100">
+                    <Phone size={16} className="text-gdfa-red shrink-0 mt-0.5" />
+                    <div>
+                      <span className="block font-bold text-slate-900 mb-0.5">Telephone Helpline:</span>
+                      <a
+                        href={`tel:${settings.phone.replace(/\s+/g, '')}`}
+                        className="text-gdfa-navy hover:text-gdfa-red font-bold transition underline-offset-2 hover:underline text-sm"
+                      >
+                        {settings.phone}
+                      </a>
+                    </div>
+                  </div>
+                )}
+
+                {/* Official Email */}
+                {settings?.email && (
+                  <div className="flex items-start gap-3 pt-2 border-t border-slate-100">
+                    <Mail size={16} className="text-gdfa-blue shrink-0 mt-0.5" />
+                    <div>
+                      <span className="block font-bold text-slate-900 mb-0.5">Official Secretariat Email:</span>
+                      <a
+                        href={`mailto:${settings.email}`}
+                        className="text-gdfa-blue hover:text-gdfa-navy font-bold transition underline-offset-2 hover:underline break-all"
+                      >
+                        {settings.email}
+                      </a>
+                    </div>
+                  </div>
+                )}
 
                 <div className="flex items-start gap-3 pt-2 border-t border-slate-100">
                   <Clock size={16} className="text-gdfa-navy shrink-0 mt-0.5" />
@@ -183,6 +324,16 @@ export const Contact = () => {
                     <span className="block font-bold text-slate-900 mb-0.5">Desk Active Hours:</span>
                     <span className="text-slate-600">
                       {settings?.office_hours || 'Monday – Saturday: 10:00 AM – 06:00 PM IST'}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 pt-2 border-t border-slate-100">
+                  <Shield size={16} className="text-gdfa-red shrink-0 mt-0.5" />
+                  <div>
+                    <span className="block font-bold text-slate-900 mb-0.5">Digital Inquiry Registry:</span>
+                    <span className="text-slate-600 leading-relaxed">
+                      All communications submitted through this form are logged in the official secretariat database and routed to administrative officials.
                     </span>
                   </div>
                 </div>

@@ -27,6 +27,10 @@ export const SettingsManager = () => {
     try {
       const updated = await siteService.updateSettings(settings);
       setSettings(updated);
+      try {
+        localStorage.setItem('gdfa_settings_cache', JSON.stringify(updated));
+        window.dispatchEvent(new CustomEvent('gdfa_settings_updated', { detail: updated }));
+      } catch (storageErr) {}
       setMsg('Association settings successfully saved!');
       setTimeout(() => setMsg(''), 4000);
     } catch (err) {
