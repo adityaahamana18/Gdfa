@@ -74,22 +74,22 @@ export const Navbar = ({ settings }) => {
       }`}
     >
       {/* 1. Top Federation Utility Bar */}
-      <div className="bg-gradient-to-r from-gdfa-dark via-gdfa-navy to-gdfa-dark text-slate-300 text-xs py-1.5 px-3 sm:px-6 lg:px-8 border-b border-white/10 select-none">
+      <div className="bg-gradient-to-r from-gdfa-dark via-gdfa-navy to-gdfa-dark text-slate-300 text-xs py-2 px-3 sm:px-6 lg:px-8 border-b border-white/10 select-none">
         <div className="max-w-7xl mx-auto flex justify-between items-center gap-2 sm:gap-4">
           {/* Identity & Accreditation */}
-          <div className="flex items-center space-x-2 text-[10px] sm:text-xs min-w-0">
-            <span className="inline-flex items-center gap-1.5 text-white font-black uppercase tracking-wider truncate">
+          <div className="flex items-center space-x-2 sm:space-x-2.5 text-[10px] sm:text-xs min-w-0">
+            <span className="inline-flex items-center gap-1.5 text-white font-extrabold uppercase tracking-wider shrink-0 whitespace-nowrap">
               <span className="w-1.5 h-1.5 rounded-full bg-gdfa-red animate-pulse shrink-0" />
               <span className="sm:hidden">GDFA • ESTD. 1952</span>
               <span className="hidden sm:inline">Gwalior District Football Association</span>
             </span>
-            <span className="hidden md:inline text-slate-500">•</span>
-            <span className="hidden md:inline text-gdfa-gold font-bold tracking-wide">
-              {settings?.affiliated_to || 'Affiliated to MPFA & AIFF (Estd. 1952)'}
+            <span className="hidden md:inline text-slate-500 shrink-0">•</span>
+            <span className="hidden md:inline-flex items-center gap-1 text-gdfa-gold font-bold tracking-wide whitespace-nowrap shrink-0">
+              Affiliated to MPFA & AIFF
             </span>
-            <span className="hidden xl:inline text-slate-500">•</span>
-            <span className="hidden xl:inline text-slate-400 font-mono text-[10px]">
-              Reg. {settings?.registration_no || 'MP-GWL/SOC/1952/GDFA-04'}
+            <span className="hidden xl:inline text-slate-500 shrink-0">•</span>
+            <span className="hidden xl:inline text-slate-400 font-mono text-[10px] whitespace-nowrap shrink-0">
+              Reg. {settings?.registration_no || '5591/06/2010'}
             </span>
           </div>
 
@@ -98,7 +98,7 @@ export const Navbar = ({ settings }) => {
             {settings?.phone && (
               <a
                 href={`tel:${settings.phone.replace(/\s+/g, '')}`}
-                className="hidden lg:inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition font-medium text-[11px] px-2 py-0.5 rounded-full hover:bg-white/10"
+                className="hidden lg:inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition font-medium text-[11px] px-2.5 py-0.5 rounded-full hover:bg-white/10 whitespace-nowrap shrink-0"
                 title="Call GDFA Secretariat"
               >
                 <Phone size={11} className="text-gdfa-red" />
@@ -109,7 +109,7 @@ export const Navbar = ({ settings }) => {
             {settings?.email && (
               <a
                 href={`mailto:${settings.email}`}
-                className="hidden 2xl:inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition font-medium text-[11px] px-2 py-0.5 rounded-full hover:bg-white/10"
+                className="hidden 2xl:inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition font-medium text-[11px] px-2.5 py-0.5 rounded-full hover:bg-white/10 whitespace-nowrap shrink-0"
                 title="Email GDFA Secretariat"
               >
                 <Mail size={11} className="text-gdfa-gold" />
@@ -119,7 +119,7 @@ export const Navbar = ({ settings }) => {
 
             <Link
               to={isAuthenticated ? '/admin-portal' : '/admin-portal/login'}
-              className="inline-flex items-center gap-1 sm:gap-1.5 bg-gradient-to-r from-gdfa-red to-gdfa-crimson hover:from-gdfa-crimson hover:to-gdfa-red text-white px-2.5 sm:px-3 py-0.5 rounded-full font-black transition text-[9.5px] sm:text-[11px] uppercase tracking-wider shadow-xs"
+              className="inline-flex items-center gap-1 sm:gap-1.5 bg-gradient-to-r from-gdfa-red to-gdfa-crimson hover:from-gdfa-crimson hover:to-gdfa-red text-white px-2.5 sm:px-3 py-1 rounded-full font-black transition text-[9.5px] sm:text-[11px] uppercase tracking-wider shadow-xs whitespace-nowrap shrink-0"
             >
               <Lock size={10} className="sm:w-[11px] sm:h-[11px]" />
               <span>{isAuthenticated ? 'Admin' : 'Staff Login'}</span>
