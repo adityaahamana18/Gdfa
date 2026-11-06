@@ -32,6 +32,7 @@ class ClubDetailSerializer(serializers.ModelSerializer):
 
 
 class OfficialSerializer(serializers.ModelSerializer):
+    effective_photo = serializers.ReadOnlyField()
     role_display = serializers.CharField(source='get_role_display', read_only=True)
 
     class Meta:

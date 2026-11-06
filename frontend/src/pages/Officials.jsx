@@ -136,9 +136,13 @@ export const Officials = () => {
                 <div>
                   <div className="relative h-60 bg-slate-900 overflow-hidden">
                     <img
-                      src={off.photo_url || '/placeholder-person.jpg'}
+                      src={off.effective_photo || off.photo_url || '/placeholder-person.jpg'}
                       alt={off.name}
                       className="w-full h-full object-cover object-top"
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = '/placeholder-person.jpg';
+                      }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
                     <div className="absolute top-3 left-3">

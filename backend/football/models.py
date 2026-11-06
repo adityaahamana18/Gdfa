@@ -33,7 +33,7 @@ class Club(models.Model):
     contact_phone = models.CharField(max_length=30, blank=True)
     website_url = models.URLField(blank=True)
     logo = models.ImageField(upload_to='clubs/logos/', blank=True, null=True)
-    logo_url = models.URLField(blank=True)
+    logo_url = models.TextField(blank=True, help_text='Static URL, CDN link, or permanent base64 data URI')
     affiliation_status = models.CharField(
         max_length=20,
         choices=AffiliationStatus.choices,
@@ -51,11 +51,36 @@ class Club(models.Model):
     def __str__(self):
         return f"{self.name} ({self.get_affiliation_status_display()})"
 
+    def save(self, *args, **kwargs):
+        # Automatically persist uploaded logo files into logo_url as base64 data URI
+        # so they survive ephemeral container restarts on cloud hosts (Render, Heroku, etc.)
+        if self.logo and not (self.logo_url and self.logo_url.startswith('data:')):
+            try:
+                import base64
+                self.logo.seek(0)
+                content = self.logo.read()
+                if content:
+                    b64 = base64.b64encode(content).decode('utf-8')
+                    name = (self.logo.name or '').lower()
+                    mime = 'image/jpeg'
+                    if name.endswith('.png'):
+                        mime = 'image/png'
+                    elif name.endswith('.webp'):
+                        mime = 'image/webp'
+                    elif name.endswith('.svg'):
+                        mime = 'image/svg+xml'
+                    self.logo_url = f"data:{mime};base64,{b64}"
+            except Exception:
+                pass
+        super().save(*args, **kwargs)
+
     @property
     def effective_logo(self):
+        if self.logo_url:
+            return self.logo_url
         if self.logo:
             return self.logo.url
-        return self.logo_url or '/placeholder-club.png'
+        return '/placeholder-club.png'
 
 
 class Official(models.Model):
@@ -70,7 +95,7 @@ class Official(models.Model):
     contact_email = models.EmailField(blank=True)
     bio = models.TextField(blank=True)
     photo = models.ImageField(upload_to='officials/', blank=True, null=True)
-    photo_url = models.URLField(blank=True)
+    photo_url = models.TextField(blank=True, help_text='Static URL, CDN link, or permanent base64 data URI')
     is_public_authorized = models.BooleanField(
         default=True,
         help_text='Only authorized public profiles are returned in public API responses'
@@ -82,6 +107,33 @@ class Official(models.Model):
 
     def __str__(self):
         return f"{self.name} [{self.get_role_display()} - {self.qualification_level}]"
+
+    def save(self, *args, **kwargs):
+        if self.photo and not (self.photo_url and self.photo_url.startswith('data:')):
+            try:
+                import base64
+                self.photo.seek(0)
+                content = self.photo.read()
+                if content:
+                    b64 = base64.b64encode(content).decode('utf-8')
+                    name = (self.photo.name or '').lower()
+                    mime = 'image/jpeg'
+                    if name.endswith('.png'):
+                        mime = 'image/png'
+                    elif name.endswith('.webp'):
+                        mime = 'image/webp'
+                    self.photo_url = f"data:{mime};base64,{b64}"
+            except Exception:
+                pass
+        super().save(*args, **kwargs)
+
+    @property
+    def effective_photo(self):
+        if self.photo_url:
+            return self.photo_url
+        if self.photo:
+            return self.photo.url
+        return '/placeholder-person.jpg'
 
 
 class Competition(models.Model):
