@@ -9,7 +9,7 @@ class HeroSlide(models.Model):
     cta_text = models.CharField(max_length=60, default='Explore Competitions')
     cta_url = models.CharField(max_length=255, default='/competitions')
     image = models.ImageField(upload_to='hero_slides/', blank=True, null=True)
-    image_url = models.URLField(blank=True, help_text='Fallback or external image URL')
+    image_url = models.TextField(blank=True, help_text='Fallback, relative path, external image URL, or permanent base64 data URI')
     display_order = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -20,11 +20,32 @@ class HeroSlide(models.Model):
     def __str__(self):
         return self.title
 
+    def save(self, *args, **kwargs):
+        if self.image and not (self.image_url and self.image_url.startswith('data:')):
+            try:
+                import base64
+                self.image.seek(0)
+                content = self.image.read()
+                if content:
+                    b64 = base64.b64encode(content).decode('utf-8')
+                    name = (self.image.name or '').lower()
+                    mime = 'image/jpeg'
+                    if name.endswith('.png'):
+                        mime = 'image/png'
+                    elif name.endswith('.webp'):
+                        mime = 'image/webp'
+                    self.image_url = f"data:{mime};base64,{b64}"
+            except Exception:
+                pass
+        super().save(*args, **kwargs)
+
     @property
     def effective_image(self):
+        if self.image_url:
+            return self.image_url
         if self.image:
             return self.image.url
-        return self.image_url or '/placeholder-hero.jpg'
+        return '/placeholder-hero.jpg'
 
 
 class NewsCategory(models.Model):

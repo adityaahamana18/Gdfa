@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { contentService, siteService } from '../api/client';
-import { Plus, Edit2, Trash2, CheckCircle2, Megaphone, Sliders, Image, Save } from 'lucide-react';
+import { Plus, Edit2, Trash2, CheckCircle2, Megaphone, Sliders, Image, Save, Upload, X, Link as LinkIcon } from 'lucide-react';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
 import { Modal } from '../components/common/Modal';
 import { Badge } from '../components/common/Badge';
@@ -15,6 +15,8 @@ export const HomepageManager = () => {
   const [editingSlide, setEditingSlide] = useState(null);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState('');
+  const [slidePhotoPreview, setSlidePhotoPreview] = useState('');
+  const [showManualUrl, setShowManualUrl] = useState(false);
 
   const [slideForm, setSlideForm] = useState({
     title: '',
@@ -25,6 +27,79 @@ export const HomepageManager = () => {
     display_order: 0,
     is_active: true,
   });
+
+  const compressImageToDataUrl = (file, maxWidth = 1600, maxHeight = 900, quality = 0.85) => {
+    return new Promise((resolve, reject) => {
+      if (file.type === 'image/svg+xml') {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result);
+        reader.onerror = (e) => reject(e);
+        reader.readAsDataURL(file);
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = (event) => {
+        const img = new window.Image();
+        img.src = event.target.result;
+        img.onload = () => {
+          let width = img.width;
+          let height = img.height;
+
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+          if (height > maxHeight) {
+            width = Math.round((width * maxHeight) / height);
+            height = maxHeight;
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const outputType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+          resolve(canvas.toDataURL(outputType, quality));
+        };
+        img.onerror = (err) => reject(err);
+      };
+      reader.onerror = (err) => reject(err);
+    });
+  };
+
+  const handleSlidePhotoSelect = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      alert('Please select a valid image file (PNG, JPG, WEBP, SVG).');
+      return;
+    }
+
+    try {
+      const dataUrl = await compressImageToDataUrl(file, 1600, 900, 0.85);
+      setSlidePhotoPreview(dataUrl);
+      setSlideForm((prev) => ({ ...prev, image_url: dataUrl }));
+    } catch (err) {
+      console.error('Slide photo compression error:', err);
+      const reader = new FileReader();
+      reader.onload = (uploadEvent) => {
+        const raw = uploadEvent.target.result;
+        setSlidePhotoPreview(raw);
+        setSlideForm((prev) => ({ ...prev, image_url: raw }));
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleRemoveSlidePhoto = () => {
+    setSlidePhotoPreview('');
+    setSlideForm((prev) => ({ ...prev, image_url: '' }));
+  };
 
   const loadData = async () => {
     try {
@@ -49,6 +124,8 @@ export const HomepageManager = () => {
 
   const handleOpenAdd = () => {
     setEditingSlide(null);
+    setSlidePhotoPreview('/images/gdfa-u15-league-banner.jpg');
+    setShowManualUrl(false);
     setSlideForm({
       title: '',
       subtitle: '',
@@ -63,12 +140,15 @@ export const HomepageManager = () => {
 
   const handleOpenEdit = (slide) => {
     setEditingSlide(slide);
+    const existingImg = slide.effective_image || slide.image_url || '';
+    setSlidePhotoPreview(existingImg);
+    setShowManualUrl(Boolean(existingImg && !existingImg.startsWith('data:')));
     setSlideForm({
       title: slide.title,
       subtitle: slide.subtitle,
       cta_text: slide.cta_text,
       cta_url: slide.cta_url,
-      image_url: slide.image_url || '',
+      image_url: existingImg,
       display_order: slide.display_order,
       is_active: slide.is_active,
     });
@@ -318,15 +398,95 @@ export const HomepageManager = () => {
               </div>
             </div>
 
-            <div>
-              <label className="block text-xs font-bold uppercase text-slate-700 mb-1">Image URL</label>
-              <input
-                type="url"
-                value={slideForm.image_url}
-                onChange={(e) => setSlideForm({ ...slideForm, image_url: e.target.value })}
-                placeholder="https://..."
-                className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl px-3.5 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent"
-              />
+            {/* Hero Slide Image Upload & Preview */}
+            <div className="space-y-2">
+              <label className="block text-xs font-bold uppercase text-slate-700">Hero Slide Photo / Banner *</label>
+
+              {slidePhotoPreview ? (
+                <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 group shadow-xs">
+                  <div className="w-full h-44 bg-slate-950 flex items-center justify-center overflow-hidden">
+                    <img
+                      src={slidePhotoPreview}
+                      alt="Slide Preview"
+                      className="w-full h-full object-cover object-center"
+                      onError={() => {
+                        // fallback if path not resolved
+                      }}
+                    />
+                  </div>
+                  <div className="p-3 bg-white/95 backdrop-blur-xs border-t border-slate-100 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-gdfa-navy hover:bg-gdfa-blue text-white text-xs font-bold rounded-xl shadow-xs transition">
+                        <Upload size={13} />
+                        <span>Change Photo</span>
+                        <input
+                          type="file"
+                          accept="image/png,image/jpeg,image/jpg,image/webp,image/svg+xml"
+                          className="hidden"
+                          onChange={handleSlidePhotoSelect}
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        onClick={handleRemoveSlidePhoto}
+                        className="px-2.5 py-1.5 text-xs font-semibold text-slate-500 hover:text-red-600 hover:bg-red-50 rounded-xl transition"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                    <span className="text-[10px] text-slate-400 font-medium">16:9 Banner Ready</span>
+                  </div>
+                </div>
+              ) : (
+                <label className="cursor-pointer flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-gdfa-blue rounded-2xl p-6 transition bg-slate-50/60 hover:bg-blue-50/30 group">
+                  <div className="w-12 h-12 rounded-2xl bg-blue-100 text-gdfa-blue flex items-center justify-center shadow-xs group-hover:scale-105 transition">
+                    <Upload size={22} />
+                  </div>
+                  <span className="font-heading font-black text-sm text-slate-800 mt-2">
+                    Upload Slide Photo
+                  </span>
+                  <p className="text-[11px] text-slate-500 mt-1 max-w-xs text-center">
+                    PNG, JPG, or WEBP (recommended 1920×1080 or 1280×720). Photo will be permanently saved in the database.
+                  </p>
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/jpg,image/webp,image/svg+xml"
+                    className="hidden"
+                    onChange={handleSlidePhotoSelect}
+                  />
+                </label>
+              )}
+
+              {/* Optional Manual Path / URL override */}
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={() => setShowManualUrl(!showManualUrl)}
+                  className="text-[11px] text-slate-400 hover:text-gdfa-blue inline-flex items-center gap-1 font-semibold transition"
+                >
+                  <LinkIcon size={12} />
+                  <span>{showManualUrl ? 'Hide manual image path' : 'Or enter / edit image URL or path'}</span>
+                </button>
+
+                {showManualUrl && (
+                  <div className="mt-1.5 space-y-1">
+                    <input
+                      type="text"
+                      value={slideForm.image_url}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setSlideForm({ ...slideForm, image_url: val });
+                        setSlidePhotoPreview(val);
+                      }}
+                      placeholder="e.g. /images/gdfa-youth-action-player.jpg or https://..."
+                      className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl px-3.5 py-2.5 outline-hidden focus:ring-2 focus:ring-gdfa-accent font-mono"
+                    />
+                    <p className="text-[10px] text-slate-400">
+                      Supports relative paths (e.g. <span className="font-mono">/images/banner.jpg</span>), absolute URLs, or base64 data.
+                    </p>
+                  </div>
+                )}
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4 items-center pt-2">
