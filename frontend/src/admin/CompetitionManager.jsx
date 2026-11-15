@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { footballService } from '../api/client';
 import { 
   Trophy, Calendar, Plus, Edit2, Trash2, RefreshCw, CheckCircle2, 
-  MapPin, Clock, Shield, Award 
+  MapPin, Clock, Shield, Award, Sparkles, Upload, FileText, X, 
+  AlertCircle, ArrowRight, Eye, Check, Bot
 } from 'lucide-react';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
 import { Modal } from '../components/common/Modal';
@@ -18,6 +19,20 @@ export const CompetitionManager = () => {
   const [loading, setLoading] = useState(true);
   const [recalculating, setRecalculating] = useState(false);
   const [notice, setNotice] = useState('');
+
+  // AI Scanner Modal States
+  const [aiModalOpen, setAiModalOpen] = useState(false);
+  const [aiStep, setAiStep] = useState('upload'); // 'upload' | 'preview'
+  const [aiFileObj, setAiFileObj] = useState(null);
+  const [aiImagePreview, setAiImagePreview] = useState('');
+  const [aiDocInfo, setAiDocInfo] = useState(null); // { name, size, type }
+  const [aiTextData, setAiTextData] = useState('');
+  const [aiScanning, setAiScanning] = useState(false);
+  const [aiScanError, setAiScanError] = useState('');
+  const [aiExtractedRows, setAiExtractedRows] = useState([]);
+  const [aiCompetitionName, setAiCompetitionName] = useState('');
+  const [aiKnockouts, setAiKnockouts] = useState([]);
+  const [aiApplying, setAiApplying] = useState(false);
 
   // Modals
   const [scoreModalOpen, setScoreModalOpen] = useState(false);
@@ -103,6 +118,175 @@ export const CompetitionManager = () => {
     }
   };
 
+  // AI Standings Scanner Handlers
+  const handleOpenAiModal = () => {
+    setAiStep('upload');
+    setAiFileObj(null);
+    setAiImagePreview('');
+    setAiDocInfo(null);
+    setAiTextData('');
+    setAiScanError('');
+    setAiExtractedRows([]);
+    setAiCompetitionName('');
+    setAiKnockouts([]);
+    setAiModalOpen(true);
+  };
+
+  const handleAiFileSelect = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setAiScanError('');
+    setAiFileObj(file);
+
+    const name = file.name.toLowerCase();
+    const isDoc = name.endsWith('.docx') || name.endsWith('.doc') || file.type.includes('word') || file.type.includes('officedocument');
+    const isPdf = name.endsWith('.pdf') || file.type === 'application/pdf';
+    const isImg = file.type.startsWith('image/');
+
+    if (isDoc || isPdf) {
+      setAiImagePreview('');
+      setAiDocInfo({
+        name: file.name,
+        size: (file.size / 1024).toFixed(1) + ' KB',
+        type: isPdf ? 'PDF Document' : 'Word Document'
+      });
+    } else if (isImg) {
+      setAiDocInfo(null);
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        setAiImagePreview(event.target.result);
+      };
+      reader.readAsDataURL(file);
+    } else {
+      setAiDocInfo({
+        name: file.name,
+        size: (file.size / 1024).toFixed(1) + ' KB',
+        type: 'Document'
+      });
+    }
+  };
+
+  const handleRunAiScan = async () => {
+    if (!aiFileObj && !aiImagePreview && !aiTextData.trim()) {
+      setAiScanError('Please select a document (Word, PDF, image) or paste table text first.');
+      return;
+    }
+
+    setAiScanning(true);
+    setAiScanError('');
+    try {
+      let res;
+      if (aiFileObj) {
+        const formData = new FormData();
+        formData.append('file', aiFileObj);
+        if (aiTextData.trim()) {
+          formData.append('table_text', aiTextData.trim());
+        }
+        res = await footballService.aiScanStandings(selectedComp.slug, formData);
+      } else {
+        const payload = {
+          image_data: aiImagePreview || undefined,
+          table_text: aiTextData.trim() || undefined,
+        };
+        res = await footballService.aiScanStandings(selectedComp.slug, payload);
+      }
+
+      if (res && res.rows && res.rows.length > 0) {
+        setAiExtractedRows(res.rows);
+        setAiCompetitionName(res.competition_name || selectedComp.name);
+        setAiKnockouts(res.knockouts || []);
+        setAiStep('preview');
+      } else {
+        setAiScanError('Could not detect any standing table rows in the provided document. Please check the file or paste table text.');
+      }
+    } catch (err) {
+      console.error('AI Scan Error:', err);
+      setAiScanError(err?.message || 'AI Scan failed. Please verify the document clarity and try again.');
+    } finally {
+      setAiScanning(false);
+    }
+  };
+
+  const handleRowFieldChange = (index, field, value) => {
+    setAiExtractedRows((prev) => {
+      const updated = [...prev];
+      const row = { ...updated[index] };
+
+      if (field === 'club_name') {
+        row.club_name = value;
+      } else {
+        const numVal = parseInt(value, 10);
+        row[field] = isNaN(numVal) ? 0 : numVal;
+
+        // Auto calculate GD = GF - GA
+        if (field === 'goals_for' || field === 'goals_against') {
+          const gf = field === 'goals_for' ? row[field] : row.goals_for;
+          const ga = field === 'goals_against' ? row[field] : row.goals_against;
+          row.goal_difference = gf - ga;
+        }
+
+        // Auto calculate Points = Won * 3 + Drawn * 1
+        if (field === 'won' || field === 'drawn') {
+          const w = field === 'won' ? row[field] : row.won;
+          const d = field === 'drawn' ? row[field] : row.drawn;
+          row.points = (w * 3) + (d * 1);
+        }
+      }
+
+      updated[index] = row;
+      return updated;
+    });
+  };
+
+  const handleDeleteAiRow = (index) => {
+    setAiExtractedRows((prev) => {
+      const filtered = prev.filter((_, i) => i !== index);
+      // Re-index positions
+      return filtered.map((r, i) => ({ ...r, position: i + 1 }));
+    });
+  };
+
+  const handleAddAiRow = () => {
+    setAiExtractedRows((prev) => [
+      ...prev,
+      {
+        position: prev.length + 1,
+        club_name: 'NEW CLUB',
+        played: 0,
+        won: 0,
+        drawn: 0,
+        lost: 0,
+        goals_for: 0,
+        goals_against: 0,
+        goal_difference: 0,
+        points: 0,
+      }
+    ]);
+  };
+
+  const handleApplyAiStandings = async () => {
+    if (!aiExtractedRows || aiExtractedRows.length === 0) {
+      alert('No rows to apply.');
+      return;
+    }
+
+    setAiApplying(true);
+    try {
+      const res = await footballService.applyAiStandings(selectedComp.slug, { rows: aiExtractedRows });
+      setStandings(res.standings || []);
+      setAiModalOpen(false);
+      setNotice(`AI Standings successfully applied & locked for ${selectedComp.name}!`);
+      setTimeout(() => setNotice(''), 5000);
+      selectCompetition(selectedComp);
+    } catch (err) {
+      console.error('Apply AI Standings Error:', err);
+      alert(err?.message || 'Failed to apply AI standings.');
+    } finally {
+      setAiApplying(false);
+    }
+  };
+
   const handleOpenScore = (match) => {
     setSelectedMatch(match);
     setScoreForm({
@@ -181,7 +365,16 @@ export const CompetitionManager = () => {
           </p>
         </div>
 
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={handleOpenAiModal}
+            disabled={!selectedComp}
+            className="inline-flex items-center gap-1.5 bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white text-xs font-bold uppercase tracking-wider px-3.5 py-2.5 rounded-xl shadow-xs transition disabled:opacity-50"
+            title="Scan points table image with AI"
+          >
+            <Sparkles size={14} className="text-amber-300" />
+            <span>AI Scan Points Table</span>
+          </button>
           <button
             onClick={handleRecalculate}
             disabled={recalculating || !selectedComp}
@@ -300,13 +493,23 @@ export const CompetitionManager = () => {
 
         {/* Right Column: Standings Table */}
         <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-          <div className="p-5 border-b border-slate-100 flex items-center justify-between">
-            <h2 className="font-heading font-bold text-sm text-gdfa-navy uppercase tracking-wide">
-              Official Standings Table
-            </h2>
-            <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-              Live Verified
-            </span>
+          <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between gap-2">
+            <div>
+              <h2 className="font-heading font-bold text-sm text-gdfa-navy uppercase tracking-wide">
+                Official Standings Table
+              </h2>
+              <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                Live Verified
+              </span>
+            </div>
+            <button
+              onClick={handleOpenAiModal}
+              disabled={!selectedComp}
+              className="inline-flex items-center gap-1 text-[11px] font-extrabold text-purple-700 hover:text-purple-900 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-2.5 py-1.5 rounded-xl transition shadow-2xs"
+            >
+              <Sparkles size={12} className="text-purple-600" />
+              <span>AI Auto-Update</span>
+            </button>
           </div>
 
           <div className="overflow-x-auto">
@@ -528,6 +731,404 @@ export const CompetitionManager = () => {
               </button>
             </div>
           </form>
+        </Modal>
+      )}
+
+      {/* AI Standings Scanner & Editable Preview Modal */}
+      {aiModalOpen && (
+        <Modal
+          isOpen={aiModalOpen}
+          onClose={() => !aiScanning && !aiApplying && setAiModalOpen(false)}
+          title={`AI Points Table Scanner • ${selectedComp?.name || 'Tournament'}`}
+          maxWidth={aiStep === 'preview' ? 'max-w-5xl' : 'max-w-xl'}
+        >
+          <div className="space-y-5">
+            {/* AI Engine Status Badge */}
+            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 via-indigo-50 to-blue-50 border border-purple-200 rounded-2xl">
+              <div className="flex items-center gap-2 text-xs">
+                <span className="p-1.5 rounded-xl bg-purple-600 text-white shadow-xs">
+                  <Sparkles size={14} />
+                </span>
+                <div>
+                  <span className="font-extrabold text-purple-950 block">Google Gemini Vision Engine</span>
+                  <span className="text-[11px] text-purple-700">Autonomous OCR & points calculation for GDFA tournaments</span>
+                </div>
+              </div>
+              <span className="text-[10px] font-bold uppercase tracking-wider bg-purple-200/60 text-purple-900 px-2 py-0.5 rounded-full">
+                {aiStep === 'upload' ? 'Step 1: Upload' : 'Step 2: Edit & Confirm'}
+              </span>
+            </div>
+
+            {aiScanError && (
+              <div className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-xl text-xs flex items-center gap-2">
+                <AlertCircle size={16} className="shrink-0" />
+                <span>{aiScanError}</span>
+              </div>
+            )}
+
+            {/* STEP 1: UPLOAD STAGE */}
+            {aiStep === 'upload' && (
+              <div className="space-y-4">
+                {/* File Upload Box */}
+                <div className="border-2 border-dashed border-slate-300 hover:border-purple-500 rounded-2xl p-6 text-center transition bg-slate-50/50">
+                  {aiDocInfo ? (
+                    <div className="space-y-3">
+                      <div className="max-w-md mx-auto p-4 rounded-xl border border-purple-200 bg-purple-50/60 flex items-center gap-3 text-left">
+                        <div className="w-12 h-12 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                          <FileText size={24} />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="font-heading font-black text-sm text-slate-800 truncate" title={aiDocInfo.name}>
+                            {aiDocInfo.name}
+                          </p>
+                          <div className="flex items-center gap-2 mt-1">
+                            <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md bg-purple-200 text-purple-800">
+                              {aiDocInfo.type}
+                            </span>
+                            <span className="text-xs text-slate-500 font-medium">{aiDocInfo.size}</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-center gap-2">
+                        <label className="cursor-pointer text-xs font-bold text-purple-700 bg-purple-100 hover:bg-purple-200 px-3 py-1.5 rounded-lg transition">
+                          Change Document
+                          <input
+                            type="file"
+                            accept="image/png,image/jpeg,image/jpg,image/webp,application/pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                            className="hidden"
+                            onChange={handleAiFileSelect}
+                          />
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAiDocInfo(null);
+                            setAiFileObj(null);
+                          }}
+                          className="text-xs font-semibold text-slate-500 hover:text-red-600 px-2 py-1"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    </div>
+                  ) : aiImagePreview ? (
+                    <div className="space-y-3">
+                      <div className="max-h-60 mx-auto rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-black/5 flex items-center justify-center">
+                        <img
+                          src={aiImagePreview}
+                          alt="Points Table Preview"
+                          className="max-h-60 w-auto object-contain"
+                        />
+                      </div>
+                      <div className="flex items-center justify-center gap-2">
+                        <label className="cursor-pointer text-xs font-bold text-purple-700 bg-purple-100 hover:bg-purple-200 px-3 py-1.5 rounded-lg transition">
+                          Change Image
+                          <input
+                            type="file"
+                            accept="image/png,image/jpeg,image/jpg,image/webp,application/pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                            className="hidden"
+                            onChange={handleAiFileSelect}
+                          />
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAiImagePreview('');
+                            setAiFileObj(null);
+                          }}
+                          className="text-xs font-semibold text-slate-500 hover:text-red-600 px-2 py-1"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <label className="cursor-pointer flex flex-col items-center space-y-2 block">
+                      <div className="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center shadow-xs">
+                        <Upload size={22} />
+                      </div>
+                      <span className="font-heading font-black text-sm text-slate-800">
+                        Upload Points Table Document or Image
+                      </span>
+                      <p className="text-xs text-slate-500 max-w-sm">
+                        Supports Word documents (.docx, .doc), PDFs (.pdf), or Image screenshots (PNG, JPG). AI will detect clubs, matches played, goals, and points automatically.
+                      </p>
+                      <input
+                        type="file"
+                        accept="image/png,image/jpeg,image/jpg,image/webp,application/pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                        className="hidden"
+                        onChange={handleAiFileSelect}
+                      />
+                    </label>
+                  )}
+                </div>
+
+                {/* Optional Text Paste Alternative */}
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
+                    Or Paste Raw Text / WhatsApp Table (Optional)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={aiTextData}
+                    onChange={(e) => setAiTextData(e.target.value)}
+                    placeholder="e.g. 1. BNFC M:7 W:6 D:1 L:0 GF:23 GA:6 GD:17 PTS:19..."
+                    className="w-full bg-slate-50 border border-slate-200 text-xs rounded-xl p-3 outline-hidden font-mono"
+                  />
+                </div>
+
+                <div className="pt-2 flex justify-end space-x-3">
+                  <button
+                    type="button"
+                    onClick={() => setAiModalOpen(false)}
+                    className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleRunAiScan}
+                    disabled={aiScanning || (!aiFileObj && !aiImagePreview && !aiTextData.trim())}
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-xs transition disabled:opacity-50"
+                  >
+                    <Sparkles size={14} className={aiScanning ? 'animate-spin' : ''} />
+                    <span>{aiScanning ? 'Analyzing with Gemini AI...' : 'Scan & Extract with AI'}</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* STEP 2: EDITABLE PREVIEW STAGE */}
+            {aiStep === 'preview' && (
+              <div className="space-y-4">
+                {/* Header Instruction Alert */}
+                <div className="bg-amber-50 border border-amber-200 p-3 rounded-xl flex items-start justify-between gap-3 text-xs text-amber-900">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 size={16} className="text-amber-600 shrink-0" />
+                    <span>
+                      <strong>AI Extraction Complete!</strong> Har row aur number fully editable hai. Agar koi number galat ho toh aap wahi click karke edit kar sakte hain. GD aur Points live auto-calculate hote hain.
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleAddAiRow}
+                    className="shrink-0 inline-flex items-center gap-1 bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 font-extrabold px-2.5 py-1 rounded-lg transition"
+                  >
+                    <Plus size={12} />
+                    <span>Add Team</span>
+                  </button>
+                </div>
+
+                {/* Split View: Original Photo preview (collapsible) + Editable Table */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                  {/* Left Column: Original Uploaded Image for quick cross-check */}
+                  {aiImagePreview && (
+                    <div className="lg:col-span-4 bg-slate-900 rounded-2xl p-3 flex flex-col justify-between text-white">
+                      <div>
+                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-2">
+                          Original Uploaded Image (Cross-Check):
+                        </span>
+                        <div className="max-h-72 overflow-auto rounded-xl bg-black/40 p-1 flex items-center justify-center">
+                          <img
+                            src={aiImagePreview}
+                            alt="Original Source"
+                            className="max-h-64 w-auto object-contain"
+                          />
+                        </div>
+                      </div>
+                      <span className="text-[10px] text-slate-400 mt-2 block">
+                        Verify team names and points side-by-side.
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Right Column: Full Interactive Spreadsheet Table */}
+                  <div className={`${aiImagePreview ? 'lg:col-span-8' : 'lg:col-span-12'} overflow-x-auto rounded-2xl border border-slate-200 bg-white`}>
+                    <table className="w-full text-left text-xs min-w-[620px]">
+                      <thead className="bg-slate-900 text-white font-bold uppercase text-[10px]">
+                        <tr>
+                          <th className="py-2 px-2 text-center w-10">Pos</th>
+                          <th className="py-2 px-3 min-w-[130px]">Club Name</th>
+                          <th className="py-2 px-1.5 text-center w-12" title="Matches Played">M</th>
+                          <th className="py-2 px-1.5 text-center w-12" title="Won">W</th>
+                          <th className="py-2 px-1.5 text-center w-12" title="Drawn">D</th>
+                          <th className="py-2 px-1.5 text-center w-12" title="Lost">L</th>
+                          <th className="py-2 px-1.5 text-center w-12" title="Goals For">GF</th>
+                          <th className="py-2 px-1.5 text-center w-12" title="Goals Against">GA</th>
+                          <th className="py-2 px-1.5 text-center w-14" title="Goal Difference">GD</th>
+                          <th className="py-2 px-2 text-center w-16 text-gdfa-gold font-black" title="Points">Pts</th>
+                          <th className="py-2 px-2 text-center w-10">Del</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {aiExtractedRows.map((row, idx) => (
+                          <tr key={idx} className="hover:bg-slate-50">
+                            {/* Position */}
+                            <td className="py-1.5 px-2 text-center font-bold text-slate-600">
+                              <input
+                                type="number"
+                                value={row.position}
+                                onChange={(e) => handleRowFieldChange(idx, 'position', e.target.value)}
+                                className="w-8 text-center bg-slate-50 border border-slate-200 rounded p-1 font-bold text-xs"
+                              />
+                            </td>
+
+                            {/* Club Name */}
+                            <td className="py-1.5 px-3">
+                              <input
+                                type="text"
+                                value={row.club_name}
+                                onChange={(e) => handleRowFieldChange(idx, 'club_name', e.target.value)}
+                                className="w-full bg-slate-50 border border-slate-200 rounded p-1 font-bold text-xs uppercase"
+                              />
+                            </td>
+
+                            {/* Played (M) */}
+                            <td className="py-1.5 px-1.5 text-center">
+                              <input
+                                type="number"
+                                value={row.played}
+                                onChange={(e) => handleRowFieldChange(idx, 'played', e.target.value)}
+                                className="w-10 text-center bg-slate-50 border border-slate-200 rounded p-1 font-semibold text-xs"
+                              />
+                            </td>
+
+                            {/* Won (W) */}
+                            <td className="py-1.5 px-1.5 text-center">
+                              <input
+                                type="number"
+                                value={row.won}
+                                onChange={(e) => handleRowFieldChange(idx, 'won', e.target.value)}
+                                className="w-10 text-center bg-emerald-50 border border-emerald-200 text-emerald-800 rounded p-1 font-bold text-xs"
+                              />
+                            </td>
+
+                            {/* Drawn (D) */}
+                            <td className="py-1.5 px-1.5 text-center">
+                              <input
+                                type="number"
+                                value={row.drawn}
+                                onChange={(e) => handleRowFieldChange(idx, 'drawn', e.target.value)}
+                                className="w-10 text-center bg-amber-50 border border-amber-200 text-amber-800 rounded p-1 font-semibold text-xs"
+                              />
+                            </td>
+
+                            {/* Lost (L) */}
+                            <td className="py-1.5 px-1.5 text-center">
+                              <input
+                                type="number"
+                                value={row.lost}
+                                onChange={(e) => handleRowFieldChange(idx, 'lost', e.target.value)}
+                                className="w-10 text-center bg-red-50 border border-red-200 text-red-800 rounded p-1 font-semibold text-xs"
+                              />
+                            </td>
+
+                            {/* GF */}
+                            <td className="py-1.5 px-1.5 text-center">
+                              <input
+                                type="number"
+                                value={row.goals_for}
+                                onChange={(e) => handleRowFieldChange(idx, 'goals_for', e.target.value)}
+                                className="w-10 text-center bg-slate-50 border border-slate-200 rounded p-1 text-xs"
+                              />
+                            </td>
+
+                            {/* GA */}
+                            <td className="py-1.5 px-1.5 text-center">
+                              <input
+                                type="number"
+                                value={row.goals_against}
+                                onChange={(e) => handleRowFieldChange(idx, 'goals_against', e.target.value)}
+                                className="w-10 text-center bg-slate-50 border border-slate-200 rounded p-1 text-xs"
+                              />
+                            </td>
+
+                            {/* GD */}
+                            <td className="py-1.5 px-1.5 text-center">
+                              <input
+                                type="number"
+                                value={row.goal_difference}
+                                onChange={(e) => handleRowFieldChange(idx, 'goal_difference', e.target.value)}
+                                className="w-12 text-center bg-slate-100 border border-slate-200 rounded p-1 font-bold text-xs"
+                              />
+                            </td>
+
+                            {/* Points */}
+                            <td className="py-1.5 px-2 text-center">
+                              <input
+                                type="number"
+                                value={row.points}
+                                onChange={(e) => handleRowFieldChange(idx, 'points', e.target.value)}
+                                className="w-12 text-center bg-gdfa-navy text-white rounded p-1 font-black text-xs font-mono"
+                              />
+                            </td>
+
+                            {/* Delete Action */}
+                            <td className="py-1.5 px-2 text-center">
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteAiRow(idx)}
+                                className="p-1 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded"
+                                title="Remove team"
+                              >
+                                <Trash2 size={13} />
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* Knockouts Detected (e.g. Semi Finals / Finals) */}
+                {aiKnockouts && aiKnockouts.length > 0 && (
+                  <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block">
+                      Knockout Stages Detected in Document:
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {aiKnockouts.map((k, i) => (
+                        <span key={i} className="text-xs font-bold text-gdfa-navy bg-white border border-slate-200 px-2.5 py-1 rounded-md shadow-2xs">
+                          {k}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Footer Modal Actions */}
+                <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => setAiStep('upload')}
+                    className="px-3.5 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition"
+                  >
+                    ← Back to Upload
+                  </button>
+
+                  <div className="flex items-center space-x-2">
+                    <button
+                      type="button"
+                      onClick={() => setAiModalOpen(false)}
+                      className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleApplyAiStandings}
+                      disabled={aiApplying || aiExtractedRows.length === 0}
+                      className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black uppercase tracking-wider rounded-xl shadow-md transition disabled:opacity-50"
+                    >
+                      <Check size={14} className={aiApplying ? 'animate-spin' : ''} />
+                      <span>{aiApplying ? 'Updating Database...' : 'Approve & Lock in Database'}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
         </Modal>
       )}
     </div>

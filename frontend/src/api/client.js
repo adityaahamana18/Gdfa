@@ -187,6 +187,8 @@ export const footballService = {
   updateCompetition: (slug, data) => api.patch(`/competitions/${slug}/`, data),
   deleteCompetition: (slug) => api.delete(`/competitions/${slug}/`),
   recalculateStandings: (slug) => api.post(`/competitions/${slug}/recalculate_standings/`),
+  aiScanStandings: (slug, data) => api.post(`/competitions/${slug}/ai_scan_standings/`, data),
+  applyAiStandings: (slug, data) => api.post(`/competitions/${slug}/apply_ai_standings/`, data),
 
   getMatches: (params) => api.get('/matches/', params),
   createMatch: (data) => api.post('/matches/', data),
