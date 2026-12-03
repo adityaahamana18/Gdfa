@@ -64,6 +64,9 @@ export default function App() {
     }
   });
   const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith('/admin-portal');
+  const [appReady, setAppReady] = useState(Boolean(settings));
+  const [showIntro, setShowIntro] = useState(() => !window.location.pathname.startsWith('/admin-portal'));
 
   useEffect(() => {
     const handleSettingsUpdated = (e) => {
@@ -72,6 +75,8 @@ export default function App() {
       }
     };
     window.addEventListener('gdfa_settings_updated', handleSettingsUpdated);
+
+    const readyFallback = setTimeout(() => setAppReady(true), 2500);
 
     siteService.getSettings()
       .then((data) => {
@@ -82,22 +87,27 @@ export default function App() {
           } catch (e) {}
         }
       })
-      .catch((err) => console.error(err));
+      .catch((err) => console.error(err))
+      .finally(() => {
+        setAppReady(true);
+        clearTimeout(readyFallback);
+      });
 
     return () => {
+      clearTimeout(readyFallback);
       window.removeEventListener('gdfa_settings_updated', handleSettingsUpdated);
     };
   }, []);
-
-  const isAdminRoute = location.pathname.startsWith('/admin-portal');
 
   return (
     <div className="flex flex-col min-h-screen overflow-x-hidden w-full max-w-full">
       {/* Universal Scroll To Top on Route Changes */}
       <ScrollToTop />
 
-      {/* 1. Cinematic Animated Preloader on First Visit */}
-      {location.pathname === '/' && <CinematicIntro />}
+      {/* 1. Cinematic 3D Stadium Football Preloader during Website Initialization */}
+      {showIntro && !isAdminRoute && (
+        <CinematicIntro isAppReady={appReady} onComplete={() => setShowIntro(false)} />
+      )}
 
       {/* Public Header & Live Ticker */}
       {!isAdminRoute && (

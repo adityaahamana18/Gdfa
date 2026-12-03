@@ -1,57 +1,71 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
 export const LoadingSpinner = ({ text = 'Loading GDFA records...', fullPage = false }) => {
   const content = (
     <div className="flex flex-col items-center justify-center p-6 sm:p-8 space-y-4">
-      {/* Realistic Mini 3D Football & Turf Ring */}
-      <div className="relative w-16 h-16 sm:w-18 sm:h-18 flex items-center justify-center">
-        {/* Spinning Emerald Turf Outer Ring */}
-        <div className="absolute inset-0 rounded-full border-3 border-emerald-100 border-t-emerald-600 border-r-gdfa-red animate-spin" />
-        
-        {/* Soft Radial Ambient Green Glow */}
-        <div className="absolute inset-1.5 rounded-full bg-emerald-500/15 blur-sm" />
-
-        {/* Floating Rotating Realistic 3D Mini Football */}
-        <motion.div
-          animate={{
-            y: [-3, 3, -3],
-            rotate: [0, 180, 360],
-          }}
-          transition={{
-            duration: 2.2,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-          className="w-8 h-8 sm:w-9 sm:h-9 select-none"
+      {/* Ultra-Smooth 1-Way Waving Football Pitch Stage */}
+      <div className="relative w-64 sm:w-72 h-24 flex items-center overflow-hidden">
+        {/* Glowing SVG Wave Trail (Left -> Right) */}
+        <svg
+          viewBox="0 0 200 80"
+          preserveAspectRatio="none"
+          className="absolute inset-0 w-full h-full overflow-visible"
         >
-          <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-[0_4px_8px_rgba(0,0,0,0.35)]">
-            <defs>
-              <radialGradient id="miniBallSphere" cx="35%" cy="30%" r="65%">
-                <stop offset="0%" stopColor="#FFFFFF" />
-                <stop offset="45%" stopColor="#F1F5F9" />
-                <stop offset="75%" stopColor="#CBD5E1" />
-                <stop offset="100%" stopColor="#334155" />
-              </radialGradient>
-              <radialGradient id="miniPentagon" cx="40%" cy="35%" r="60%">
-                <stop offset="0%" stopColor="#334155" />
-                <stop offset="100%" stopColor="#0B0F19" />
-              </radialGradient>
-            </defs>
-            {/* Shaded 3D Sphere */}
-            <circle cx="50" cy="50" r="47" fill="url(#miniBallSphere)" stroke="#0F172A" strokeWidth="2.5" />
-            {/* Central Pentagon */}
-            <polygon points="50,30 68,43 61,64 39,64 32,43" fill="url(#miniPentagon)" stroke="#0F172A" strokeWidth="2" />
-            {/* Panel Seams */}
-            <line x1="50" y1="30" x2="50" y2="4" stroke="#0F172A" strokeWidth="2.5" strokeLinecap="round" />
-            <line x1="68" y1="43" x2="94" y2="35" stroke="#0F172A" strokeWidth="2.5" strokeLinecap="round" />
-            <line x1="61" y1="64" x2="78" y2="92" stroke="#0F172A" strokeWidth="2.5" strokeLinecap="round" />
-            <line x1="39" y1="64" x2="22" y2="92" stroke="#0F172A" strokeWidth="2.5" strokeLinecap="round" />
-            <line x1="32" y1="43" x2="6" y2="35" stroke="#0F172A" strokeWidth="2.5" strokeLinecap="round" />
-            {/* Specular Highlight */}
-            <circle cx="34" cy="24" r="5" fill="#FFFFFF" opacity="0.75" />
-          </svg>
-        </motion.div>
+          <defs>
+            <linearGradient id="spinnerWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#10B981" stopOpacity="0.15" />
+              <stop offset="50%" stopColor="#F4A261" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#E63946" stopOpacity="1" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M 0 40 Q 50 2, 100 40 T 200 40"
+            pathLength="100"
+            fill="none"
+            stroke="#E63946"
+            strokeWidth="8"
+            strokeLinecap="round"
+            strokeDasharray="42 140"
+            opacity="0.2"
+            className="animate-gdfa-spinner-wave-ribbon"
+          />
+          <path
+            d="M 0 40 Q 50 2, 100 40 T 200 40"
+            pathLength="100"
+            fill="none"
+            stroke="url(#spinnerWaveGrad)"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeDasharray="42 140"
+            className="animate-gdfa-spinner-wave-ribbon"
+          />
+        </svg>
+
+        {/* 1-Way Waving Spinning Football */}
+        <div className="w-full h-full animate-gdfa-spinner-wave-x pointer-events-none">
+          <div className="w-full h-full animate-gdfa-spinner-wave-y relative">
+            <div className="absolute top-1/2 left-0 -mt-4 -ml-4 w-8 h-8 animate-gdfa-spinner-spin select-none">
+              <svg viewBox="0 0 100 100" className="w-full h-full">
+                <defs>
+                  <radialGradient id="miniBallSphere" cx="35%" cy="30%" r="68%">
+                    <stop offset="0%" stopColor="#FFFFFF" />
+                    <stop offset="45%" stopColor="#F1F5F9" />
+                    <stop offset="78%" stopColor="#CBD5E1" />
+                    <stop offset="100%" stopColor="#1E293B" />
+                  </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="47" fill="url(#miniBallSphere)" stroke="#0F172A" strokeWidth="3" />
+                <polygon points="50,30 68,43 61,64 39,64 32,43" fill="#0F172A" />
+                <line x1="50" y1="30" x2="50" y2="4" stroke="#0F172A" strokeWidth="2.8" strokeLinecap="round" />
+                <line x1="68" y1="43" x2="94" y2="35" stroke="#0F172A" strokeWidth="2.8" strokeLinecap="round" />
+                <line x1="61" y1="64" x2="78" y2="92" stroke="#0F172A" strokeWidth="2.8" strokeLinecap="round" />
+                <line x1="39" y1="64" x2="22" y2="92" stroke="#0F172A" strokeWidth="2.8" strokeLinecap="round" />
+                <line x1="32" y1="43" x2="6" y2="35" stroke="#0F172A" strokeWidth="2.8" strokeLinecap="round" />
+                <circle cx="34" cy="24" r="5" fill="#FFFFFF" opacity="0.85" />
+              </svg>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Crystal-Clear, High-Contrast Typography */}
@@ -71,7 +85,7 @@ export const LoadingSpinner = ({ text = 'Loading GDFA records...', fullPage = fa
   if (fullPage) {
     return (
       <div className="min-h-[55vh] flex items-center justify-center p-4">
-        <div className="bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl shadow-xl max-w-sm w-full mx-auto">
+        <div className="bg-white border border-slate-200 rounded-2xl shadow-lg max-w-sm w-full mx-auto">
           {content}
         </div>
       </div>

@@ -187,6 +187,325 @@
   -webkit-text-fill-color: transparent;
 }
 
+/* GPU-Composited 1-Way Waving Football Animations */
+@keyframes gdfa-wave-x {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes gdfa-wave-y-scale {
+  0% {
+    transform: translate3d(0, 0%, 0) scale(0.65);
+    opacity: 0;
+  }
+  6.25% {
+    transform: translate3d(0, -15%, 0) scale(0.78);
+    opacity: 1;
+  }
+  12.5% {
+    transform: translate3d(0, -20%, 0) scale(0.92);
+  }
+  18.75% {
+    transform: translate3d(0, -15%, 0) scale(1.04);
+  }
+  25% {
+    transform: translate3d(0, 0%, 0) scale(1.15);
+  }
+  31.25% {
+    transform: translate3d(0, 15%, 0) scale(1.24);
+  }
+  37.5% {
+    transform: translate3d(0, 20%, 0) scale(1.32);
+  }
+  43.75% {
+    transform: translate3d(0, 15%, 0) scale(1.38);
+  }
+  50% {
+    transform: translate3d(0, 0%, 0) scale(1.42);
+  }
+  56.25% {
+    transform: translate3d(0, -15%, 0) scale(1.36);
+  }
+  62.5% {
+    transform: translate3d(0, -20%, 0) scale(1.26);
+  }
+  68.75% {
+    transform: translate3d(0, -15%, 0) scale(1.14);
+  }
+  75% {
+    transform: translate3d(0, 0%, 0) scale(1.02);
+  }
+  81.25% {
+    transform: translate3d(0, 15%, 0) scale(0.92);
+  }
+  87.5% {
+    transform: translate3d(0, 20%, 0) scale(0.84);
+    opacity: 1;
+  }
+  93.75% {
+    transform: translate3d(0, 15%, 0) scale(0.76);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0) scale(0.68);
+    opacity: 0;
+  }
+}
+
+@keyframes gdfa-wave-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(1080deg);
+  }
+}
+
+@keyframes gdfa-wave-ribbon {
+  0% {
+    stroke-dashoffset: 38;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -72;
+    opacity: 0;
+  }
+}
+
+@keyframes gdfa-shockwave-ring {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes gdfa-banner-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes gdfa-track-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* Loop animations for LoadingSpinner (1-way waving football) */
+@keyframes gdfa-spinner-wave-x {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes gdfa-spinner-wave-y {
+  0% {
+    transform: translate3d(0, 0%, 0) scale(0.82);
+    opacity: 0;
+  }
+  12.5% {
+    transform: translate3d(0, -18%, 0) scale(0.95);
+    opacity: 1;
+  }
+  25% {
+    transform: translate3d(0, -24%, 0) scale(1.02);
+  }
+  37.5% {
+    transform: translate3d(0, -18%, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(0, 0%, 0) scale(1.08);
+  }
+  62.5% {
+    transform: translate3d(0, 18%, 0) scale(1.05);
+  }
+  75% {
+    transform: translate3d(0, 24%, 0) scale(1);
+  }
+  87.5% {
+    transform: translate3d(0, 18%, 0) scale(0.92);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0%, 0) scale(0.82);
+    opacity: 0;
+  }
+}
+
+@keyframes gdfa-spinner-wave-ribbon {
+  0% {
+    stroke-dashoffset: 42;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: -70;
+    opacity: 0;
+  }
+}
+
+@keyframes gdfa-spinner-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(720deg);
+  }
+}
+
+.animate-gdfa-wave-x {
+  animation: gdfa-wave-x 1.65s linear forwards;
+  will-change: transform;
+}
+
+.animate-gdfa-wave-y-scale {
+  animation: gdfa-wave-y-scale 1.65s linear forwards;
+  will-change: transform, opacity;
+}
+
+.animate-gdfa-wave-spin {
+  animation: gdfa-wave-spin 1.65s linear forwards;
+  will-change: transform;
+}
+
+.animate-gdfa-wave-ribbon {
+  animation: gdfa-wave-ribbon 1.65s linear forwards;
+  will-change: stroke-dashoffset, opacity;
+}
+
+.animate-gdfa-shockwave-1 {
+  animation: gdfa-shockwave-ring 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.78s both;
+  will-change: transform, opacity;
+}
+
+.animate-gdfa-shockwave-2 {
+  animation: gdfa-shockwave-ring 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.88s both;
+  will-change: transform, opacity;
+}
+
+.animate-gdfa-banner-pop {
+  animation: gdfa-banner-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.78s both;
+  will-change: transform, opacity;
+}
+
+.animate-gdfa-track-fill {
+  animation: gdfa-track-fill 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.animate-gdfa-spinner-wave-x {
+  animation: gdfa-spinner-wave-x 1.45s linear infinite;
+  will-change: transform;
+}
+
+.animate-gdfa-spinner-wave-y {
+  animation: gdfa-spinner-wave-y 1.45s linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-gdfa-spinner-wave-ribbon {
+  animation: gdfa-spinner-wave-ribbon 1.45s linear infinite;
+  will-change: stroke-dashoffset, opacity;
+}
+
+.animate-gdfa-spinner-spin {
+  animation: gdfa-spinner-spin 1.45s linear infinite;
+  will-change: transform;
+}
+
+/* Subtle Impact & Reveal Keyframes for 3D Stadium Intro */
+@keyframes gdfa-impact-kick {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-5px, 4px, 0); }
+  45% { transform: translate3d(5px, -4px, 0); }
+  70% { transform: translate3d(-3px, 2px, 0); }
+  85% { transform: translate3d(2px, -1px, 0); }
+}
+
+@keyframes gdfa-impact-flash {
+  0% { opacity: 0.45; }
+  100% { opacity: 0; }
+}
+
+@keyframes gdfa-impact-ring {
+  0% { transform: scale(0.35); opacity: 0.85; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+@keyframes gdfa-reveal-bar {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes gdfa-css3d-ball {
+  0% {
+    transform: translate3d(0, 12px, -550px) scale(0.35) rotate(0deg);
+    opacity: 0.25;
+  }
+  75% {
+    transform: translate3d(0, 0, 420px) scale(4.2) rotate(540deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 760px) scale(6.5) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.animate-gdfa-impact-kick {
+  animation: gdfa-impact-kick 0.28s ease-out forwards;
+  will-change: transform;
+}
+
+.animate-gdfa-impact-flash {
+  animation: gdfa-impact-flash 0.35s ease-out forwards;
+  will-change: opacity;
+}
+
+.animate-gdfa-impact-ring {
+  animation: gdfa-impact-ring 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-gdfa-reveal-bar {
+  animation: gdfa-reveal-bar 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.animate-gdfa-css3d-ball {
+  animation: gdfa-css3d-ball 1.65s cubic-bezier(0.25, 0.1, 0.2, 1) forwards;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
